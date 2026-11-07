@@ -1,4 +1,4 @@
-"""Administrative division levels shared by the repository tables.
+"""Administrative division levels shared by the post-processing scripts.
 
 The values are the strings written to the level column: 0 country, 1 province,
 2 prefecture, 3 county, 4 township.

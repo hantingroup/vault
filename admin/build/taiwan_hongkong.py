@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Convert the citypopulation.de Taiwan and Hong Kong pages into repository format
-and write the Taiwan and Hong Kong tables under admin/.output/citypopulation.de/.
+"""Build dist/台湾.csv and dist/香港.csv from citypopulation.de source tables.
 
-Page fetching and parsing are done by fetch.py (a generic fetcher returning
-the page's raw fields); this script does the three alignment steps:
+Inputs:
+    ../../dist/citypopulation.de/taiwan.csv    source page rows
+    ../../dist/citypopulation.de/hongkong.csv  source page rows
+    ../../refs/order.json                      code values and same-level ordering,
+                                               rebuilt from huiruisoft with --refresh-order
+    ../../src/huiruisoft.com.py                only for --refresh-order (cached pages)
+
+The citypopulation pages supply units, names and status labels; the code table
+and ordering come from huiruisoft. This script does the three alignment steps:
     - status label -> type (Special Municipality -> 直轄市, District Council ->
       區議會…). Types do not follow the mainland classification (Taiwan has no
       prefecture level, a province-administered city is a 市, and below a county
@@ -15,6 +21,8 @@ the page's raw fields); this script does the three alignment steps:
       tables; the ordering table is kept in order.json and rebuilt with
       --refresh-order from https://www.huiruisoft.com/district/
       (page cache: admin/.cache/huiruisoft.com/)
+      The citypopulation source tables are read as they are; refresh them with
+      src/citypopulation.de.py, not here.
 
 Codes given in the table are copied as-is: Taiwan's 7101-7109 for municipalities
 and province-administered cities, 7122/7124/… for counties (gaps are kept, no 00
@@ -30,10 +38,10 @@ by the repository rules:
     township   = county + 3 digits, first digit by category (see SERIES;
                  7122 -> 7122100)
 
-The page supplies only units and names; units that do not match or are unknown
-are placed last at their level in page order and a warning is printed to stderr.
-The pages use traditional characters while huiruisoft uses simplified ones, so
-the two are matched through the name pairs in order.json: each entry keeps
+The source table supplies only units and names; units that do not match or are
+unknown are placed last at their level and a warning is printed to stderr.
+The source tables use traditional characters while huiruisoft uses simplified
+ones, so the two are matched through the name pairs in order.json: each entry keeps
 the huiruisoft name and the page name it was mapped to. A refresh reuses those
 pairs instead of converting characters; a new unit with no pair is reported and
 needs one added to order.json.
@@ -45,40 +53,48 @@ marked name (2,81,8102,區域,九龍:區域). --hk-regions=TYPE changes the type
 empty --hk-regions= leaves type and name unmarked, and --no-hk-regions omits the
 three rows, attaching the 18 districts to 81 as 810101-810118.
 
-Macau is handled by ../dsec.gov.mo/fetch.py.
+Macau is handled by macau.py (from the DSEC source table, not citypopulation).
 
-Usage (from admin/citypopulation.de):
-    python build.py               # keep page names and types
-    python build.py --refresh     # redownload the pages
-    python build.py --refresh-order   # rebuild order.json
-    python build.py --hk-regions=地區  # type for the three rows
-    python build.py --no-hk-regions    # omit the three rows
+Usage (from admin/build):
+    python taiwan_hongkong.py              # keep page names and types
+    python taiwan_hongkong.py --refresh-order   # rebuild order.json
+    python taiwan_hongkong.py --hk-regions=地區  # type for the three rows
+    python taiwan_hongkong.py --no-hk-regions    # omit the three rows
 """
 
 import argparse
 import csv
+import importlib.util
 import json
 import sys
 from pathlib import Path
 from typing import Optional
 
-ROOT = Path(__file__).resolve().parent      # citypopulation.de
-ADMIN_DIR = ROOT.parent                     # admin
+BUILD_DIR = Path(__file__).resolve().parent     # build
+ADMIN_DIR = BUILD_DIR.parent                    # admin
+SRC_DIR = ADMIN_DIR / 'src'
+DIST_DIR = ADMIN_DIR / 'dist'
 
-# ROOT must stay first: both it and huiruisoft.com contain a fetch.py, and
-# build.py wants its own. huiruisoft and the shared modules live elsewhere
-# under admin/, so they go after it.
-for path in reversed((ROOT, ADMIN_DIR / 'huiruisoft.com', ADMIN_DIR)):
-    sys.path.insert(0, str(path))
+sys.path.insert(0, str(BUILD_DIR))
 
-from fetch import fetch, parse
-from huiruisoft import fetch as fetch_huiruisoft, parse as parse_huiruisoft
 from level import Level
 from mark import proper_of, split_name, suffix_of
 
-OUTPUT_DIR = ADMIN_DIR / '.output' / 'citypopulation.de'
-OUT_TAIWAN = OUTPUT_DIR / '台湾.csv'
-OUT_HONGKONG = OUTPUT_DIR / '香港.csv'
+
+def _load_source(name: str, filename: str):
+    """Load a source module by path; its filename contains dots (huiruisoft.com.py)."""
+    path = SRC_DIR / filename
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_huiruisoft = _load_source('huiruisoft_source', 'huiruisoft.com.py')
+fetch_huiruisoft, parse_huiruisoft = _huiruisoft.fetch, _huiruisoft.parse
+
+OUT_TAIWAN = DIST_DIR / '台湾.csv'
+OUT_HONGKONG = DIST_DIR / '香港.csv'
 
 # The top row is the country/SAR itself, which counts as province level here.
 # Taiwan's name and type follow GB/T 2260 (710000 臺灣省); Hong Kong uses the
@@ -120,9 +136,9 @@ HK_DISTRICTS = {
     '屯門': '8103', '荃灣': '8103', '葵青': '8103', '離島': '8103',
 }
 
-PAGES = {
-    'taiwan': 'https://www.citypopulation.de/en/taiwan/admin/',
-    'hongkong': 'https://www.citypopulation.de/en/china/hongkong/admin/',
+SOURCES = {
+    'taiwan': ADMIN_DIR / 'dist' / 'citypopulation.de' / 'taiwan.csv',
+    'hongkong': ADMIN_DIR / 'dist' / 'citypopulation.de' / 'hongkong.csv',
 }
 
 # Page status label -> (repository type, level). Levels follow the repository:
@@ -204,7 +220,7 @@ SERIES = {'縣轄市': 100, '鎮': 100, '鄉': 200, '選區': 1}
 #   huiruisoft full name as shown on the site; a refresh matches entries by it
 # Units missing from the table (units the site does not have yet) go last, in
 # page order.
-ORDER_PATH = ROOT / 'order.json'
+ORDER_PATH = ADMIN_DIR / 'refs' / 'order.json'
 
 ORDER = None
 
@@ -220,14 +236,19 @@ def huiruisoft_rows(page, refresh):
 TOP_STATUSES = {'Republic', 'Special Administrative Region'}
 
 
-def page_rows(page, refresh=False):
+def page_rows(page):
     """Return [parent page name, own name, status], skipping the top country/SAR row.
 
-    parse returns English names; huiruisoft and the ordering table use native
-    names, so they are mapped here. The parent row appears before its children in
-    parsed, so the native name can be looked up.
+    The source table holds English names; huiruisoft and the ordering table use
+    native names, so they are mapped here. Group rows (empty parent) carry the
+    parent's English name and native name, so the mapping is built from them.
     """
-    parsed = parse(fetch(PAGES[page], refresh))
+    with open(SOURCES[page], newline='', encoding='utf-8') as f:
+        parsed = list(csv.DictReader(f))
+    # The source table is sorted by id, which puts digits before letters (Hong
+    # Kong's constituency ids 1101… before district ids A…). build() needs a
+    # parent's row before its children, so order by level and then id.
+    parsed.sort(key=lambda row: (int(row['level'] or 0), row['id']))
     # Only group rows (empty parent) carry the parent's English name; a child can
     # share the parent's English name (苗栗縣 and 苗栗市 are both Miaoli), so the
     # mapping is built from group rows only
@@ -248,11 +269,11 @@ def level_of(page, status):
     return TYPES[page][status]
 
 
-def page_units(refresh=False):
-    """All units on the citypopulation pages, used to find traditional names when rebuilding the ordering table."""
+def page_units():
+    """All units in the citypopulation source tables, used to find traditional names when rebuilding the ordering table."""
     units = []
     for page in ('taiwan', 'hongkong'):
-        for parent_name, name, status in page_rows(page, refresh):
+        for parent_name, name, status in page_rows(page):
             type_, level = level_of(page, status)
             full = split_name(name, type_)
             units.append({'page': page, 'parent': parent_name, 'name': name,
@@ -282,15 +303,15 @@ def match_rows(rows, units, old):
     return matched, unmatched
 
 
-def fetch_order(refresh=False, city_refresh=False):
+def fetch_order(refresh=False):
     """Rebuild the ordering table from huiruisoft and write order.json.
 
-    refresh refetches the huiruisoft pages; city_refresh refetches the
-    citypopulation pages. Known huiruisoft/page name pairs from the existing
-    table are reused; new names without a pair are reported. Returns the table
-    that was written.
+    refresh refetches the huiruisoft pages; the citypopulation units come from
+    the source tables. Known huiruisoft/page name pairs from the existing table
+    are reused; new names without a pair are reported. Returns the table that
+    was written.
     """
-    units = page_units(city_refresh)
+    units = page_units()
     old = {}
     if ORDER_PATH.exists():
         try:
@@ -404,10 +425,10 @@ def ordered(page, units, parent, level):
     return [(unit, code) for *_, unit, code in tagged]
 
 
-def build(page, used, refresh=False, no_hk_regions=False):
-    """Turn one page's data into [level, parent, code, type, name] rows."""
+def build(page, used, no_hk_regions=False):
+    """Turn one source table's data into [level, parent, code, type, name] rows."""
     parsed = []
-    for parent_name, name, status in page_rows(page, refresh):
+    for parent_name, name, status in page_rows(page):
         type_, level = level_of(page, status)
         full = split_name(name, type_)
         parsed.append({'parent_name': parent_name, 'name': name, 'type': type_,
@@ -485,10 +506,9 @@ def write_table(rows, path):
 
 def main(argv: Optional[list] = None) -> None:
     parser = argparse.ArgumentParser(
-        description='Generate the Taiwan and Hong Kong tables from citypopulation.de.',
-        epilog='Writes 台湾.csv and 香港.csv to admin/.output/citypopulation.de/.')
-    parser.add_argument('--refresh', action='store_true',
-                        help='redownload the citypopulation pages instead of using the cache')
+        description='Build the Taiwan and Hong Kong tables from the citypopulation.de source tables.',
+        epilog='Reads dist/citypopulation.de/taiwan.csv and hongkong.csv; '
+               'writes 台湾.csv and 香港.csv to dist/.')
     parser.add_argument('--refresh-order', action='store_true',
                         help='redownload the huiruisoft district tables and rebuild order.json')
     parser.add_argument('--hk-regions', nargs='?', const='', default='區域', metavar='TYPE',
@@ -499,12 +519,12 @@ def main(argv: Optional[list] = None) -> None:
     args = parser.parse_args(argv)
 
     if args.refresh_order:
-        fetch_order(refresh=True, city_refresh=args.refresh)
+        fetch_order(refresh=True)
 
     used = set()
     rows = top_rows('taiwan')
     used |= {row[2] for row in rows}
-    rows += build('taiwan', used, refresh=args.refresh)
+    rows += build('taiwan', used)
     write_table(rows, OUT_TAIWAN)
 
     used = set()
@@ -512,8 +532,7 @@ def main(argv: Optional[list] = None) -> None:
     if not args.no_hk_regions:
         rows += hk_region_rows(args.hk_regions)
     used |= {row[2] for row in rows}
-    rows += build('hongkong', used, refresh=args.refresh,
-                  no_hk_regions=args.no_hk_regions)
+    rows += build('hongkong', used, no_hk_regions=args.no_hk_regions)
     write_table(rows, OUT_HONGKONG)
 
 

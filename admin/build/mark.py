@@ -18,12 +18,12 @@ The rules above are for mainland names (dmfw.mca.gov.cn). Hong Kong, Macau and
 Taiwan do not follow the mainland classification (Taiwan has no prefecture
 level, a province-administered city is a 市, and below a county comes a 縣轄市),
 so their types and names stay in traditional Chinese; suffix_of, split_name and
-proper_of below handle them for citypopulation.de and dsec.gov.mo.
+proper_of below handle them for taiwan_hongkong.py and macau.py.
 
-All source directories under admin/ share this module.
+All post-processing scripts under admin/build/ share this module.
 
 Usage (from the repository root):
-    python admin/mark.py admin/.output/dmfw.mca.gov.cn/xzqh.csv > marked.csv
+    python admin/build/mark.py admin/dist/省市区县.csv > marked.csv
 
 Files passed together must have the same columns: the first file's header is
 written once for all rows.
@@ -36,21 +36,22 @@ the new form is written. Repeated runs are stable.
 import argparse
 import csv
 import io
-import json
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-# The names are mainland-specific, so the data stays with the dmfw source
-DATA_PATH = (Path(__file__).resolve().parent
-             / 'dmfw.mca.gov.cn' / 'names.json')
-DATA = json.loads(DATA_PATH.read_text(encoding='utf-8'))
-OUTPUT_DIR = Path(__file__).resolve().parent / '.output' / 'dmfw.mca.gov.cn'
+ADMIN_DIR = Path(__file__).resolve().parent.parent          # admin
+REPO_ROOT = ADMIN_DIR.parent                                # repository root
+# The 56 ethnic names, shared with misc/五十六民族.csv
+ETHNIC_PATH = REPO_ROOT / 'misc' / '五十六民族.csv'
+OUTPUT_DIR = ADMIN_DIR / 'dist'
 
 # The 55 ethnic names other than 汉, without 族; matching tries "X族" first,
 # then the bare name.
 # Longest first, so 土 does not match before 土家.
-ETHNIC = sorted(DATA['ethnic'], key=len, reverse=True)
+with open(ETHNIC_PATH, newline='', encoding='utf-8') as f:
+    ETHNIC = sorted((row['name'] for row in csv.DictReader(f) if row['name'] != '汉'),
+                    key=len, reverse=True)
 
 # type -> generic part; None means _generics() picks one from the name suffix
 GENERIC: Dict[str, Optional[str]] = {
@@ -64,8 +65,11 @@ GENERIC: Dict[str, Optional[str]] = {
 }
 # Types whose generic part ends with an ethnic name that is split off separately
 ETHNIC_TYPES = {'自治区', '自治州', '自治县', '自治旗', '民族乡', '民族苏木'}
-# Names containing 新区 or 矿区 whose generic part is nevertheless 区, keyed by code
-GENERIC_OVERRIDES = DATA['generic_overrides']   # 441803: 清远市清新区
+# 新区 and 矿区 are generic parts only when at least two characters precede
+# them; a one-character stem means the last character belongs to the name
+# (清新区 -> 清新:区, 矿区 -> 矿:区, 浦东新区 -> 浦东:新区)
+AREA_GENERICS = ('新区', '矿区')
+MIN_AREA_GENERIC_STEM = 2
 
 # Minimum stem length when a name omits 族, so 内蒙古自治区 does not split as 内|蒙古
 MIN_KEPT_STEM = 2
@@ -137,12 +141,14 @@ def split_ethnic(stem: str, allow_bare: bool, min_kept: int = MIN_KEPT_STEM) -> 
     return stem, parts
 
 
-def _generics(typ: str, name: str, code: str = '') -> List[str]:
+def _generics(typ: str, name: str) -> List[str]:
     """Candidate generic parts, longest first."""
     if typ == '市辖区':
-        if code in GENERIC_OVERRIDES:
-            return [GENERIC_OVERRIDES[code]]
-        return [c for c in ('新区', '矿区', '区') if name.endswith(c)]
+        generics = [c for c in AREA_GENERICS
+                    if name.endswith(c) and len(name) - len(c) >= MIN_AREA_GENERIC_STEM]
+        if name.endswith('区'):
+            generics.append('区')
+        return generics
     if typ == '民族乡':
         return [c for c in ('民族乡', '乡') if name.endswith(c)]
     if typ == '农场':
@@ -169,14 +175,14 @@ def _mark_with(name: str, typ: str, generic: str) -> Optional[str]:
     return f'{stem}{race}:{generic}'
 
 
-def mark(name: str, typ: str, code: str = '') -> Optional[str]:
+def mark(name: str, typ: str) -> Optional[str]:
     """Return the marked name, or None if it cannot be marked.
 
     | and : are output markers, not part of the name, so both are stripped
     before marking; repeated runs stay stable.
     """
     name = name.replace('|', '').replace(':', '')
-    for generic in _generics(typ, name, code):
+    for generic in _generics(typ, name):
         result = _mark_with(name, typ, generic)
         if result is not None:
             return result
@@ -185,8 +191,7 @@ def mark(name: str, typ: str, code: str = '') -> Optional[str]:
 
 # --- Hong Kong, Macau and Taiwan -----------------------------------------
 # These regions do not follow the mainland classification, so page names and
-# types stay in traditional Chinese. Used by citypopulation.de/build.py and
-# dsec.gov.mo/fetch.py.
+# types stay in traditional Chinese. Used by taiwan_hongkong.py and macau.py.
 
 # Types whose generic part is not the type name itself; None means the name has
 # no generic part (Hong Kong's 選區 are like 寶翠, 衛城). Every other type uses
@@ -237,9 +242,9 @@ def main(argv: Optional[List[str]] = None) -> int:
         epilog='Names already containing | or : are re-marked from the plain name; '
                'results that differ are reported on stderr.')
     parser.add_argument('paths', nargs='*', metavar='CSV',
-                        default=[str(OUTPUT_DIR / 'xzqh.csv')],
+                        default=[str(OUTPUT_DIR / '省市区县.csv')],
                         help='CSV file(s) with name/type/code columns '
-                             '(default: admin/.output/dmfw.mca.gov.cn/xzqh.csv)')
+                             '(default: admin/dist/省市区县.csv)')
     args = parser.parse_args(argv)
     paths = args.paths
     out = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', newline='\n')
@@ -257,7 +262,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                 total += 1
                 code = row.get('code', '?')
                 old = row['name']
-                new = mark(old, row['type'], row.get('code', ''))
+                new = mark(old, row['type'])
                 if new is None:
                     WARN.add(code, row['type'], old)
                 else:

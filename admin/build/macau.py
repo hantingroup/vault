@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Generate admin/.output/dsec.gov.mo/澳门.csv from DSEC 《統計年鑑》 table 1.1 「統計分區」.
+"""Build dist/澳门.csv from the DSEC statistical-district table.
 
-The numbers and names of the 26 statistical districts, ordered by DSEC's
-official 1-26, are parsed from the yearbook PDF (see yearbook.py) instead of
-being hard-coded, so additions and removals in a new edition surface as an
-error against the grouping in macau.json rather than as silently missing rows.
+Inputs:
+    ../../dist/dsec.gov.mo/districts.csv  num,name — the yearbook's 26 districts, source
+    ../../refs/macau.json                 this repository's grouping and code layout
 
-Names are split into 「专名:通名」, with the generic part chosen by type using the
-rules in the shared mark.py; Macau types do not follow the mainland
-classification and stay in traditional Chinese.
+Names are split into 「专名:通名」 with mark.py; Macau types stay in traditional
+Chinese because they do not follow the mainland classification.
 
 Code layout:
     省級      82
@@ -24,11 +22,10 @@ not administrative units. They default to type=區域 and get a marked name
 --mo-regions= leaves type and name unmarked. --no-mo-regions omits these four
 rows, attaching the 10 county-level units directly to 82 as 820101-820110.
 
-Usage (from admin/dsec.gov.mo):
-    python fetch.py                    # four geographic rows, type=區域
-    python fetch.py --mo-regions=地區   # type for those rows
-    python fetch.py --no-mo-regions     # omit the four rows
-    python fetch.py --refresh           # redownload the yearbook PDF
+The yearbook gives only the 26 district numbers and names, not the parish, so
+the district -> parish/new-town mapping stays in refs/macau.json. A district the
+mapping does not know, or a mapping entry missing from the yearbook, is an
+error rather than a silently missing row.
 """
 
 import argparse
@@ -36,20 +33,19 @@ import csv
 import json
 import sys
 from pathlib import Path
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
-# The shared modules live at the admin/ root.
-ROOT = Path(__file__).resolve().parent          # dsec.gov.mo
-ADMIN_DIR = ROOT.parent                         # admin
-sys.path.insert(0, str(ADMIN_DIR))
+BUILD_DIR = Path(__file__).resolve().parent     # build
+ADMIN_DIR = BUILD_DIR.parent                    # admin
+DIST_DIR = ADMIN_DIR / 'dist'
+DISTRICTS_PATH = ADMIN_DIR / 'dist' / 'dsec.gov.mo' / 'districts.csv'
+OUT = DIST_DIR / '澳门.csv'
+
+sys.path.insert(0, str(BUILD_DIR))
 from level import Level
 from mark import split_name, suffix_of
 
-import yearbook
-
-DATA = json.loads((ROOT / 'macau.json').read_text(encoding='utf-8'))
-OUTPUT_DIR = ADMIN_DIR / '.output' / 'dsec.gov.mo'
-OUT = OUTPUT_DIR / '澳门.csv'
+DATA = json.loads((ADMIN_DIR / 'refs' / 'macau.json').read_text(encoding='utf-8'))
 
 # The first row is the SAR itself, which counts as province level here. parent is
 # the first digit of the region, matching dmfw: 7 Taiwan, 8 Hong Kong/Macau
@@ -59,16 +55,6 @@ TOP = [Level(str(DATA['top'][0])), DATA['top'][1], DATA['top'][2],
 # Macau has no prefecture-level divisions; these four rows are geographic groups
 # in the code table: 8201 澳門半島, 8202 氹仔, 8203 路環, 8204 路氹城.
 MO_REGIONS = [tuple(row) for row in DATA['mo_regions']]
-
-
-def mo_region_rows(type_):
-    rows = []
-    for code, name in MO_REGIONS:
-        suffix = suffix_of(type_)
-        rows.append([Level.PREFECTURE, '82', code, type_,
-                     f'{name}:{suffix}' if type_ else name])
-    return rows
-
 
 # Which parish or new town each statistical district belongs to. Table 1.1 gives
 # only the 26 district numbers and names, not the parish, so the mapping is
@@ -90,15 +76,35 @@ GROUPS = [tuple(row) for row in DATA['groups']]
 DISTRICT_GROUP = DATA['district_group']
 
 
+def mo_region_rows(type_):
+    rows = []
+    for code, name in MO_REGIONS:
+        suffix = suffix_of(type_)
+        rows.append([Level.PREFECTURE, '82', code, type_,
+                     f'{name}:{suffix}' if type_ else name])
+    return rows
+
+
+def read_districts(path: Path) -> List[Tuple[int, str]]:
+    """Read the source table into [(number, district name)], in file order."""
+    with open(path, newline='', encoding='utf-8') as f:
+        rows = list(csv.DictReader(f))
+    missing = {'num', 'name'} - set(rows[0] if rows else {})
+    if missing:
+        raise ValueError(f'{path}: missing column(s): {", ".join(sorted(missing))}')
+    return [(int(row['num']), row['name']) for row in rows]
+
+
 def mo_rows(districts, no_mo_regions=False):
     """Level-3 and level-4 rows for Macau.
 
-    districts is yearbook's [(number, district name)], with level-4 rows ordered
-    by number under their level-3 parent. By default level-3 rows hang under the
-    four geographic rows (820101-820106 澳門半島, 820201-820202 氹仔, 820301
-    路環, 820401 路氹城), numbered from 01 within each group; with no_mo_regions
-    the four rows are omitted and the 10 level-3 units attach directly to 82 as
-    820101-820110. Level-4 codes are the parent code plus 3 digits, from 001.
+    districts is the yearbook table's [(number, district name)], with level-4
+    rows ordered by number under their level-3 parent. By default level-3 rows
+    hang under the four geographic rows (820101-820106 澳門半島, 820201-820202
+    氹仔, 820301 路環, 820401 路氹城), numbered from 01 within each group; with
+    no_mo_regions the four rows are omitted and the 10 level-3 units attach
+    directly to 82 as 820101-820110. Level-4 codes are the parent code plus 3
+    digits, from 001.
     """
     bad_groups = set(DISTRICT_GROUP.values()) - {name for _, name, _ in GROUPS}
     if bad_groups:
@@ -137,19 +143,21 @@ def mo_rows(districts, no_mo_regions=False):
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description='Generate the Macau statistical district table from the DSEC yearbook.',
-        epilog='Writes 澳门.csv to admin/.output/dsec.gov.mo/.')
+        description='Build dist/澳门.csv from the DSEC source table and refs/macau.json.',
+        epilog='Reads dist/dsec.gov.mo/districts.csv; writes dist/澳门.csv.')
+    parser.add_argument('--districts', type=Path, default=DISTRICTS_PATH,
+                        help='source table (default: dist/dsec.gov.mo/districts.csv)')
+    parser.add_argument('--output', type=Path, default=OUT,
+                        help='write the table here (default: dist/澳门.csv)')
     parser.add_argument('--mo-regions', nargs='?', const='', default='區域', metavar='TYPE',
                         help='add the 澳門半島/氹仔/路環/路氹城 rows and hang parishes and '
                              'new towns under 8201-8204; TYPE is their type (default 區域); '
                              'an empty TYPE leaves type and names unmarked')
     parser.add_argument('--no-mo-regions', action='store_true',
                         help='omit those rows; the 10 county-level units attach to 82 as 820101-820110')
-    parser.add_argument('--refresh', action='store_true', help='redownload the yearbook PDF')
-    parser.add_argument('--pdf', type=Path, help='use a local PDF instead of downloading')
     args = parser.parse_args(argv)
 
-    districts = yearbook.districts(args.refresh, args.pdf)
+    districts = read_districts(args.districts)
     print(f'{len(districts)} statistical districts (1-{districts[-1][0]})', file=sys.stderr)
 
     rows = [TOP]
@@ -164,15 +172,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         seen[code] = name
 
     rows.sort(key=lambda r: r[2])
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    with open(OUT, 'w', newline='', encoding='utf-8') as f:
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, 'w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f, lineterminator='\n')
         writer.writerow(['level', 'parent', 'code', 'type', 'name'])
         writer.writerows(rows)
     counts = {}
     for level, _, _, type_, _ in rows:
         counts[(level, type_)] = counts.get((level, type_), 0) + 1
-    print(f'{len(rows)} rows -> {OUT}', file=sys.stderr)
+    print(f'{len(rows)} rows -> {args.output}', file=sys.stderr)
     for (level, type_), n in sorted(counts.items()):
         print(f'  level {level} {type_ or "(none)"}: {n}', file=sys.stderr)
     return 0

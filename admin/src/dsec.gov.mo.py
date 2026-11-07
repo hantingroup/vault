@@ -1,4 +1,7 @@
-"""Download the DSEC 《統計年鑑》 PDF and parse table 1.1, 「統計分區」.
+"""Fetch DSEC 《統計年鑑》 table 1.1 「統計分區」 and write source districts.
+
+Writes dist/dsec.gov.mo/districts.csv as num,name: the 26 statistical districts
+in DSEC's official 1-26 order.
 
 The publication page is rendered by JS and has no direct file links. The release
 metadata lives at
@@ -14,8 +17,16 @@ columns each form a vertical line at their own x, and a row shares one y. When a
 long name wraps, the continuation has no number and joins the nearest number
 row by y. Returns [(number, district name), ...] with numbers 1-26 as printed.
 
+Grouping the districts under parishes and assigning codes belongs to
+admin/build/macau.py.
+
 PDFs are cached in admin/.cache/dsec.gov.mo/ (--refresh redownloads the release
 list and the PDF).
+
+Usage (from admin):
+    python src/dsec.gov.mo.py                     # use the cached PDF
+    python src/dsec.gov.mo.py --refresh           # redownload the yearbook PDF
+    python src/dsec.gov.mo.py --pdf local.pdf     # use a local copy
 """
 
 import argparse
@@ -34,10 +45,12 @@ from pypdf import PdfReader
 # Rotated map labels make pypdf warn; they are not part of the table
 logging.getLogger('pypdf').setLevel(logging.ERROR)
 
-ROOT = Path(__file__).resolve().parent          # dsec.gov.mo
-ADMIN_DIR = ROOT.parent                         # admin
+SRC_DIR = Path(__file__).resolve().parent       # src
+ADMIN_DIR = SRC_DIR.parent                      # admin
 CACHE_DIR = ADMIN_DIR / '.cache' / 'dsec.gov.mo'
 CACHE_JSON = CACHE_DIR / 'releases_General.json'
+OUTPUT_PATH = ADMIN_DIR / 'dist' / 'dsec.gov.mo' / 'districts.csv'
+FIELDS = ['num', 'name']
 SITE = 'https://www.dsec.gov.mo'
 RELEASES_URL = f'{SITE}/StatisticsJSON/AllReleases_zh-MO_General.json'
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
@@ -121,7 +134,7 @@ def parse(path: Path) -> List[Tuple[int, str]]:
 
 
 def districts(refresh: bool = False, path: Optional[Path] = None) -> List[Tuple[int, str]]:
-    """Fetch (or use the local --pdf) and parse; used by fetch.py."""
+    """Fetch (or use the local --pdf) and parse."""
     return parse(path or fetch(refresh))
 
 
@@ -170,25 +183,23 @@ def _download(url: str, path: Path) -> None:
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description='Download the DSEC 《統計年鑑》 and parse table 1.1, 「統計分區」')
-    parser.add_argument('-o', '--output', type=Path, help='write CSV here; defaults to stdout')
-    parser.add_argument('--refresh', action='store_true',
-                        help='redownload the release list and PDF')
+        description='Fetch the DSEC yearbook table 1.1 (統計分區) and write districts.csv.',
+        epilog='Writes num,name rows in DSEC order to dist/dsec.gov.mo/districts.csv.')
+    parser.add_argument('-o', '--output', type=Path, default=OUTPUT_PATH,
+                        help='write CSV here (default: dist/dsec.gov.mo/districts.csv)')
+    parser.add_argument('--refresh', action='store_true', help='redownload the yearbook PDF')
     parser.add_argument('--pdf', type=Path, help='use a local PDF instead of downloading')
     args = parser.parse_args(argv)
 
     rows = districts(args.refresh, args.pdf)
-    if args.output:
-        with open(args.output, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f, lineterminator='\n')
-            writer.writerow(['num', 'name'])
-            writer.writerows(rows)
-        print(f'{len(rows)} rows -> {args.output}', file=sys.stderr)
-    else:
-        sys.stdout.reconfigure(encoding='utf-8')
-        writer = csv.writer(sys.stdout, lineterminator='\n')
-        writer.writerow(['num', 'name'])
+    print(f'{len(rows)} statistical districts (1-{rows[-1][0]})', file=sys.stderr)
+
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with open(args.output, 'w', newline='', encoding='utf-8') as f:
+        writer = csv.writer(f, lineterminator='\n')
+        writer.writerow(FIELDS)
         writer.writerows(rows)
+    print(f'{len(rows)} rows -> {args.output}', file=sys.stderr)
     return 0
 
 
