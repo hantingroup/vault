@@ -28,7 +28,7 @@ succeeds, so a long crawl can resume without losing what it already read.
     python src/huiruisoft.com.py 110000 -o beijing.csv  # Beijing's districts
     python src/huiruisoft.com.py 71/710100              # children of Taipei
     python src/huiruisoft.com.py 110000 -r              # Beijing and everything below it
-    python src/huiruisoft.com.py -r -o all.csv          # the whole country, every level (~40k pages)
+    python src/huiruisoft.com.py -r -o dist/huiruisoft.com/fulldata.csv  # the whole country
     python src/huiruisoft.com.py -r --cached            # rebuild from the cache without network
     python src/huiruisoft.com.py 710000 --refresh       # refetch instead of using the cache
 

@@ -42,7 +42,7 @@
         dmfw.mca.gov.cn/
           divisions.csv  divisions.revoked.csv
         huiruisoft.com/
-          2022.csv  all.csv  2022.patch.csv
+          2022.csv  fulldata.csv  2022.patch.csv
         citypopulation.de/
           china.csv taiwan.csv hongkong.csv macau.csv
         dsec.gov.mo/districts.csv
@@ -119,16 +119,16 @@
     cd admin
     python src/huiruisoft.com.py 710000
     python src/huiruisoft.com.py 110000 -r
-    python src/huiruisoft.com.py -r -o dist/huiruisoft.com/all.csv   # 全国全层
+    python src/huiruisoft.com.py -r -o dist/huiruisoft.com/fulldata.csv   # 全国全层
 
 全国县及以上汇总写到 `dist/huiruisoft.com/2022.csv`（`行政区划代码,行政区划名称`），
 用来和 dmfw 的表对码、对名。更深的层级用 `-r` 按需抓取：站点到乡镇页为止，
-每页列出村/居委会；全层抓取写到 `dist/huiruisoft.com/all.csv`，共 44,686 个页面、
-657,704 行（村/居委会占大头）。`all.csv` 包含 `2022.csv` 的全部 3,208 个 code 且
-名称一致，另有 424 个汇总页没有的 6 位码（递归时才露出的单位，如 710100 台北市、
-460321 西沙群岛）。这 424 条另存为 `dist/huiruisoft.com/2022.patch.csv`（列同
-`2022.csv`，按 code 排序），用来给汇总页补码。`--cached` 只用缓存重建，不联网，
-缺的页面单独计数。
+每页列出村/居委会；全层抓取写到 `dist/huiruisoft.com/fulldata.csv`，共 44,686 个
+页面、657,704 行（村/居委会占大头）。`fulldata.csv` 包含 `2022.csv` 的全部
+3,208 个 code 且名称一致，另有 424 个汇总页没有的 6 位码（递归时才露出的单位，
+如 710100 台北市、460321 西沙群岛）。这 424 条另存为
+`dist/huiruisoft.com/2022.patch.csv`（列同 `2022.csv`，按 code 排序），
+用来给汇总页补码。`--cached` 只用缓存重建，不联网，缺的页面单独计数。
 
 缓存 `.cache/huiruisoft.com/pages.jsonl` 存解析后的结果，不存 HTML：每页一行
 `{page, ok, rows, links}`，成功时带该页的表格行和待抓的子页面，失败时记
