@@ -4,10 +4,10 @@
 
 | 目录 | 来源 | 数据文件 |
 | - | - | - |
-| `12306/` | [中国铁路 12306](https://mobile.12306.cn/otsmobile/h5/otsbussiness/trainPrefix/trainPrefix.html)「全国铁路列车车次编排公告」 | `stations.csv`、`trains.csv` |
+| `12306.cn/` | [中国铁路 12306](https://mobile.12306.cn/otsmobile/h5/otsbussiness/trainPrefix/trainPrefix.html)「全国铁路列车车次编排公告」 | `stations.csv`、`trains.csv` |
 
     railway/
-      12306/
+      12306.cn/
         stations.csv   车站电报码表
         trains.csv     第一批新旧车次对照
 
