@@ -27,10 +27,8 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lib import paths, table
-from lib.divisions import REVOKED_PATTERN, is_revoked, parent_of
-from lib.level import Level
-import mark
+from lib import mark, paths, table
+from lib.divisions import Level, REVOKED_PATTERN, is_revoked, parent_of
 
 SOURCE_PATH = paths.DMFW_DIVISIONS
 REVOKED_SOURCE_PATH = paths.DMFW_DIVISIONS_REVOKED

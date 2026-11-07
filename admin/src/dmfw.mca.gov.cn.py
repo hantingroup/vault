@@ -45,7 +45,7 @@ from typing import Dict, List, Optional, Tuple
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import paths
 from lib.divisions import MUNICIPALITY_CODES, REVOKED_PATTERN
-from lib.jsonl import JsonlCache
+from lib.jsonfile import JsonlCache
 from lib.source import Source, retry_call
 from lib.table import write_rows
 

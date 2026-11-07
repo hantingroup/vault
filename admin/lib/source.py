@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple, Type
 
 from lib import paths
-from lib.jsonl import JsonlCache
+from lib.jsonfile import JsonlCache
 
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 

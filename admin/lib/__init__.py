@@ -1,7 +1,8 @@
 """Shared helpers for the scripts under admin/src, admin/build and admin/scripts.
 
-These modules have no entry point of their own; each script adds admin/ to
-sys.path (one line) and imports what it needs:
+These modules have no entry point of their own (lib/mark.py also has a small
+inspection CLI); each script adds admin/ to sys.path (one line) and imports what
+it needs:
 
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
     from lib import paths, table

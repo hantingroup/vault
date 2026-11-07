@@ -20,10 +20,13 @@ level, a province-administered city is a 市, and below a county comes a 縣轄�
 so their types and names stay in traditional Chinese; suffix_of, split_name and
 proper_of below handle them for taiwan_hongkong.py and macau.py.
 
+region_rows builds the prefecture-level group rows for Hong Kong's
+香港島/九龍/新界 and Macau's 澳門半島/氹仔/路環/路氹城.
+
 All post-processing scripts under admin/build/ share this module.
 
 Usage (from the repository root):
-    python admin/build/mark.py admin/dist/省市区县.csv > marked.csv
+    python admin/lib/mark.py admin/dist/省市区县.csv > marked.csv
 
 Files passed together must have the same columns: the first file's header is
 written once for all rows.
@@ -37,10 +40,11 @@ import argparse
 import csv
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import paths, table
+from lib.divisions import Level
 
 # The 56 ethnic names, shared with misc/五十六民族.csv
 ETHNIC_PATH = paths.REPO_ROOT / 'misc' / '五十六民族.csv'
@@ -234,6 +238,19 @@ def split_name(name, type_):
 def proper_of(name):
     """Return the proper-name part of 「专名:通名」."""
     return name.split(':')[0]
+
+
+def region_rows(regions: Sequence[Tuple[str, str]], parent: str,
+                type_) -> List[List[str]]:
+    """Prefecture-level rows for [(code, name)] geographic groups under parent.
+
+    An empty type leaves the names unmarked; otherwise the name takes the
+    type's generic part, e.g. 香港島:區域.
+    """
+    suffix = suffix_of(type_)
+    return [[Level.PREFECTURE, parent, code, type_,
+             f'{name}:{suffix}' if type_ else name]
+            for code, name in regions]
 
 
 def main(argv: Optional[List[str]] = None) -> int:

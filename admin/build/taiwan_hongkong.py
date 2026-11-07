@@ -71,11 +71,9 @@ from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import paths, table
+from lib.divisions import Level
 from lib.jsonfile import read_json, write_json
-from lib.level import Level
-
-from mark import proper_of, split_name
-from regions import region_rows
+from lib.mark import proper_of, region_rows, split_name
 
 
 def _load_source(name: str, filename: str):
