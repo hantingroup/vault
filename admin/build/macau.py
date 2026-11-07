@@ -29,22 +29,22 @@ error rather than a silently missing row.
 """
 
 import argparse
-import json
 import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import paths, table
+from lib.jsonfile import read_json
+from lib.level import Level
 
-sys.path.insert(0, str(paths.BUILD_DIR))
-from level import Level
-from mark import split_name, suffix_of
+from mark import split_name
+from regions import region_rows
 
-DISTRICTS_PATH = paths.DIST_DIR / 'dsec.gov.mo' / 'districts.csv'
+DISTRICTS_PATH = paths.DSEC_DISTRICTS
 OUT = paths.DIST_DIR / '澳门.csv'
 
-DATA = json.loads((paths.REFS_DIR / 'macau.json').read_text(encoding='utf-8'))
+DATA = read_json(paths.REFS_DIR / 'macau.json')
 
 # The first row is the SAR itself, which counts as province level here. parent is
 # the first digit of the region, matching dmfw: 7 Taiwan, 8 Hong Kong/Macau
@@ -73,15 +73,6 @@ GROUPS = [tuple(row) for row in DATA['groups']]
 # Yearbook district name -> group name in GROUPS. A renamed district in a new
 # edition fails here
 DISTRICT_GROUP = DATA['district_group']
-
-
-def mo_region_rows(type_):
-    rows = []
-    for code, name in MO_REGIONS:
-        suffix = suffix_of(type_)
-        rows.append([Level.PREFECTURE, '82', code, type_,
-                     f'{name}:{suffix}' if type_ else name])
-    return rows
 
 
 def read_districts(path: Path) -> List[Tuple[int, str]]:
@@ -157,7 +148,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     rows = [TOP]
     if not args.no_mo_regions:
-        rows += mo_region_rows(args.mo_regions)
+        rows += region_rows(MO_REGIONS, '82', args.mo_regions)
     rows += mo_rows(districts, args.no_mo_regions)
 
     table.write_table(args.output, rows)

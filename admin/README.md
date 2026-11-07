@@ -19,19 +19,22 @@
         dsec.gov.mo.py
       build/                   统一后处理
         build.py               依次运行三个 builder
-        level.py               行政级别 `Level`
         mark.py                「专名:通名」标记与台港澳通名规则
+        regions.py             港澳预置地理分组行
         mainland.py            dist/dmfw -> dist/省市区县、乡镇街道*
         taiwan_hongkong.py     dist/citypopulation + huiruisoft -> dist/台湾、香港
         macau.py               dist/dsec + refs/macau.json -> dist/澳门
       scripts/                 成品表的合并与拆分
         merge.py / split.py
       lib/                     各脚本共用的工具（不单独运行）
-        paths.py               admin/ 下的路径
-        table.py               成品表读写、查重、按 code 排序、分级统计
-        source.py              抓取的 fetch/parse/缓存基类 Source
+        paths.py               admin/ 下的路径与来源表位置
+        table.py               成品表/来源表读写、查重、按 code 排序、分级统计
+        level.py               行政级别 `Level`
+        divisions.py           区划码规则、撤销标记
+        source.py              抓取的 fetch/parse/缓存基类 Source、重试
         jsonl.py               追加式 JSONL 缓存
-        htmltext.py            HTML 片段转文本
+        jsonfile.py            JSON 文件读写
+        htmltext.py            HTML 正则与片段转文本
       refs/                    后处理参考数据（不是来源表，也不是成品）
         order.json             台港码值与同级顺序（huiruisoft 对照）
         macau.json             澳门分区归组与码值布局
@@ -39,7 +42,7 @@
         dmfw.mca.gov.cn/
           divisions.csv  divisions.revoked.csv
         huiruisoft.com/
-          2022.csv  all.csv
+          2022.csv  all.csv  2022.patch.csv
         citypopulation.de/
           china.csv taiwan.csv hongkong.csv macau.csv
         dsec.gov.mo/districts.csv
@@ -53,6 +56,17 @@
 脚本都是按路径直接运行的，没有父包，所以用不了 `from ..paths import ...` 这种
 相对导入；共用模块放在 `lib/`，脚本开头把 `admin/` 加进 `sys.path` 后
 `from lib import paths, table`。
+
+`lib/` 里的模块：
+
+- `paths.py`：`admin/` 路径与各来源表位置。
+- `table.py`：CSV 读写（成品五列与来源任意列）、查重、排序、分级统计。
+- `level.py`：行政级别 `Level`（0 国、1 省、2 地、3 县、4 乡）。
+- `divisions.py`：区划码的父级推导、直辖市与省直管规则、撤销标记。
+- `source.py`：抓取基类 `Source`/`ParsedSource`、重试与 JSON 读取。
+- `jsonl.py`：追加式 JSONL 缓存。
+- `jsonfile.py`：`refs/` 与缓存的 JSON 读写。
+- `htmltext.py`：两个 HTML 爬虫共用的表格正则与文本提取。
 
 ## 来源脚本与来源表
 
@@ -110,7 +124,11 @@
 全国县及以上汇总写到 `dist/huiruisoft.com/2022.csv`（`行政区划代码,行政区划名称`），
 用来和 dmfw 的表对码、对名。更深的层级用 `-r` 按需抓取：站点到乡镇页为止，
 每页列出村/居委会；全层抓取写到 `dist/huiruisoft.com/all.csv`，共 44,686 个页面、
-657,704 行（村/居委会占大头）。`--cached` 只用缓存重建，不联网，缺的页面单独计数。
+657,704 行（村/居委会占大头）。`all.csv` 包含 `2022.csv` 的全部 3,208 个 code 且
+名称一致，另有 424 个汇总页没有的 6 位码（递归时才露出的单位，如 710100 台北市、
+460321 西沙群岛）。这 424 条另存为 `dist/huiruisoft.com/2022.patch.csv`（列同
+`2022.csv`，按 code 排序），用来给汇总页补码。`--cached` 只用缓存重建，不联网，
+缺的页面单独计数。
 
 缓存 `.cache/huiruisoft.com/pages.jsonl` 存解析后的结果，不存 HTML：每页一行
 `{page, ok, rows, links}`，成功时带该页的表格行和待抓的子页面，失败时记
@@ -134,10 +152,11 @@
 
 ## 后处理 `build/`
 
-- `level.py`：行政级别 `Level`（0 国、1 省、2 地、3 县、4 乡）。
 - `mark.py`：把名称标成「专名:通名」，内地按 type 定通名，台港澳按各自 type 定；
   民族名取自 `misc/五十六民族.csv`；市辖区名以「新区」「矿区」结尾时，前面至少
   两个字才把它当通名（清新区 → 清新:区，矿区 → 矿:区，浦东新区 → 浦东:新区）。
+- `regions.py`：香港島/九龍/新界、澳門半島/氹仔/路環/路氹城等预置地理分组行，
+  供 `macau.py`、`taiwan_hongkong.py` 共用。
 - `build.py`：依次运行 `mainland.py`、`macau.py`、`taiwan_hongkong.py`。
 - `mainland.py`：读 `dist/dmfw.mca.gov.cn/divisions.csv` 和 `divisions.revoked.csv`，
   按 code 推导级别和父级，用 `mark.py` 标名称；省市县写 `省市区县.csv`，乡镇街道写

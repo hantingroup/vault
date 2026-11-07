@@ -44,7 +44,6 @@ admin/.cache/citypopulation.de/ (--refresh refetches).
 """
 
 import argparse
-import csv
 import heapq
 import re
 import sys
@@ -53,8 +52,9 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lib import paths
-from lib.htmltext import text as _text
+from lib import paths, table
+from lib.htmltext import (ATTR_RE, CELL_RE, CLASS_RE, HREF_RE, ROW_RE,
+                          text as _text)
 from lib.source import Source
 
 CACHE_DIR = paths.CACHE_DIR / 'citypopulation.de'
@@ -63,12 +63,7 @@ BASE_URL = 'https://www.citypopulation.de/'
 TABLE_RE = re.compile(r'<table[^>]*\bid="tl"[^>]*>(.*?)</table>', re.S)
 THEAD_RE = re.compile(r'<thead>(.*?)</thead>', re.S)
 TBODY_RE = re.compile(r'<tbody([^>]*)>(.*?)</tbody>', re.S)
-ROW_RE = re.compile(r'<tr([^>]*)>(.*?)</tr>', re.S)
-CELL_RE = re.compile(r'<t([dh])([^>]*)>(.*?)</t[dh]>', re.S)
-ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
-CLASS_RE = re.compile(r'class="([^"]*)"')
 BRACKET_RE = re.compile(r'\[(.*?)\]', re.S)
-HREF_RE = re.compile(r'href="([^"]*)"')
 
 # Columns every page has, in output order. The page-dependent columns (one per
 # population date, then url) follow them.
@@ -389,12 +384,10 @@ def walk(url: str, refresh: bool = False) -> List[Dict[str, str]]:
     return merge_rows(pages)
 
 
-def write_csv(rows: List[Dict[str, str]], stream) -> None:
+def write_csv(rows: List[Dict[str, str]], target) -> None:
     # Recursive output can mix pages with different population columns
     fields = list(dict.fromkeys(key for row in rows for key in row))
-    writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
-    writer.writeheader()
-    writer.writerows(rows)
+    table.write_dicts(target, rows, fields)
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -412,12 +405,10 @@ def main(argv: Optional[List[str]] = None) -> int:
         print('No units parsed from the page; check the URL or the page layout.', file=sys.stderr)
         return 1
     if args.output:
-        with open(args.output, 'w', newline='', encoding='utf-8') as f:
-            write_csv(rows, f)
+        write_csv(rows, args.output)
         print(f'{len(rows)} rows -> {args.output}', file=sys.stderr)
     else:
-        sys.stdout.reconfigure(encoding='utf-8')
-        write_csv(rows, sys.stdout)
+        write_csv(rows, table.stdout())
     return 0
 
 

@@ -65,25 +65,22 @@ Usage (from admin/build):
 import argparse
 import csv
 import importlib.util
-import json
 import sys
 from pathlib import Path
 from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import paths, table
+from lib.jsonfile import read_json, write_json
+from lib.level import Level
 
-sys.path.insert(0, str(paths.BUILD_DIR))
-from level import Level
-from mark import proper_of, split_name, suffix_of
-
-SRC_DIR = paths.SRC_DIR
-DIST_DIR = paths.DIST_DIR
+from mark import proper_of, split_name
+from regions import region_rows
 
 
 def _load_source(name: str, filename: str):
     """Load a source module by path; its filename contains dots (huiruisoft.com.py)."""
-    path = SRC_DIR / filename
+    path = paths.SRC_DIR / filename
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
@@ -93,8 +90,8 @@ def _load_source(name: str, filename: str):
 _huiruisoft = _load_source('huiruisoft_source', 'huiruisoft.com.py')
 fetch_huiruisoft, parse_huiruisoft = _huiruisoft.fetch, _huiruisoft.parse
 
-OUT_TAIWAN = DIST_DIR / '台湾.csv'
-OUT_HONGKONG = DIST_DIR / '香港.csv'
+OUT_TAIWAN = paths.DIST_DIR / '台湾.csv'
+OUT_HONGKONG = paths.DIST_DIR / '香港.csv'
 
 # The top row is the country/SAR itself, which counts as province level here.
 # Taiwan's name and type follow GB/T 2260 (710000 臺灣省); Hong Kong uses the
@@ -117,14 +114,6 @@ TOPS_CODE = {page: row[2] for page, row in TOPS.items()}
 HK_REGIONS = [('8101', '香港島'), ('8102', '九龍'), ('8103', '新界')]
 
 
-def hk_region_rows(type_):
-    rows = []
-    for code, name in HK_REGIONS:
-        suffix = suffix_of(type_)
-        rows.append([Level.PREFECTURE, '81', code, type_,
-                     f'{name}:{suffix}' if type_ else name])
-    return rows
-
 # proper name -> region. Codes within a region follow huiruisoft order (see the
 # '81/3' group in the ordering table), numbered from 01. Page names are
 # traditional, so the keys are too.
@@ -137,8 +126,8 @@ HK_DISTRICTS = {
 }
 
 SOURCES = {
-    'taiwan': paths.DIST_DIR / 'citypopulation.de' / 'taiwan.csv',
-    'hongkong': paths.DIST_DIR / 'citypopulation.de' / 'hongkong.csv',
+    'taiwan': paths.CP_TAIWAN,
+    'hongkong': paths.CP_HONGKONG,
 }
 
 # Page status label -> (repository type, level). Levels follow the repository:
@@ -315,7 +304,7 @@ def fetch_order(refresh=False):
     old = {}
     if ORDER_PATH.exists():
         try:
-            old = json.loads(ORDER_PATH.read_text(encoding='utf-8'))
+            old = read_json(ORDER_PATH)
         except ValueError:
             print(f'Warning: cannot read {ORDER_PATH}; treating it as absent', file=sys.stderr)
     old_entries = [entry for entries in old.values() for entry in entries]
@@ -369,9 +358,7 @@ def fetch_order(refresh=False):
             print(f'Warning: {site_name} from huiruisoft 71/{prefix}00 is not on the page, skipping',
                   file=sys.stderr)
 
-    ORDER_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ORDER_PATH.write_text(json.dumps(order, ensure_ascii=False) + '\n',
-                          encoding='utf-8', newline='\n')
+    write_json(ORDER_PATH, order)
     print(f'Ordering table: {sum(map(len, order.values()))} entries in {len(order)} groups '
           f'-> {ORDER_PATH}', file=sys.stderr)
     return order
@@ -382,7 +369,7 @@ def load_order():
     global ORDER
     if ORDER is None:
         if ORDER_PATH.exists():
-            ORDER = json.loads(ORDER_PATH.read_text(encoding='utf-8'))
+            ORDER = read_json(ORDER_PATH)
         else:
             print(f'{ORDER_PATH} not found; building the huiruisoft ordering table first',
                   file=sys.stderr)
@@ -482,11 +469,6 @@ def top_rows(page):
     return [[level, parent, code, type_, name]]
 
 
-def write_table(rows, path):
-    """Sort, check for duplicates and write one table."""
-    table.write_table(path, rows)
-
-
 def main(argv: Optional[list] = None) -> None:
     parser = argparse.ArgumentParser(
         description='Build the Taiwan and Hong Kong tables from the citypopulation.de source tables.',
@@ -508,15 +490,15 @@ def main(argv: Optional[list] = None) -> None:
     rows = top_rows('taiwan')
     used |= {row[2] for row in rows}
     rows += build('taiwan', used)
-    write_table(rows, OUT_TAIWAN)
+    table.write_table(OUT_TAIWAN, rows)
 
     used = set()
     rows = top_rows('hongkong')
     if not args.no_hk_regions:
-        rows += hk_region_rows(args.hk_regions)
+        rows += region_rows(HK_REGIONS, '81', args.hk_regions)
     used |= {row[2] for row in rows}
     rows += build('hongkong', used, no_hk_regions=args.no_hk_regions)
-    write_table(rows, OUT_HONGKONG)
+    table.write_table(OUT_HONGKONG, rows)
 
 
 if __name__ == '__main__':

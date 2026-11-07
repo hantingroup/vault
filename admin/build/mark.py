@@ -35,13 +35,12 @@ the new form is written. Repeated runs are stable.
 
 import argparse
 import csv
-import io
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lib import paths
+from lib import paths, table
 
 # The 56 ethnic names, shared with misc/五十六民族.csv
 ETHNIC_PATH = paths.REPO_ROOT / 'misc' / '五十六民族.csv'
@@ -248,7 +247,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                              '(default: admin/dist/省市区县.csv)')
     args = parser.parse_args(argv)
     paths = args.paths
-    out = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', newline='\n')
+    out = table.stdout()
     writer = csv.writer(out, lineterminator='\n')
     header_written = False
     total = marked = 0

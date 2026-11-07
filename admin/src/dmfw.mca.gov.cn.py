@@ -34,36 +34,32 @@ refetches everything.
 """
 
 import argparse
-import re
 import sys
 import threading
+import urllib.error
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-import requests
-from pydantic import BaseModel, model_validator
-from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
-
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import paths
+from lib.divisions import MUNICIPALITY_CODES, REVOKED_PATTERN
 from lib.jsonl import JsonlCache
+from lib.source import Source, retry_call
 from lib.table import write_rows
 
 API_URL = 'https://dmfw.mca.gov.cn/9095/xzqh/getList'
-HEADERS = {
+MAX_WORKERS = 6
+OUTPUT_PATH = paths.DMFW_DIVISIONS
+CACHE_DIR = paths.CACHE_DIR / 'dmfw.mca.gov.cn'
+CACHE_PATH = CACHE_DIR / 'cache.jsonl'
+SOURCE = Source('dmfw.mca.gov.cn', timeout=30)
+SOURCE.headers = {
     'User-Agent': ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
                    '(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'),
     'Referer': 'https://dmfw.mca.gov.cn/',
 }
-MAX_WORKERS = 6
-OUTPUT_PATH = paths.DIST_DIR / 'dmfw.mca.gov.cn' / 'divisions.csv'
-CACHE_DIR = paths.CACHE_DIR / 'dmfw.mca.gov.cn'
-CACHE_PATH = CACHE_DIR / 'cache.jsonl'
-# Revoked township-level divisions, e.g. 「北关街道（撤销）」 or 「岭上乡（2021年撤销）」
-REVOKED_PATTERN = re.compile(r'（[^）]*撤[销分][^）]*）')
-# Municipalities have no prefecture level; they are expanded by province code
-MUNICIPALITY_CODES = {'11', '12', '31', '50'}
 
 # Every name seen for a code, primary name first; some codes merge a town and a
 # farm and come back with several names (659001100: 北泉镇 / 石北泉镇 /
@@ -79,26 +75,26 @@ BAR_WIDTH = 30
 NOTE_WIDTH = 26
 
 
-class Node(BaseModel):
+@dataclass
+class Node:
     code: str
     name: str
     level: int          # from the API; unused by the main logic
     type: str
-    children: List['Node'] = []
+    children: List['Node'] = field(default_factory=list)
 
-    @model_validator(mode='before')
-    @classmethod
-    def preprocess(cls, data):
-        if isinstance(data, dict):
-            if data.get('code') == '00':
-                data['name'] = '全国'
-            # Taiwan province comes back as a placeholder without a code
-            if data.get('name') == '台湾省':
-                data['code'] = '71'
-                data['children'] = []
-            if not isinstance(data.get('children'), list):
-                data['children'] = []
-        return data
+
+def node_of(data: dict) -> Node:
+    """Build a Node tree from one API response, normalizing the two placeholders."""
+    if data.get('code') == '00':
+        data['name'] = '全国'
+    # Taiwan province comes back as a placeholder without a code
+    if data.get('name') == '台湾省':
+        data['code'] = '71'
+        data['children'] = []
+    children = data.get('children') if isinstance(data.get('children'), list) else []
+    return Node(code=data['code'], name=data['name'], level=int(data['level']),
+                type=data['type'], children=[node_of(child) for child in children])
 
 
 def load_cache() -> None:
@@ -193,20 +189,17 @@ def rebuild(code: str, path: Optional[set] = None) -> Node:
                 children=children)
 
 
-@retry(
-    stop=stop_after_attempt(5),
-    wait=wait_exponential(multiplier=1, min=1, max=10),
-    retry=retry_if_exception_type((requests.exceptions.RequestException, ValueError)),
-    reraise=True
-)
 def request_node(code: str, max_level: int) -> dict:
-    resp = requests.get(API_URL, params={'code': code, 'trimCode': True, 'maxLevel': max_level},
-                        headers=HEADERS, timeout=30)
-    resp.raise_for_status()
-    payload = resp.json()
-    if not payload.get('data'):
-        raise ValueError(f"Unexpected response for {code}: {payload}")
-    return payload['data']
+    """Request one node, retrying transport failures and empty responses."""
+    def call():
+        payload = SOURCE.get_json(API_URL, params={'code': code, 'trimCode': True,
+                                                   'maxLevel': max_level})
+        if not payload.get('data'):
+            raise ValueError(f"Unexpected response for {code}: {payload}")
+        return payload['data']
+
+    return retry_call(call, attempts=5, backoff=1.0, max_backoff=10.0,
+                      retry_on=(urllib.error.URLError, OSError, ValueError))
 
 
 def fetch_node(code: str, max_level: int, refresh: bool = False) -> Node:
@@ -229,7 +222,7 @@ def fetch_node(code: str, max_level: int, refresh: bool = False) -> Node:
         save_record({'kind': 'fetch', 'code': code, 'max_level': max_level,
                      'ok': False, 'error': f'{type(exc).__name__}: {exc}'})
         raise
-    node = Node.model_validate(data)
+    node = node_of(data)
     with CACHE_LOCK:
         for record in flatten(node, max_level):
             merge_node(record)

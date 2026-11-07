@@ -39,7 +39,6 @@ code into one table with the district page's columns.
 """
 
 import argparse
-import csv
 import posixpath
 import re
 import sys
@@ -48,15 +47,12 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from lib.htmltext import text as _text
+from lib import table
+from lib.htmltext import CELL_RE, HREF_RE, ROW_RE, TABLE_RE, text as _text
 from lib.source import ParsedSource
 
 BASE = 'https://www.huiruisoft.com/district/'
 
-TABLE_RE = re.compile(r'<table[^>]*>(.*?)</table>', re.S)
-ROW_RE = re.compile(r'<tr[^>]*>(.*?)</tr>', re.S)
-CELL_RE = re.compile(r'<t[dh][^>]*>(.*?)</t[dh]>', re.S)
-HREF_RE = re.compile(r'href="([^"]+)"')
 # Child pages are relative numeric paths (110000.html, 11/110101.html); the
 # summary page also links a download (/data/...) and the layout links out
 CHILD_RE = re.compile(r'[0-9/]+\.html')
@@ -86,14 +82,6 @@ class Huiruisoft(ParsedSource):
 
 
 SOURCE = Huiruisoft()
-# page -> cached entry, last line wins
-PAGES: Dict[str, dict] = SOURCE.entries
-CACHE_PATH = SOURCE.cache.path
-
-
-def load_cache() -> None:
-    """Load parsed pages, skipping malformed lines."""
-    SOURCE.load()
 
 
 def fetch(page: str, refresh: bool = False) -> str:
@@ -141,10 +129,10 @@ def child_page(page: str, href: str) -> str:
 
 def _code_table(html: str):
     """(header cells, [(data cells, hrefs)]) for the page's code+name table."""
-    for table in TABLE_RE.findall(html):
+    for table_html in TABLE_RE.findall(html):
         rows = []
-        for tr in ROW_RE.findall(table):
-            rows.append(([_text(cell) for cell in CELL_RE.findall(tr)],
+        for _, tr in ROW_RE.findall(table_html):
+            rows.append(([_text(cell) for _, _, cell in CELL_RE.findall(tr)],
                          HREF_RE.findall(tr)))
         for i, (cells, _) in enumerate(rows):
             if len(cells) >= 2 and cells[0] in CODE_FIELDS and cells[1] in NAME_FIELDS:
@@ -198,17 +186,9 @@ def walk(page: str, refresh: bool, offline: bool) -> Tuple[List[Dict[str, str]],
 
 def write_csv(path: Optional[Path], fields: List[str], rows: List[Dict[str, str]]) -> None:
     """Write the rows to path, or to stdout when path is None."""
+    table.write_dicts(path or table.stdout(), rows, fields)
     if path:
-        with open(path, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
-            writer.writeheader()
-            writer.writerows(rows)
         print(f'{len(rows)} rows -> {path}', file=sys.stderr)
-    else:
-        sys.stdout.reconfigure(encoding='utf-8')
-        writer = csv.DictWriter(sys.stdout, fieldnames=fields, lineterminator='\n')
-        writer.writeheader()
-        writer.writerows(rows)
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -223,7 +203,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help='use only the cache; never download a missing page')
     args = ap.parse_args(argv)
 
-    load_cache()
+    SOURCE.load()
     failed = 0
     if args.recursive:
         rows, failed, _ = walk(args.page, args.refresh, args.cached)

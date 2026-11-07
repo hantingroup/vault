@@ -5,7 +5,12 @@ User-Agent and timeout:
 
     src = Source('dsec.gov.mo', timeout=300)
     src.download(url, path)
+    src.cached_download(url, path)
     page = src.get(url, quote=True)
+    data = src.get_json(url, params={'code': '11'})
+
+retry_call wraps a fetch+parse step with exponential backoff when a site needs
+more than one attempt.
 
 ParsedSource is for sites crawled one page at a time, where each page's parsed
 result is cached as one JSONL record. Subclasses implement fetch(key) and
@@ -13,17 +18,34 @@ parse(key, raw); entry(key) handles cache lookup, retries, offline mode and
 failure recording, so an interrupted crawl resumes from what it already read.
 """
 
+import json
 import sys
 import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from typing import Dict, Optional
+from typing import Any, Dict, Optional, Tuple, Type
 
 from lib import paths
 from lib.jsonl import JsonlCache
 
 HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+
+
+def retry_call(func, *, attempts: int = 3, backoff: float = 1.0,
+               max_backoff: float = 10.0,
+               retry_on: Tuple[Type[BaseException], ...] = (Exception,)):
+    """Call func, retrying retry_on with exponential backoff.
+
+    The last failure is re-raised, so the caller sees the original exception.
+    """
+    for attempt in range(1, attempts + 1):
+        try:
+            return func()
+        except retry_on:
+            if attempt == attempts:
+                raise
+            time.sleep(min(backoff * 2 ** (attempt - 1), max_backoff))
 
 
 class Source:
@@ -56,6 +78,11 @@ class Source:
         with urllib.request.urlopen(request, timeout=timeout or self.timeout) as response:
             return response.read().decode('utf-8')
 
+    def get_json(self, url: str, *, params: Optional[dict] = None,
+                 timeout: Optional[float] = None) -> Any:
+        """Download and decode a JSON document."""
+        return json.loads(self.get(url, params=params, timeout=timeout))
+
     def download(self, url: str, path: Path, *, timeout: Optional[float] = None) -> None:
         """Download a binary file to path."""
         print(f'Downloading {url}', file=sys.stderr)
@@ -72,6 +99,14 @@ class Source:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(page, encoding='utf-8', newline='\n')
         return page
+
+    def cached_download(self, url: str, path: Path, *,
+                        timeout: Optional[float] = None) -> Path:
+        """Download a binary file when missing or refreshing, and return its path."""
+        path = Path(path)
+        if not path.exists() or self.refresh:
+            self.download(url, path, timeout=timeout)
+        return path
 
 
 class ParsedSource(Source):
@@ -120,21 +155,14 @@ class ParsedSource(Source):
         if offline:
             return entry or {self.key_field: key, 'ok': False, 'error': 'not cached'}
 
-        error: Optional[Exception] = None
         # A long crawl hits transient timeouts; retry briefly before giving up
-        for attempt in range(self.retries):
-            try:
-                entry = dict(self.parse(key, self.fetch(key)), ok=True)
-                entry.setdefault(self.key_field, key)
-                break
-            except Exception as exc:
-                entry = None
-                error = exc
-                if attempt < self.retries - 1:
-                    time.sleep(1 + attempt)
-        if entry is None:
+        try:
+            entry = retry_call(lambda: dict(self.parse(key, self.fetch(key)), ok=True),
+                               attempts=self.retries)
+        except Exception as exc:
             entry = {self.key_field: key, 'ok': False,
-                     'error': f'{type(error).__name__}: {error}'}
+                     'error': f'{type(exc).__name__}: {exc}'}
+        entry.setdefault(self.key_field, key)
         self.entries[key] = entry
         self.cache.append(entry)
         return entry

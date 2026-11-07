@@ -30,7 +30,6 @@ Usage (from admin):
 """
 
 import argparse
-import json
 import logging
 import re
 import sys
@@ -42,6 +41,7 @@ from pypdf import PdfReader
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib import paths
+from lib.jsonfile import read_json
 from lib.source import Source
 from lib.table import write_rows
 
@@ -50,7 +50,7 @@ logging.getLogger('pypdf').setLevel(logging.ERROR)
 
 CACHE_DIR = paths.CACHE_DIR / 'dsec.gov.mo'
 CACHE_JSON = CACHE_DIR / 'releases_General.json'
-OUTPUT_PATH = paths.DIST_DIR / 'dsec.gov.mo' / 'districts.csv'
+OUTPUT_PATH = paths.DSEC_DISTRICTS
 FIELDS = ['num', 'name']
 SITE = 'https://www.dsec.gov.mo'
 RELEASES_URL = f'{SITE}/StatisticsJSON/AllReleases_zh-MO_General.json'
@@ -68,16 +68,12 @@ LATIN_RE = re.compile(r'[A-Za-z]')
 
 def fetch(refresh: bool = False) -> Path:
     """Download the latest yearbook PDF and return its local path; reuse the cache when present."""
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    if refresh or not CACHE_JSON.exists():
-        SOURCE.download(RELEASES_URL, CACHE_JSON)
+    SOURCE.refresh = refresh
+    SOURCE.cached_download(RELEASES_URL, CACHE_JSON)
     # The site's JSON has a BOM
-    data = json.loads(CACHE_JSON.read_text(encoding='utf-8-sig'))
+    data = read_json(CACHE_JSON, encoding='utf-8-sig')
     year, link = _yearbook_pdf(data)
-    path = CACHE_DIR / f'yearbook_{year}.pdf'
-    if refresh or not path.exists():
-        SOURCE.download(urljoin(SITE, link), path)
-    return path
+    return SOURCE.cached_download(urljoin(SITE, link), CACHE_DIR / f'yearbook_{year}.pdf')
 
 
 def parse(path: Path) -> List[Tuple[int, str]]:
