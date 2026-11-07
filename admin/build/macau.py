@@ -29,23 +29,22 @@ error rather than a silently missing row.
 """
 
 import argparse
-import csv
 import json
 import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-BUILD_DIR = Path(__file__).resolve().parent     # build
-ADMIN_DIR = BUILD_DIR.parent                    # admin
-DIST_DIR = ADMIN_DIR / 'dist'
-DISTRICTS_PATH = ADMIN_DIR / 'dist' / 'dsec.gov.mo' / 'districts.csv'
-OUT = DIST_DIR / '澳门.csv'
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib import paths, table
 
-sys.path.insert(0, str(BUILD_DIR))
+sys.path.insert(0, str(paths.BUILD_DIR))
 from level import Level
 from mark import split_name, suffix_of
 
-DATA = json.loads((ADMIN_DIR / 'refs' / 'macau.json').read_text(encoding='utf-8'))
+DISTRICTS_PATH = paths.DIST_DIR / 'dsec.gov.mo' / 'districts.csv'
+OUT = paths.DIST_DIR / '澳门.csv'
+
+DATA = json.loads((paths.REFS_DIR / 'macau.json').read_text(encoding='utf-8'))
 
 # The first row is the SAR itself, which counts as province level here. parent is
 # the first digit of the region, matching dmfw: 7 Taiwan, 8 Hong Kong/Macau
@@ -87,11 +86,7 @@ def mo_region_rows(type_):
 
 def read_districts(path: Path) -> List[Tuple[int, str]]:
     """Read the source table into [(number, district name)], in file order."""
-    with open(path, newline='', encoding='utf-8') as f:
-        rows = list(csv.DictReader(f))
-    missing = {'num', 'name'} - set(rows[0] if rows else {})
-    if missing:
-        raise ValueError(f'{path}: missing column(s): {", ".join(sorted(missing))}')
+    rows = table.read_dicts(path, required={'num', 'name'})
     return [(int(row['num']), row['name']) for row in rows]
 
 
@@ -165,24 +160,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         rows += mo_region_rows(args.mo_regions)
     rows += mo_rows(districts, args.no_mo_regions)
 
-    seen = {}
-    for level, parent, code, type_, name in rows:
-        if code in seen:
-            raise ValueError(f'{code} duplicated: {seen[code]} / {name}')
-        seen[code] = name
-
-    rows.sort(key=lambda r: r[2])
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.output, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f, lineterminator='\n')
-        writer.writerow(['level', 'parent', 'code', 'type', 'name'])
-        writer.writerows(rows)
-    counts = {}
-    for level, _, _, type_, _ in rows:
-        counts[(level, type_)] = counts.get((level, type_), 0) + 1
-    print(f'{len(rows)} rows -> {args.output}', file=sys.stderr)
-    for (level, type_), n in sorted(counts.items()):
-        print(f'  level {level} {type_ or "(none)"}: {n}', file=sys.stderr)
+    table.write_table(args.output, rows)
     return 0
 
 

@@ -22,23 +22,20 @@ Names that cannot be marked are kept as-is and listed on stderr.
 """
 
 import argparse
-import csv
 import re
 import sys
 from pathlib import Path
 from typing import Dict, List, Optional
 
-BUILD_DIR = Path(__file__).resolve().parent     # build
-ADMIN_DIR = BUILD_DIR.parent                    # admin
-SOURCE_PATH = ADMIN_DIR / 'dist' / 'dmfw.mca.gov.cn' / 'divisions.csv'
-REVOKED_SOURCE_PATH = ADMIN_DIR / 'dist' / 'dmfw.mca.gov.cn' / 'divisions.revoked.csv'
-DIST_DIR = ADMIN_DIR / 'dist'
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib import paths, table
 
-sys.path.insert(0, str(BUILD_DIR))
+sys.path.insert(0, str(paths.BUILD_DIR))
 import mark
 from level import Level
 
-FIELDS = ['level', 'parent', 'code', 'type', 'name']
+SOURCE_PATH = paths.DIST_DIR / 'dmfw.mca.gov.cn' / 'divisions.csv'
+REVOKED_SOURCE_PATH = paths.DIST_DIR / 'dmfw.mca.gov.cn' / 'divisions.revoked.csv'
 
 # Municipality codes
 MUNICIPALITY_CODES = {'11', '12', '31', '50'}
@@ -79,12 +76,7 @@ def parent_of(code: str) -> str:
 
 
 def read_divisions(path: Path) -> List[Dict[str, str]]:
-    with open(path, newline='', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        missing = {'code', 'type', 'name'} - set(reader.fieldnames or [])
-        if missing:
-            raise ValueError(f'{path}: missing column(s): {", ".join(sorted(missing))}')
-        return list(reader)
+    return table.read_dicts(path, required={'code', 'type', 'name'})
 
 
 def is_revoked(row: Dict[str, str]) -> bool:
@@ -95,11 +87,7 @@ def is_revoked(row: Dict[str, str]) -> bool:
 
 
 def write_csv(path: Path, rows: List[List[str]]) -> None:
-    with open(path, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f, lineterminator='\n')
-        writer.writerow(FIELDS)
-        for row in sorted(rows, key=lambda r: r[2]):
-            writer.writerow(row)
+    table.write_table(path, rows, counts=False)
 
 
 def build(divisions: List[Dict[str, str]], out_dir: Path,
@@ -138,13 +126,9 @@ def build(divisions: List[Dict[str, str]], out_dir: Path,
         print(f'{skipped} row(s) with an invalid code length skipped', file=sys.stderr)
     upper = [row for row in rows if row[0] != Level.TOWNSHIP]
     townships = [row for row in rows if row[0] == Level.TOWNSHIP]
-    out_dir.mkdir(parents=True, exist_ok=True)
     write_csv(out_dir / '省市区县.csv', upper)
-    print(f"Exported 省市区县.csv with {len(upper)} records", file=sys.stderr)
     write_csv(out_dir / '乡镇街道.csv', townships)
-    print(f"Exported 乡镇街道.csv with {len(townships)} records", file=sys.stderr)
     write_csv(out_dir / '乡镇街道.revoked.csv', revoked_rows)
-    print(f"Exported 乡镇街道.revoked.csv with {len(revoked_rows)} records", file=sys.stderr)
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -155,7 +139,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help='active divisions (default: dist/dmfw.mca.gov.cn/divisions.csv)')
     parser.add_argument('--revoked-source', type=Path, default=REVOKED_SOURCE_PATH,
                         help='revoked divisions (default: dist/dmfw.mca.gov.cn/divisions.revoked.csv)')
-    parser.add_argument('--output-dir', type=Path, default=DIST_DIR,
+    parser.add_argument('--output-dir', type=Path, default=paths.DIST_DIR,
                         help='write tables here (default: dist/)')
     args = parser.parse_args(argv)
 

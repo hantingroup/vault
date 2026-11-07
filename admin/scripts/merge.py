@@ -8,12 +8,12 @@ that do not carry one. split.py is the inverse.
 """
 
 import argparse
-import csv
 import sys
-from operator import itemgetter
+from pathlib import Path
 from typing import List, Optional
 
-FIELDS = ['level', 'parent', 'code', 'type', 'name']
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib.table import FIELDS, read_dicts, write_rows
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -27,17 +27,16 @@ def main(argv: Optional[List[str]] = None) -> int:
     rows = []
     for arg in args.files:
         filename, level = arg.split('@') if '@' in arg else (arg, None)
-        with open(filename, newline='', encoding='utf-8') as f:
-            for row in csv.DictReader(f):
-                if level is not None:
-                    row['level'] = level
-                rows.append([row[field] for field in FIELDS])
+        # A file given @LEVEL may omit the level column
+        required = {'parent', 'code', 'type', 'name'}
+        if level is None:
+            required.add('level')
+        for row in read_dicts(Path(filename), required):
+            if level is not None:
+                row['level'] = level
+            rows.append([row[field] for field in FIELDS])
 
-    rows.sort(key=itemgetter(FIELDS.index('code')))
-
-    writer = csv.writer(sys.stdout, lineterminator='\n')
-    writer.writerow(FIELDS)
-    writer.writerows(rows)
+    write_rows(sys.stdout, FIELDS, rows, sort_key=FIELDS.index('code'))
     return 0
 
 

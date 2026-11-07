@@ -48,18 +48,17 @@ import csv
 import heapq
 import re
 import sys
-import unicodedata
 import urllib.parse
-import urllib.request
-from html import unescape
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-SRC_DIR = Path(__file__).resolve().parent       # src
-ADMIN_DIR = SRC_DIR.parent                      # admin
-CACHE_DIR = ADMIN_DIR / '.cache' / 'citypopulation.de'
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib import paths
+from lib.htmltext import text as _text
+from lib.source import Source
+
+CACHE_DIR = paths.CACHE_DIR / 'citypopulation.de'
 BASE_URL = 'https://www.citypopulation.de/'
-HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 TABLE_RE = re.compile(r'<table[^>]*\bid="tl"[^>]*>(.*?)</table>', re.S)
 THEAD_RE = re.compile(r'<thead>(.*?)</thead>', re.S)
@@ -68,7 +67,6 @@ ROW_RE = re.compile(r'<tr([^>]*)>(.*?)</tr>', re.S)
 CELL_RE = re.compile(r'<t([dh])([^>]*)>(.*?)</t[dh]>', re.S)
 ATTR_RE = re.compile(r'([\w-]+)="([^"]*)"')
 CLASS_RE = re.compile(r'class="([^"]*)"')
-TAG_RE = re.compile(r'<[^>]+>')
 BRACKET_RE = re.compile(r'\[(.*?)\]', re.S)
 HREF_RE = re.compile(r'href="([^"]*)"')
 
@@ -89,17 +87,7 @@ def cache_path(url: str) -> Path:
 
 def fetch(url: str, refresh: bool = False) -> str:
     """Download the page and cache it; reuse the cache unless refresh is set."""
-    cache = cache_path(url)
-    if cache.exists() and not refresh:
-        return cache.read_text(encoding='utf-8')
-    print(f'Fetching {url}', file=sys.stderr)
-    # The pages link to non-ASCII paths (ānhuī_shĕng); urllib needs them quoted
-    request = urllib.request.Request(urllib.parse.quote(url, safe=':/?=&%'), headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=30) as response:
-        page = response.read().decode('utf-8')
-    cache.parent.mkdir(parents=True, exist_ok=True)
-    cache.write_text(page, encoding='utf-8', newline='\n')
-    return page
+    return Source('citypopulation.de', refresh=refresh).cached_text(url, cache_path(url))
 
 
 def parse(page: str) -> List[Dict[str, str]]:
@@ -231,13 +219,6 @@ def _url(fragment: str) -> str:
     """Absolute URL of the row's detail page; empty for the top unit."""
     match = HREF_RE.search(fragment)
     return urllib.parse.urljoin(BASE_URL, match.group(1)) if match else ''
-
-
-def _text(fragment: str) -> str:
-    """Drop tags, strip entities and apply NFC. The page writes 路環 with a
-    compatibility ideograph (U+F937), which NFC folds onto the standard code
-    point so the name matches other tables."""
-    return unicodedata.normalize('NFC', unescape(TAG_RE.sub('', fragment))).strip()
 
 
 def sort_rows(rows: List[Dict[str, str]]) -> List[Dict[str, str]]:

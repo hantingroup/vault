@@ -70,15 +70,15 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-BUILD_DIR = Path(__file__).resolve().parent     # build
-ADMIN_DIR = BUILD_DIR.parent                    # admin
-SRC_DIR = ADMIN_DIR / 'src'
-DIST_DIR = ADMIN_DIR / 'dist'
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib import paths, table
 
-sys.path.insert(0, str(BUILD_DIR))
-
+sys.path.insert(0, str(paths.BUILD_DIR))
 from level import Level
 from mark import proper_of, split_name, suffix_of
+
+SRC_DIR = paths.SRC_DIR
+DIST_DIR = paths.DIST_DIR
 
 
 def _load_source(name: str, filename: str):
@@ -137,8 +137,8 @@ HK_DISTRICTS = {
 }
 
 SOURCES = {
-    'taiwan': ADMIN_DIR / 'dist' / 'citypopulation.de' / 'taiwan.csv',
-    'hongkong': ADMIN_DIR / 'dist' / 'citypopulation.de' / 'hongkong.csv',
+    'taiwan': paths.DIST_DIR / 'citypopulation.de' / 'taiwan.csv',
+    'hongkong': paths.DIST_DIR / 'citypopulation.de' / 'hongkong.csv',
 }
 
 # Page status label -> (repository type, level). Levels follow the repository:
@@ -220,7 +220,7 @@ SERIES = {'縣轄市': 100, '鎮': 100, '鄉': 200, '選區': 1}
 #   huiruisoft full name as shown on the site; a refresh matches entries by it
 # Units missing from the table (units the site does not have yet) go last, in
 # page order.
-ORDER_PATH = ADMIN_DIR / 'refs' / 'order.json'
+ORDER_PATH = paths.REFS_DIR / 'order.json'
 
 ORDER = None
 
@@ -484,24 +484,7 @@ def top_rows(page):
 
 def write_table(rows, path):
     """Sort, check for duplicates and write one table."""
-    seen = {}
-    for level, parent, code, type_, name in rows:
-        if code in seen:
-            raise ValueError(f'{path.name}: duplicate code {code}: {seen[code]} / {name}')
-        seen[code] = name
-
-    rows.sort(key=lambda r: r[2])
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with open(path, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f, lineterminator='\n')
-        writer.writerow(['level', 'parent', 'code', 'type', 'name'])
-        writer.writerows(rows)
-    counts = {}
-    for level, _, _, type_, _ in rows:
-        counts[(level, type_)] = counts.get((level, type_), 0) + 1
-    print(f'{len(rows)} rows -> {path}', file=sys.stderr)
-    for (level, type_), n in sorted(counts.items()):
-        print(f'  level {level} {type_ or "(none)"}: {n}', file=sys.stderr)
+    table.write_table(path, rows)
 
 
 def main(argv: Optional[list] = None) -> None:

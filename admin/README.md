@@ -26,6 +26,12 @@
         macau.py               dist/dsec + refs/macau.json -> dist/澳门
       scripts/                 成品表的合并与拆分
         merge.py / split.py
+      lib/                     各脚本共用的工具（不单独运行）
+        paths.py               admin/ 下的路径
+        table.py               成品表读写、查重、按 code 排序、分级统计
+        source.py              抓取的 fetch/parse/缓存基类 Source
+        jsonl.py               追加式 JSONL 缓存
+        htmltext.py            HTML 片段转文本
       refs/                    后处理参考数据（不是来源表，也不是成品）
         order.json             台港码值与同级顺序（huiruisoft 对照）
         macau.json             澳门分区归组与码值布局
@@ -43,6 +49,10 @@
 
 `src/` 里的文件名带域名中的点（如 `dmfw.mca.gov.cn.py`），不能按普通模块名
 `import`；直接按路径运行即可，后处理需要用的时候用 importlib 按路径加载。
+
+脚本都是按路径直接运行的，没有父包，所以用不了 `from ..paths import ...` 这种
+相对导入；共用模块放在 `lib/`，脚本开头把 `admin/` 加进 `sys.path` 后
+`from lib import paths, table`。
 
 ## 来源脚本与来源表
 

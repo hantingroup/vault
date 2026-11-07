@@ -40,29 +40,22 @@ code into one table with the district page's columns.
 
 import argparse
 import csv
-import json
 import posixpath
 import re
 import sys
-import time
-import unicodedata
-import urllib.request
 from collections import deque
-from html import unescape
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-SRC_DIR = Path(__file__).resolve().parent       # src
-ADMIN_DIR = SRC_DIR.parent                      # admin
-CACHE_DIR = ADMIN_DIR / '.cache' / 'huiruisoft.com'
-CACHE_PATH = CACHE_DIR / 'pages.jsonl'
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib.htmltext import text as _text
+from lib.source import ParsedSource
+
 BASE = 'https://www.huiruisoft.com/district/'
-HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
 
 TABLE_RE = re.compile(r'<table[^>]*>(.*?)</table>', re.S)
 ROW_RE = re.compile(r'<tr[^>]*>(.*?)</tr>', re.S)
 CELL_RE = re.compile(r'<t[dh][^>]*>(.*?)</t[dh]>', re.S)
-TAG_RE = re.compile(r'<[^>]+>')
 HREF_RE = re.compile(r'href="([^"]+)"')
 # Child pages are relative numeric paths (110000.html, 11/110101.html); the
 # summary page also links a download (/data/...) and the layout links out
@@ -77,44 +70,30 @@ NAME_FIELDS = ('中文名称', '行政区划名称')
 ALIASES = {'行政区划代码': '区划代码', '行政区划名称': '中文名称'}
 FIELDS = ['区划代码', '中文名称', '电话区号', '邮政编码', '面积(km²)', '政府驻地']
 
+class Huiruisoft(ParsedSource):
+    """Fetch one page and cache its rows and child links."""
+
+    name = 'huiruisoft.com'
+
+    def fetch(self, page: str) -> str:
+        return self.get(f'{BASE}{page}.html')
+
+    def parse(self, page: str, html: str) -> dict:
+        rows = parse_with_links(html)
+        return {'page': page,
+                'rows': [row for row, _ in rows],
+                'links': [child_page(page, href) for _, href in rows if href]}
+
+
+SOURCE = Huiruisoft()
 # page -> cached entry, last line wins
-PAGES: Dict[str, dict] = {}
+PAGES: Dict[str, dict] = SOURCE.entries
+CACHE_PATH = SOURCE.cache.path
 
 
 def load_cache() -> None:
     """Load parsed pages, skipping malformed lines."""
-    if not CACHE_PATH.exists():
-        return
-    skipped = 0
-    with open(CACHE_PATH, encoding='utf-8') as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                entry = json.loads(line)
-                PAGES[entry['page']] = entry
-            except (ValueError, KeyError, TypeError):
-                skipped += 1
-    message = f'Cache: {len(PAGES)} page(s)'
-    if skipped:
-        message += f', {skipped} malformed line(s) skipped'
-    print(message, file=sys.stderr)
-
-
-def save_entry(entry: dict) -> None:
-    """Append one entry; the loader keeps the last line per page."""
-    CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with open(CACHE_PATH, 'a', encoding='utf-8') as f:
-        f.write(json.dumps(entry, ensure_ascii=False) + '\n')
-
-
-def _download(page: str) -> str:
-    url = f'{BASE}{page}.html'
-    print(f'Fetching {url}', file=sys.stderr)
-    request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=30) as response:
-        return response.read().decode('utf-8')
+    SOURCE.load()
 
 
 def fetch(page: str, refresh: bool = False) -> str:
@@ -124,38 +103,13 @@ def fetch(page: str, refresh: bool = False) -> str:
     of pages; the crawl uses the parsed cache instead. `refresh` is accepted
     for compatibility and has no effect (nothing HTML is cached).
     """
-    return _download(page)
+    return SOURCE.fetch(page)
 
 
 def page_entry(page: str, refresh: bool = False, offline: bool = False) -> dict:
     """Return the cached entry for page, fetching and recording it when needed."""
-    entry = PAGES.get(page)
-    if entry and entry.get('ok') and not refresh:
-        return entry
-    if offline:
-        return entry or {'page': page, 'ok': False, 'error': 'not cached'}
-    entry = None
-    error: Optional[Exception] = None
-    # A long crawl hits transient timeouts; retry briefly before recording a failure
-    for attempt in range(3):
-        try:
-            rows = parse_with_links(_download(page))
-            entry = {
-                'page': page,
-                'ok': True,
-                'rows': [row for row, _ in rows],
-                'links': [child_page(page, href) for _, href in rows if href],
-            }
-            break
-        except Exception as exc:
-            error = exc
-            if attempt < 2:
-                time.sleep(1 + attempt)
-    if entry is None:
-        entry = {'page': page, 'ok': False, 'error': f'{type(error).__name__}: {error}'}
-    PAGES[page] = entry
-    save_entry(entry)
-    return entry
+    SOURCE.refresh = refresh
+    return SOURCE.entry(page, offline)
 
 
 def parse(html: str) -> List[Dict[str, str]]:
@@ -196,11 +150,6 @@ def _code_table(html: str):
             if len(cells) >= 2 and cells[0] in CODE_FIELDS and cells[1] in NAME_FIELDS:
                 return cells, rows[i + 1:]
     return [], []
-
-
-def _text(fragment: str) -> str:
-    """Strip tags and entities and apply NFC normalization."""
-    return unicodedata.normalize('NFC', unescape(TAG_RE.sub('', fragment))).strip()
 
 
 def walk(page: str, refresh: bool, offline: bool) -> Tuple[List[Dict[str, str]], int, int]:

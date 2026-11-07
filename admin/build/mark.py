@@ -40,11 +40,12 @@ import sys
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-ADMIN_DIR = Path(__file__).resolve().parent.parent          # admin
-REPO_ROOT = ADMIN_DIR.parent                                # repository root
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib import paths
+
 # The 56 ethnic names, shared with misc/五十六民族.csv
-ETHNIC_PATH = REPO_ROOT / 'misc' / '五十六民族.csv'
-OUTPUT_DIR = ADMIN_DIR / 'dist'
+ETHNIC_PATH = paths.REPO_ROOT / 'misc' / '五十六民族.csv'
+OUTPUT_DIR = paths.DIST_DIR
 
 # The 55 ethnic names other than 汉, without 族; matching tries "X族" first,
 # then the bare name.
@@ -196,19 +197,19 @@ def mark(name: str, typ: str) -> Optional[str]:
 # Types whose generic part is not the type name itself; None means the name has
 # no generic part (Hong Kong's 選區 are like 寶翠, 衛城). Every other type uses
 # the type name as the generic.
-SUFFIX_EXCEPTIONS = {
+SUFFIX_OVERRIDES = {
     '直轄市': '市', '市轄區': '區', '縣轄市': '市', '區議會': '區', '選區': None,
     '統計區': '區',
 }
 
 # Per-name generic parts where the printed name itself differs from the type's
 # generic: 大堂區 is the one parish whose name ends in 區 instead of 堂區.
-NAME_SUFFIX_EXCEPTIONS = {('堂區', '大堂'): '區'}
+NAME_SUFFIX_OVERRIDES = {('堂區', '大堂'): '區'}
 
 
 def suffix_of(type_):
     """Generic part for a type: the type itself unless SUFFIX_EXCEPTIONS says otherwise."""
-    return SUFFIX_EXCEPTIONS.get(type_, type_)
+    return SUFFIX_OVERRIDES.get(type_, type_)
 
 
 def split_name(name, type_):
@@ -221,7 +222,7 @@ def split_name(name, type_):
                 區 as the generic (see NAME_SUFFIX_EXCEPTIONS).
         區議會  the 區 is missing from 深水埗 (the other 17 have it) and is appended.
     """
-    suffix = NAME_SUFFIX_EXCEPTIONS.get((type_, name), suffix_of(type_))
+    suffix = NAME_SUFFIX_OVERRIDES.get((type_, name), suffix_of(type_))
     if suffix is None:
         return name
     if type_ == '堂區' and name.endswith('堂') and len(name) >= 3:

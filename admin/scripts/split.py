@@ -29,11 +29,12 @@ rather than level, and the file still belongs to the "has level" kind
 """
 
 import argparse
-import csv
 import sys
+from pathlib import Path
 from typing import Dict, List, Optional, Set, Tuple
 
-FIELDS = ['level', 'parent', 'code', 'type', 'name']
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib.table import FIELDS, read_dicts, write_rows
 
 
 def parse_spec(spec: str) -> Tuple[Set[str], Optional[Tuple[str, ...]]]:
@@ -53,11 +54,8 @@ def matches(row: Dict[str, str], levels: Set[str], prefixes: Optional[Tuple[str,
 
 
 def write(path: str, fields: List[str], rows: List[Dict[str, str]]) -> None:
-    with open(path, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f, lineterminator='\n')
-        writer.writerow(fields)
-        for row in sorted(rows, key=lambda r: r['code']):
-            writer.writerow([row[field] for field in fields])
+    write_rows(path, fields, [[row[field] for field in fields] for row in rows],
+               sort_key=fields.index('code'))
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -72,13 +70,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     args = parser.parse_args(argv)
 
     source, targets = args.source, args.targets
-    with open(source, newline='', encoding='utf-8') as f:
-        reader = csv.DictReader(f)
-        missing = set(FIELDS) - set(reader.fieldnames or [])
-        if missing:
-            print(f"{source}: missing column(s): {', '.join(sorted(missing))}", file=sys.stderr)
-            return 2
-        rows = list(reader)
+    try:
+        rows = read_dicts(Path(source), required=FIELDS)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 2
 
     rest: Optional[str] = None
     claimed = [False] * len(rows)

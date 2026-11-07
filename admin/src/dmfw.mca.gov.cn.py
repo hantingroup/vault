@@ -33,9 +33,7 @@ separate table belong to admin/build/, not here. --fresh clears the cache and
 refetches everything.
 """
 
-import csv
 import argparse
-import json
 import re
 import sys
 import threading
@@ -47,8 +45,10 @@ import requests
 from pydantic import BaseModel, model_validator
 from tenacity import retry, stop_after_attempt, wait_exponential, retry_if_exception_type
 
-SRC_DIR = Path(__file__).resolve().parent       # src
-ADMIN_DIR = SRC_DIR.parent                      # admin
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib import paths
+from lib.jsonl import JsonlCache
+from lib.table import write_rows
 
 API_URL = 'https://dmfw.mca.gov.cn/9095/xzqh/getList'
 HEADERS = {
@@ -57,8 +57,8 @@ HEADERS = {
     'Referer': 'https://dmfw.mca.gov.cn/',
 }
 MAX_WORKERS = 6
-OUTPUT_PATH = ADMIN_DIR / 'dist' / 'dmfw.mca.gov.cn' / 'divisions.csv'
-CACHE_DIR = ADMIN_DIR / '.cache' / 'dmfw.mca.gov.cn'
+OUTPUT_PATH = paths.DIST_DIR / 'dmfw.mca.gov.cn' / 'divisions.csv'
+CACHE_DIR = paths.CACHE_DIR / 'dmfw.mca.gov.cn'
 CACHE_PATH = CACHE_DIR / 'cache.jsonl'
 # Revoked township-level divisions, e.g. 「北关街道（撤销）」 or 「岭上乡（2021年撤销）」
 REVOKED_PATTERN = re.compile(r'（[^）]*撤[销分][^）]*）')
@@ -74,6 +74,7 @@ NODES: Dict[str, dict] = {}
 # code -> highest maxLevel fetched successfully
 FETCHED: Dict[str, int] = {}
 CACHE_LOCK = threading.RLock()
+CACHE = JsonlCache(CACHE_PATH, lock=CACHE_LOCK)
 BAR_WIDTH = 30
 NOTE_WIDTH = 26
 
@@ -102,40 +103,22 @@ class Node(BaseModel):
 
 def load_cache() -> None:
     """Load parsed nodes and fetch status, skipping malformed lines."""
-    if not CACHE_PATH.exists():
-        return
-    skipped = 0
-    with open(CACHE_PATH, encoding='utf-8') as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                record = json.loads(line)
-            except ValueError:
-                skipped += 1
-                continue
-            kind = record.get('kind')
-            try:
-                if kind == 'node':
-                    merge_node(record)
-                elif kind == 'fetch' and record.get('ok'):
-                    code = record['code']
-                    FETCHED[code] = max(FETCHED.get(code, -1), int(record['max_level']))
-            except (KeyError, TypeError, ValueError):
-                skipped += 1
-    message = f'Cache: {len(NODES)} node(s), {len(FETCHED)} fetched request(s)'
-    if skipped:
-        message += f', {skipped} malformed line(s) skipped'
-    print(message, file=sys.stderr)
+    for record in CACHE.records():
+        kind = record.get('kind')
+        try:
+            if kind == 'node':
+                merge_node(record)
+            elif kind == 'fetch' and record.get('ok'):
+                code = record['code']
+                FETCHED[code] = max(FETCHED.get(code, -1), int(record['max_level']))
+        except (KeyError, TypeError, ValueError):
+            CACHE.skipped += 1
+    CACHE.report(f'{len(NODES)} node(s), {len(FETCHED)} fetched request(s)')
 
 
 def save_record(record: dict) -> None:
     """Append one record; the loader keeps the last line per node."""
-    with CACHE_LOCK:
-        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
-        with open(CACHE_PATH, 'a', encoding='utf-8') as f:
-            f.write(json.dumps(record, ensure_ascii=False) + '\n')
+    CACHE.append(record)
 
 
 def merge_node(record: dict) -> None:
@@ -311,12 +294,7 @@ FIELDS = ['code', 'level', 'type', 'name', 'revoked']
 
 
 def write_csv(path: Path, fields: List[str], rows: List[tuple]) -> None:
-    code_index = fields.index('code')
-    with open(path, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f, lineterminator='\n')
-        writer.writerow(fields)
-        for row in sorted(rows, key=lambda r: r[code_index]):
-            writer.writerow(row)
+    write_rows(path, fields, rows, sort_key=fields.index('code'))
 
 
 def revoked_path(path: Path) -> Path:

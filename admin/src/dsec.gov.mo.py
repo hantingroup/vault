@@ -30,30 +30,31 @@ Usage (from admin):
 """
 
 import argparse
-import csv
 import json
 import logging
 import re
 import sys
-import urllib.request
 from pathlib import Path
 from typing import List, Optional, Tuple
 from urllib.parse import urljoin
 
 from pypdf import PdfReader
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from lib import paths
+from lib.source import Source
+from lib.table import write_rows
+
 # Rotated map labels make pypdf warn; they are not part of the table
 logging.getLogger('pypdf').setLevel(logging.ERROR)
 
-SRC_DIR = Path(__file__).resolve().parent       # src
-ADMIN_DIR = SRC_DIR.parent                      # admin
-CACHE_DIR = ADMIN_DIR / '.cache' / 'dsec.gov.mo'
+CACHE_DIR = paths.CACHE_DIR / 'dsec.gov.mo'
 CACHE_JSON = CACHE_DIR / 'releases_General.json'
-OUTPUT_PATH = ADMIN_DIR / 'dist' / 'dsec.gov.mo' / 'districts.csv'
+OUTPUT_PATH = paths.DIST_DIR / 'dsec.gov.mo' / 'districts.csv'
 FIELDS = ['num', 'name']
 SITE = 'https://www.dsec.gov.mo'
 RELEASES_URL = f'{SITE}/StatisticsJSON/AllReleases_zh-MO_General.json'
-HEADERS = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'}
+SOURCE = Source('dsec.gov.mo', timeout=300)
 
 # Table 1.1 titles; both must appear on the page (the contents page and other
 # area tables also mention 統計分區)
@@ -69,13 +70,13 @@ def fetch(refresh: bool = False) -> Path:
     """Download the latest yearbook PDF and return its local path; reuse the cache when present."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     if refresh or not CACHE_JSON.exists():
-        _download(RELEASES_URL, CACHE_JSON)
+        SOURCE.download(RELEASES_URL, CACHE_JSON)
     # The site's JSON has a BOM
     data = json.loads(CACHE_JSON.read_text(encoding='utf-8-sig'))
     year, link = _yearbook_pdf(data)
     path = CACHE_DIR / f'yearbook_{year}.pdf'
     if refresh or not path.exists():
-        _download(urljoin(SITE, link), path)
+        SOURCE.download(urljoin(SITE, link), path)
     return path
 
 
@@ -174,13 +175,6 @@ def _chunks(page) -> List[Tuple[float, float, str]]:
     return chunks
 
 
-def _download(url: str, path: Path) -> None:
-    print(f'Downloading {url}', file=sys.stderr)
-    request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=300) as response:
-        path.write_bytes(response.read())
-
-
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description='Fetch the DSEC yearbook table 1.1 (統計分區) and write districts.csv.',
@@ -194,11 +188,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     rows = districts(args.refresh, args.pdf)
     print(f'{len(rows)} statistical districts (1-{rows[-1][0]})', file=sys.stderr)
 
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with open(args.output, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.writer(f, lineterminator='\n')
-        writer.writerow(FIELDS)
-        writer.writerows(rows)
+    write_rows(args.output, FIELDS, rows)
     print(f'{len(rows)} rows -> {args.output}', file=sys.stderr)
     return 0
 
