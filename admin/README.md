@@ -11,7 +11,6 @@
 
     admin/
       README.md
-      行政管理区.csv           开发区、管理区等非标准建制，手工维护
       src/                     来源脚本（一个来源一个文件）
         dmfw.mca.gov.cn.py
         citypopulation.de.py
@@ -44,6 +43,7 @@
         dsec.gov.mo/districts.csv
         省市区县.csv  乡镇街道.csv  乡镇街道.revoked.csv
         台湾.csv      香港.csv      澳门.csv
+        行政管理区.csv           开发区、管理区等非标准建制，手工维护
       .cache/<来源域名>/        解析后的抓取缓存
 
 `src/` 里的文件名带域名中的点（如 `dmfw.mca.gov.cn.py`），不能按普通模块名
@@ -176,7 +176,7 @@
 | `香港.csv` | 香港 |
 | `澳门.csv` | 澳门 |
 
-`行政管理区.csv` 不参与生成，手工维护，列是 `level,parent,code,raw,name`，
+`dist/行政管理区.csv` 不参与生成，手工维护，列是 `level,parent,code,raw,name`，
 多一列 `raw` 记原始 code。
 
 ## 更新
