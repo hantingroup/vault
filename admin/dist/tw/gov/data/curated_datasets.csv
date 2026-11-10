@@ -1,0 +1,107 @@
+id,title,type,provider,publisher_oid,published,modified,frequency,license,description,notes
+101905,代碼服務－縣市清單,api,bannanng30,2.16.886.101.20003.20001.20053,2019-05-13,2026-09-16 15:23:38,2,1,API網址：https://api.nlsc.gov.tw/other/ListCounty，無輸入參數。,"1.說明文件：https://maps.nlsc.gov.tw/demo/COM_002_代碼服務_縣市清單OAS2_V1.dat
+
+2.API網址：https://api.nlsc.gov.tw/other/ListCounty
+
+3.輸入參數：無
+
+4.傳回結果：XML格式；包含縣市代碼、縣市名稱
+"
+102011,代碼服務－鄉鎮市區清單(戶政),api,bannanng30,2.16.886.101.20003.20001.20053,2019-05-14,2026-09-16 15:16:27,2,1,"API網址：https://api.nlsc.gov.tw/other/ListTown1，
+輸入參數：/縣市代碼，
+傳回結果：XML格式；包含鄉鎮市區代碼（towncode、towncode01）、鄉鎮市區名稱，
+API語法範例：https://api.nlsc.gov.tw/other/ListTown1/I，
+回傳值towncode01可用於「代碼服務－村里清單」之參數。
+
+","1.說明文件：https://maps.nlsc.gov.tw/demo/COM_004_代碼服務_鄉鎮市區清單(戶政)_OAS2_V1.yml
+
+2.API網址：https://api.nlsc.gov.tw/other/ListTown1
+
+3.輸入參數：/縣市代碼
+
+4.傳回結果：XML格式；包含鄉鎮市區代碼（towncode、towncode01）、鄉鎮市區名稱
+
+5.API語法範例：https://api.nlsc.gov.tw/other/ListTown1/I
+
+6.回傳值towncode01可用於「代碼服務－村里清單」之參數。"
+102013,代碼服務－鄉鎮市區清單(地政),api,bannanng30,2.16.886.101.20003.20001.20053,2019-05-14,2026-09-16 15:13:22,2,1,"API網址：https://api.nlsc.gov.tw/other/ListTown，
+輸入參數：/縣市代碼，
+傳回結果：XML格式；包含鄉鎮市區代碼、鄉鎮市區名稱，
+API語法範例：https://api.nlsc.gov.tw/other/ListTown/B
+
+","1.說明文件：https://maps.nlsc.gov.tw/demo/COM_003_代碼服務_鄉鎮市區清單(地政)_OAS2_V1.yml
+
+2.API網址：https://api.nlsc.gov.tw/other/ListTown
+
+3.輸入參數：/縣市代碼
+
+4.傳回結果：XML格式；包含鄉鎮市區代碼、鄉鎮市區名稱
+
+5.API語法範例：https://api.nlsc.gov.tw/other/ListTown/B
+
+"
+102017,代碼服務－村里清單,api,bannanng30,2.16.886.101.20003.20001.20053,2019-05-14,2025-12-07 13:18:48,2,1,"API網址：https://api.nlsc.gov.tw/other/ListVillage，
+輸入參數：/縣市代碼/鄉鎮市區代碼（towncode01），
+參數towncode01請由「代碼服務－鄉鎮市區清單(戶政)」API取得
+傳回結果：XML格式；村里代碼、村里名稱，
+API語法範例：https://api.nlsc.gov.tw/other/ListVillage/B/B01
+","1.說明文件：https://maps.nlsc.gov.tw/demo/COM_006_代碼服務_村里清單_OAS2_V1.yml
+
+2.API網址：https://api.nlsc.gov.tw/other/ListVillage
+
+3.輸入參數：/縣市代碼/鄉鎮市區代碼（towncode01）
+
+4.參數towncode01請由「代碼服務－鄉鎮市區清單(戶政)」API取得
+
+5.傳回結果：XML格式；村里代碼、村里名稱
+
+6.API語法範例：https://api.nlsc.gov.tw/other/ListVillage/B/B01
+
+"
+40281,臺灣地區地名資料_行政區域類,api,bannanng30,2.16.886.101.20003.20001.20035,2016-11-25,2026-09-24 09:30:43,2,1,臺灣地區所使用地名資料中屬於行政區域之名稱(含行政編組),編號40281
+7442,直轄市、縣市界線(TWD97經緯度),api,bannanng30,2.16.886.101.20003.20001.20053,2015-10-07,2025-12-16 01:26:16,2,1,我國各直轄市以及縣(市)行政區域界線圖資,
+32157,鄉鎮市區界線,api,bannanng30,2.16.886.101.20003.20001.20053,2016-06-13,2025-12-07 12:07:59,2,1,鄉鎮市區界線網路地圖介接服務,
+18681,統計區人口統計,api,bannanng30,2.16.886.101.20003.20001.20040,2015-06-11,2026-06-11 15:07:24,2,1,"統計區人口統計_二級發布區、統計區人口統計_一級發布區、統計區人口統計_最小統計區
+
+※內政部統計處於政府資料開放平臺所提供各縣市最新年度之統計區資料，格式為xml，使用瀏覽器瀏覽時為一連串之文數字，一般是可讓程式設計師開發程式進行資料應用而並非是亂碼，若您想要下載的格式為csv檔(可用excel瀏覽)，可參見國土資訊系統社會經濟資料庫分組網頁(segis.moi.gov.tw)的社會經濟資料服務平台進行下載。",
+77140,各村（里）戶籍人口統計月報表（新增區域代碼）,api,bannanng30,2.16.886.101.20003.20001.20033,2018-02-27,2025-12-16 01:59:46,2,1,"API說明文件
+https://www.ris.gov.tw/rs-opendata/api/Main/docs/v1
+API路徑
+https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP010/yyymm（請指定年月）
+","statistic_yyymm(統計年月)、district_code(區域別代碼)、site_id(區域別)、village(村里)、birth_total(出生數)、birth_total_m(出生數-男)、birth_total_f(出生數-女)、death_total(死亡數)、death_m(死亡數-男)、death_f(死亡數-女)、marry_pair(結婚對數)、divorce_pair(離婚對數)
+"
+32973,村里戶數、單一年齡人口,api,bannanng30,2.16.886.101.20003.20001.20033,2015-10-19,2025-12-16 01:08:46,2,1,"API說明文件
+https://www.ris.gov.tw/rs-opendata/api/Main/docs/v1
+路徑
+https://www.ris.gov.tw/rs-opendata/api/v1/datastore/ODRP005/yyymm（請指定年月）","statistic_yyymm(統計年月)、site_id(區域別)、village(村里)、household_no(戶數)、people_total(人口數)、people_total_m(人口數-男)、people_total_f(人口數-女)、people_age_000_m(0歲-男)、people_age_000_f(0歲-女)、people_age_001_m(1歲-男)、people_age_001_f(1歲-女)、people_age_002_m(2歲-男)、people_age_002_f(2歲-女)、people_age_003_m(3歲-男)、people_age_003_f(3歲-女)、people_age_004_m(4歲-男)、people_age_004_f(4歲-女)、people_age_005_m(5歲-男)、people_age_005_f(5歲-女)、people_age_006_m(6歲-男)、people_age_006_f(6歲-女)、people_age_007_m(7歲-男)、people_age_007_f(7歲-女)、people_age_008_m(8歲-男)、people_age_008_f(8歲-女)、people_age_009_m(9歲-男)、people_age_009_f(9歲-女)、people_age_010_m(10歲-男)、people_age_010_f(10歲-女)、people_age_011_m(11歲-男)、people_age_011_f(11歲-女)、people_age_012_m(12歲-男)、people_age_012_f(12歲-女)、people_age_013_m(13歲-男)、people_age_013_f(13歲-女)、people_age_014_m(14歲-男)、people_age_014_f(14歲-女)、people_age_015_m(15歲-男)、people_age_015_f(15歲-女)、people_age_016_m(16歲-男)、people_age_016_f(16歲-女)、people_age_017_m(17歲-男)、people_age_017_f(17歲-女)、people_age_018_m(18歲-男)、people_age_018_f(18歲-女)、people_age_019_m(19歲-男)、people_age_019_f(19歲-女)、people_age_020_m(20歲-男)、people_age_020_f(20歲-女)、people_age_021_m(21歲-男)、people_age_021_f(21歲-女)、people_age_022_m(22歲-男)、people_age_022_f(22歲-女)、people_age_023_m(23歲-男)、people_age_023_f(23歲-女)、people_age_024_m(24歲-男)、people_age_024_f(24歲-女)、people_age_025_m(25歲-男)、people_age_025_f(25歲-女)、people_age_026_m(26歲-男)、people_age_026_f(26歲-女)、people_age_027_m(27歲-男)、people_age_027_f(27歲-女)、people_age_028_m(28歲-男)、people_age_028_f(28歲-女)、people_age_029_m(29歲-男)、people_age_029_f(29歲-女)、people_age_030_m(30歲-男)、people_age_030_f(30歲-女)、people_age_031_m(31歲-男)、people_age_031_f(31歲-女)、people_age_032_m(32歲-男)、people_age_032_f(32歲-女)、people_age_033_m(33歲-男)、people_age_033_f(33歲-女)、people_age_034_m(34歲-男)、people_age_034_f(34歲-女)、people_age_035_m(35歲-男)、people_age_035_f(35歲-女)、people_age_036_m(36歲-男)、people_age_036_f(36歲-女)、people_age_037_m(37歲-男)、people_age_037_f(37歲-女)、people_age_038_m(38歲-男)、people_age_038_f(38歲-女)、people_age_039_m(39歲-男)、people_age_039_f(39歲-女)、people_age_040_m(40歲-男)、people_age_040_f(40歲-女)、people_age_041_m(41歲-男)、people_age_041_f(41歲-女)、people_age_042_m(42歲-男)、people_age_042_f(42歲-女)、people_age_043_m(43歲-男)、people_age_043_f(43歲-女)、people_age_044_m(44歲-男)、people_age_044_f(44歲-女)、people_age_045_m(45歲-男)、people_age_045_f(45歲-女)、people_age_046_m(46歲-男)、people_age_046_f(46歲-女)、people_age_047_m(47歲-男)、people_age_047_f(47歲-女)、people_age_048_m(48歲-男)、people_age_048_f(48歲-女)、people_age_049_m(49歲-男)、people_age_049_f(49歲-女)、people_age_050_m(50歲-男)、people_age_050_f(50歲-女)、people_age_051_m(51歲-男)、people_age_051_f(51歲-女)、people_age_052_m(52歲-男)、people_age_052_f(52歲-女)、people_age_053_m(53歲-男)、people_age_053_f(53歲-女)、people_age_054_m(54歲-男)、people_age_054_f(54歲-女)、people_age_055_m(55歲-男)、people_age_055_f(55歲-女)、people_age_056_m(56歲-男)、people_age_056_f(56歲-女)、people_age_057_m(57歲-男)、people_age_057_f(57歲-女)、people_age_058_m(58歲-男)、people_age_058_f(58歲-女)、people_age_059_m(59歲-男)、people_age_059_f(59歲-女)、people_age_060_m(60歲-男)、people_age_060_f(60歲-女)、people_age_061_m(61歲-男)、people_age_061_f(61歲-女)、people_age_062_m(62歲-男)、people_age_062_f(62歲-女)、people_age_063_m(63歲-男)、people_age_063_f(63歲-女)、people_age_064_m(64歲-男)、people_age_064_f(64歲-女)、people_age_065_m(65歲-男)、people_age_065_f(65歲-女)、people_age_066_m(66歲-男)、people_age_066_f(66歲-女)、people_age_067_m(67歲-男)、people_age_067_f(67歲-女)、people_age_068_m(68歲-男)、people_age_068_f(68歲-女)、people_age_069_m(69歲-男)、people_age_069_f(69歲-女)、people_age_070_m(70歲-男)、people_age_070_f(70歲-女)、people_age_071_m(71歲-男)、people_age_071_f(71歲-女)、people_age_072_m(72歲-男)、people_age_072_f(72歲-女)、people_age_073_m(73歲-男)、people_age_073_f(73歲-女)、people_age_074_m(74歲-男)、people_age_074_f(74歲-女)、people_age_075_m(75歲-男)、people_age_075_f(75歲-女)、people_age_076_m(76歲-男)、people_age_076_f(76歲-女)、people_age_077_m(77歲-男)、people_age_077_f(77歲-女)、people_age_078_m(78歲-男)、people_age_078_f(78歲-女)、people_age_079_m(79歲-男)、people_age_079_f(79歲-女)、people_age_080_m(80歲-男)、people_age_080_f(80歲-女)、people_age_081_m(81歲-男)、people_age_081_f(81歲-女)、people_age_082_m(82歲-男)、people_age_082_f(82歲-女)、people_age_083_m(83歲-男)、people_age_083_f(83歲-女)、people_age_084_m(84歲-男)、people_age_084_f(84歲-女)、people_age_085_m(85歲-男)、people_age_085_f(85歲-女)、people_age_086_m(86歲-男)、people_age_086_f(86歲-女)、people_age_087_m(87歲-男)、people_age_087_f(87歲-女)、people_age_088_m(88歲-男)、people_age_088_f(88歲-女)、people_age_089_m(89歲-男)、people_age_089_f(89歲-女)、people_age_090_m(90歲-男)、people_age_090_f(90歲-女)、people_age_091_m(91歲-男)、people_age_091_f(91歲-女)、people_age_092_m(92歲-男)、people_age_092_f(92歲-女)、people_age_093_m(93歲-男)、people_age_093_f(93歲-女)、people_age_094_m(94歲-男)、people_age_094_f(94歲-女)、people_age_095_m(95歲-男)、people_age_095_f(95歲-女)、people_age_096_m(96歲-男)、people_age_096_f(96歲-女)、people_age_097_m(97歲-男)、people_age_097_f(97歲-女)、people_age_098_m(98歲-男)、people_age_098_f(98歲-女)、people_age_099_m(99歲-男)、people_age_099_f(99歲-女)、people_age_100up_m(100歲以上-男)、people_age_100up_f(100歲以上-女)
+"
+101898,單點坐標回傳行政區,api,bannanng30,2.16.886.101.20003.20001.20053,2019-05-13,2026-09-16 15:24:42,2,1,"API網址：https://api.nlsc.gov.tw/other/TownVillagePointQuery，
+輸入參數：/X坐標/Y坐標[/坐標類別代碼(4326、3826，預設使用經緯度)]，
+API語法範例：https://api.nlsc.gov.tw/other/TownVillagePointQuery/120.634413/24.153282/4326","本資料集係利用土地登記資料為基礎，適用地籍相關查詢，如需查詢戶政相關資訊，可另使用「單點坐標回傳行政區（戶政）」（資料集代碼：152915）。
+
+1.說明文件：https://maps.nlsc.gov.tw/demo/COM_001_單點坐標回傳行政區_OAS2_V1.dat
+
+2.API網址：https://api.nlsc.gov.tw/other/TownVillagePointQuery
+
+3.輸入參數：/X坐標/Y坐標[/坐標類別代碼(4326、3826，預設使用經緯度)]
+
+4.傳回結果：XML檔；包含縣市代碼及名稱、鄉鎮市區代碼及名稱、地政事務所代碼及名稱、地段代碼及名稱
+
+5.API語法範例：https://api.nlsc.gov.tw/other/TownVillagePointQuery/120.698659/24.156250/4326
+
+"
+152915,單點坐標回傳行政區(戶政),api,bannanng30,2.16.886.101.20003.20001.20053,2022-05-24,2025-12-07 14:02:09,2,1,"API網址：https://api.nlsc.gov.tw/other/TownVillagePointQuery，
+輸入參數：/X坐標/Y坐標[/坐標類別代碼(4326、3826，預設使用經緯度)]，
+API語法範例：https://api.nlsc.gov.tw/other/TownVillagePointQuery/120.634413/24.153282/4326
+","本資料集係利用行政區界線資料為基礎，適用戶政相關查詢。
+
+""1.說明文件：https://maps.nlsc.gov.tw/demo/COM_002_單點坐標回傳行政區(戶政).yml
+
+2.API網址：https://api.nlsc.gov.tw/other/TownVillagePointQuery1
+
+3.輸入參數：/X坐標/Y坐標/[坐標類別代碼(4326、3826，預設使用經緯度)]
+
+4.傳回結果：XML檔；戶役政資訊系統資料代碼，包含縣市代碼及名稱、鄉鎮市區代碼及名稱、村里代碼及名稱
+
+5.API語法範例：https://api.nlsc.gov.tw/other/TownVillagePointQuery1/120.635324/24.030304/4326""
+"

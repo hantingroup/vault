@@ -3,7 +3,7 @@
 """Build dist/澳门.csv from the DSEC statistical-district table.
 
 Inputs:
-    ../../dist/dsec.gov.mo/districts.csv  num,name — the yearbook's 26 districts, source
+    ../../dist/mo/gov/dsec/districts.csv  num,name — the yearbook's 26 districts, source
     ../../refs/macau.json                 this repository's grouping and code layout
 
 Names are split into 「专名:通名」 with mark.py; Macau types stay in traditional
@@ -128,9 +128,9 @@ def mo_rows(districts, no_mo_regions=False):
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description='Build dist/澳门.csv from the DSEC source table and refs/macau.json.',
-        epilog='Reads dist/dsec.gov.mo/districts.csv; writes dist/澳门.csv.')
+        epilog='Reads dist/mo/gov/dsec/districts.csv; writes dist/澳门.csv.')
     parser.add_argument('--districts', type=Path, default=DISTRICTS_PATH,
-                        help='source table (default: dist/dsec.gov.mo/districts.csv)')
+                        help='source table (default: dist/mo/gov/dsec/districts.csv)')
     parser.add_argument('--output', type=Path, default=OUT,
                         help='write the table here (default: dist/澳门.csv)')
     parser.add_argument('--mo-regions', nargs='?', const='', default='區域', metavar='TYPE',

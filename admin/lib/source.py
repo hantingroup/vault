@@ -19,6 +19,7 @@ failure recording, so an interrupted crawl resumes from what it already read.
 """
 
 import json
+import ssl
 import sys
 import time
 import urllib.parse
@@ -52,6 +53,9 @@ class Source:
     name = ''
     timeout = 30
     headers = HEADERS
+    # Some government sites serve a chain Python's OpenSSL rejects but browsers
+    # accept; a source can opt out of verification explicitly.
+    verify = True
 
     def __init__(self, name: str = '', refresh: bool = False,
                  timeout: Optional[float] = None):
@@ -65,6 +69,15 @@ class Source:
     def cache_dir(self) -> Path:
         return paths.CACHE_DIR / self.name
 
+    def _context(self):
+        """SSL context used by urllib; None keeps normal verification."""
+        if self.verify:
+            return None
+        context = ssl.create_default_context()
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+        return context
+
     def get(self, url: str, *, quote: bool = False, params: Optional[dict] = None,
             timeout: Optional[float] = None) -> str:
         """Download a text page."""
@@ -75,7 +88,8 @@ class Source:
             url = urllib.parse.quote(url, safe=':/?=&%')
         print(f'Fetching {url}', file=sys.stderr)
         request = urllib.request.Request(url, headers=self.headers)
-        with urllib.request.urlopen(request, timeout=timeout or self.timeout) as response:
+        with urllib.request.urlopen(request, timeout=timeout or self.timeout,
+                                    context=self._context()) as response:
             return response.read().decode('utf-8')
 
     def get_json(self, url: str, *, params: Optional[dict] = None,
@@ -88,7 +102,8 @@ class Source:
         print(f'Downloading {url}', file=sys.stderr)
         path.parent.mkdir(parents=True, exist_ok=True)
         request = urllib.request.Request(url, headers=self.headers)
-        with urllib.request.urlopen(request, timeout=timeout or self.timeout) as response:
+        with urllib.request.urlopen(request, timeout=timeout or self.timeout,
+                                    context=self._context()) as response:
             path.write_bytes(response.read())
 
     def cached_text(self, url: str, path: Path) -> str:

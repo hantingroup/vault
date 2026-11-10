@@ -2,8 +2,8 @@
 """Build dist/省市区县.csv and dist/乡镇街道*.csv from the dmfw source table.
 
 Inputs:
-    ../../dist/dmfw.mca.gov.cn/divisions.csv          active divisions
-    ../../dist/dmfw.mca.gov.cn/divisions.revoked.csv  divisions with a revocation marker
+    ../../dist/cn/gov/mca/dmfw/divisions.csv          active divisions
+    ../../dist/cn/gov/mca/dmfw/divisions.revoked.csv  divisions with a revocation marker
 (code,level,type,name,revoked), the hierarchy exactly as fetched from dmfw.mca.gov.cn.
 
 Outputs:
@@ -86,11 +86,11 @@ def build(divisions: List[Dict[str, str]], out_dir: Path,
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description='Build dist/省市区县.csv and dist/乡镇街道*.csv from the dmfw source tables.',
-        epilog='Reads dist/dmfw.mca.gov.cn/divisions*.csv; writes to dist/.')
+        epilog='Reads dist/cn/gov/mca/dmfw/divisions*.csv; writes to dist/.')
     parser.add_argument('--source', type=Path, default=SOURCE_PATH,
-                        help='active divisions (default: dist/dmfw.mca.gov.cn/divisions.csv)')
+                        help='active divisions (default: dist/cn/gov/mca/dmfw/divisions.csv)')
     parser.add_argument('--revoked-source', type=Path, default=REVOKED_SOURCE_PATH,
-                        help='revoked divisions (default: dist/dmfw.mca.gov.cn/divisions.revoked.csv)')
+                        help='revoked divisions (default: dist/cn/gov/mca/dmfw/divisions.revoked.csv)')
     parser.add_argument('--output-dir', type=Path, default=paths.DIST_DIR,
                         help='write tables here (default: dist/)')
     args = parser.parse_args(argv)

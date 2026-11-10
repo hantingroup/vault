@@ -1,0 +1,632 @@
+constituency_code,constituency_zh,constituency_en,station_code,station_zh,station_en,candidate_1_votes,candidate_2_votes,candidate_3_votes,candidate_4_votes,candidate_5_votes,candidate_6_votes
+A1,中區,Central,A0101,H6 Conet,H6 Conet,112,326,285,103,27,--
+A1,中區,Central,A0102,香港公園體育館,Hong Kong Park Sports Centre,354,139,486,559,133,--
+A1,中區,Central,A0201,高主教書院,Raimondi College,327,227,331,458,93,--
+A1,中區,Central,A0301,香港真光幼稚園(堅道),Hong Kong True Light Kindergarten (Caine Road),174,152,240,205,46,--
+A1,中區,Central,A0302,英華女學校,Ying Wa Girls' School,283,164,401,847,55,--
+A1,中區,Central,A0401,德瑞國際學校山頂校舍,German Swiss International School Peak Campus,110,24,75,118,15,--
+A1,中區,Central,A0501,西營盤社區綜合大樓社區會堂,Sai Ying Pun Community Complex Community Hall,873,272,673,418,114,--
+A1,中區,Central,A1201,上環郵政局,Sheung Wan Post Office,246,200,640,193,69,--
+A1,中區,Central,A1301,新會商會學校,San Wui Commercial Society School,111,78,262,70,19,--
+A1,中區,Central,A1302,聖公會聖馬太小學,SKH St. Matthew's Primary School,118,102,466,90,34,--
+A2,西區,Western,A0601,士美非路體育館,Smithfield Sports Centre,260,1630,386,269,47,--
+A2,西區,Western,A0701,香港基督教女青年會西環綜合社會服務處,HKYWCA Western District Integrated Social Service Centre,297,964,294,285,59,--
+A2,西區,Western,A0801,堅尼地城社區綜合大樓 (綜合用途室),Kennedy Town Community Complex (Multi-purpose Function Room),387,862,474,291,94,--
+A2,西區,Western,A0901,保良局天德長者援手網絡中心,Po Leung Kuk Tian Teck Proactive Concern Centre For the Elderly,562,358,359,205,107,--
+A2,西區,Western,A0902,堅尼地城游泳池,Kennedy Town Swimming Pool,230,277,339,132,79,--
+A2,西區,Western,A1001,石塘咀體育館,Shek Tong Tsui Sports Centre,353,804,868,340,363,--
+A2,西區,Western,A1101,中西區及離島區社會保障辦事處,Central and Western / Islands Social Security Field Unit,100,821,404,125,41,--
+A2,西區,Western,A1102,中山紀念公園體育館,Sun Yat Sen Memorial Park Sports Centre,59,396,179,94,30,--
+A2,西區,Western,A1401,英皇書院,King's College,246,314,273,900,56,--
+A2,西區,Western,A1501,李陞小學,Li Sing Primary School,200,625,312,210,56,--
+B1,灣仔,Wan Chai,B0101,軒尼詩道官立小學,Hennessy Road Government Primary School,135,480,53,364,370,--
+B1,灣仔,Wan Chai,B0201,鄧肇堅維多利亞官立中學,Tang Shiu Kin Victoria Government Secondary School,157,150,61,361,986,--
+B1,灣仔,Wan Chai,B0301,香港婦協郭得勝服務中心,Hong Kong Federation of Women T.S. Kwok Service Centre,157,97,43,419,548,--
+B1,灣仔,Wan Chai,B0401,灣仔區文娛康樂體育會,"Wan Chai District Arts, Cultural, Recreational & Sports Association",164,189,78,324,416,--
+B1,灣仔,Wan Chai,B0501,皇仁書院,Queen's College,442,365,140,515,1164,--
+B1,灣仔,Wan Chai,B0601,勵德??榮樓有蓋停車場,"Covered Carpark of Tsuen Wing Lau, Lai Tak Tsuen",294,529,56,195,380,--
+B1,灣仔,Wan Chai,B0701,港灣婦女會,Wan Chai District Women's Association,271,261,165,365,426,--
+B1,灣仔,Wan Chai,B0801,中華基督教會公理書院,CCC Kung Lee College,419,396,71,607,471,--
+B1,灣仔,Wan Chai,B0901,禮頓山社區會堂,Leighton Hill Community Hall,275,297,123,562,444,--
+B1,灣仔,Wan Chai,B1001,黃泥涌體育館,Wong Nai Chung Sports Centre,239,177,57,549,421,--
+B1,灣仔,Wan Chai,B1101,瑪利曼中學,Marymount Secondary School,197,210,48,428,318,--
+B1,灣仔,Wan Chai,B1102,香港青少年服務處成和青少年中心,Hong Kong Children & Youth Services Sing Woo Children & Youth Centre,50,21,11,77,47,--
+B1,灣仔,Wan Chai,B1201,灣仔郵政局,Wan Chai Post Office,95,108,22,1181,178,--
+B1,灣仔,Wan Chai,B1301,溫莎公爵社會服務大廈,Duke of Windsor Social Service Building,148,112,29,384,522,--
+C1,太北,Tai Pak,C0101,東區少年警訊會所,Eastern District JPC Club House,513,227,527,371,--,--
+C1,太北,Tai Pak,C0102,太古城郵政局,Tai Koo Shing Post Office,249,138,239,192,--,--
+C1,太北,Tai Pak,C0201,聖安娜中英文幼稚園,St. Anna Anglo-Chinese Kindergarten,242,122,278,306,--,--
+C1,太北,Tai Pak,C0202,德思齊加拿大國際學校,DSC International School,420,279,499,599,--,--
+C1,太北,Tai Pak,C1601,閩僑中學,Man Kiu College,178,79,2384,157,--,--
+C1,太北,Tai Pak,C1701,金文泰中學,Clementi Secondary School,554,473,682,409,--,--
+C1,太北,Tai Pak,C1801,銅鑼灣社區中心,Causeway Bay Community Centre,751,485,683,418,--,--
+C1,太北,Tai Pak,C1901,渣華道體育館,Java Road Sports Centre,1006,934,418,661,--,--
+C1,太北,Tai Pak,C2001,蘇浙小學,Kiangsu & Chekiang Primary School,684,210,221,261,--,--
+C1,太北,Tai Pak,C2101,北角社區會堂,North Point Community Hall,1312,545,337,545,--,--
+C1,太北,Tai Pak,C2201,啟基學校 (港島),Chan's Creative School (Hong Kong Island),619,359,1027,563,--,--
+C1,太北,Tai Pak,C2301,丹拿山循道學校,"Chinese Methodist School, Tanner Hill",990,363,331,323,--,--
+C1,太北,Tai Pak,C2401,北角官立小學,North Point Government Primary School,1751,192,192,160,--,--
+C1,太北,Tai Pak,NB0104,香港道教聯合會鄧顯紀念中學 (有蓋操場) - 太北,"Covered Playground, H.K.T.A. Tang Hin Memorial Secondary School - Tai Pak",59,40,26,18,--,--
+C2,康灣,Hong Wan,C0301,港島東體育館,Island East Sports Centre,849,955,704,--,--,--
+C2,康灣,Hong Wan,C0401,西灣河體育館,Sai Wan Ho Sports Centre,961,748,641,--,--,--
+C2,康灣,Hong Wan,C0501,愛秩序灣社區會堂,Aldrich Bay Community Hall,327,832,405,--,--,--
+C2,康灣,Hong Wan,C0502,聖馬可中學,St. Mark's School,316,1410,411,--,--,--
+C2,康灣,Hong Wan,C0601,筲箕灣郵政局,Shau Kei Wan Post Office,261,1134,436,--,--,--
+C2,康灣,Hong Wan,C0701,愛秩序灣官立小學,Aldrich Bay Government Primary School,322,803,449,--,--,--
+C2,康灣,Hong Wan,C0702,筲箕灣官立小學,Shau Kei Wan Government Primary School,261,789,461,--,--,--
+C2,康灣,Hong Wan,C1501,鰂魚涌體育館,Quarry Bay Sports Centre,179,2096,202,--,--,--
+C2,康灣,Hong Wan,C2501,鰂魚涌社區會堂,Quarry Bay Community Hall,479,1394,329,--,--,--
+C2,康灣,Hong Wan,C2601,滬江小學,Shanghai Alumni Primary School,1000,809,424,--,--,--
+C2,康灣,Hong Wan,C2701,太古小學,Taikoo Primary School,826,945,402,--,--,--
+C2,康灣,Hong Wan,C2801,香港中國婦女會丘佐榮學校,The Hong Kong Chinese Women's Club Hioe Tjo Yoeng Primary School,596,981,1464,--,--,--
+C2,康灣,Hong Wan,C2901,勵志會梁李秀娛紀念小學,The Endeavourers Leung Lee Sau Yu Memorial Primary School,130,739,498,--,--,--
+C2,康灣,Hong Wan,C2902,筲箕灣街坊福利事務促進會有限公司,Shau Kei Wan Kai-fong Welfare Advancement Association Ltd.,183,561,277,--,--,--
+C2,康灣,Hong Wan,C3001,新家園協會賽馬會港島東服務中心,New Home Association Jockey Club Hong Kong East Service Centre,93,201,964,--,--,--
+C2,康灣,Hong Wan,C3002,循道愛華村服務中心社會福利部 - 愛華青少年綜合服務隊 (耀東服務處),"Methodist Epworth Village Community Centre, Social Welfare - Epworth Integrated Youth Team (Yiu Tung Base)",94,278,1593,--,--,--
+C2,康灣,Hong Wan,NB0105,香港道教聯合會鄧顯紀念中學 (有蓋操場) - 康灣,"Covered Playground, H.K.T.A. Tang Hin Memorial Secondary School - Hong Wan",26,89,61,--,--,--
+C3,柴灣,Chai Wan,C0801,嶺南中學,Lingnan Secondary School,318,352,3201,--,--,--
+C3,柴灣,Chai Wan,C0901,伊斯蘭脫維善紀念中學,Islamic Kasim Tuet Memorial College,1533,334,851,--,--,--
+C3,柴灣,Chai Wan,C1001,漢華中學,Hon Wah College,963,899,742,--,--,--
+C3,柴灣,Chai Wan,C1101,小西灣社區會堂,Siu Sai Wan Community Hall,966,290,1003,--,--,--
+C3,柴灣,Chai Wan,C1201,嶺南衡怡紀念中學,Lingnan Hang Yee Memorial Secondary School,1019,550,1442,--,--,--
+C3,柴灣,Chai Wan,C1301,救世軍中原慈善基金學校,The Salvation Army Centaline Charity Fund School,1200,496,920,--,--,--
+C3,柴灣,Chai Wan,C1401,文理書院 (香港),Cognitio College (Hong Kong),1353,328,931,--,--,--
+C3,柴灣,Chai Wan,C3101,粵南信義會腓力堂興民幼兒學園,Lutheran Philip House Hing Man Nursery School,812,128,266,--,--,--
+C3,柴灣,Chai Wan,C3102,路德會聖雅各幼稚園,St. James Lutheran Kindergarten,1110,203,416,--,--,--
+C3,柴灣,Chai Wan,C3201,天主教明德學校,Meng Tak Catholic School,681,524,693,--,--,--
+C3,柴灣,Chai Wan,C3301,青年廣場,Youth Square,738,528,724,--,--,--
+C3,柴灣,Chai Wan,C3401,柴灣體育館,Chai Wan Sports Centre,1506,519,995,--,--,--
+C3,柴灣,Chai Wan,C3501,香港中華基督教青年會 - 柴灣會所,Chinese YMCA of Hong Kong - Chai Wan Centre,1456,227,370,--,--,--
+C3,柴灣,Chai Wan,C3502,衞理中學,The Methodist Church H.K. Wesley College,363,131,217,--,--,--
+D1,南區東南,Southern District Southeast,D0201,鴨脷洲社區會堂,Ap Lei Chau Community Hall,539,659,1963,163,--,--
+D1,南區東南,Southern District Southeast,D0301,鴨脷洲體育館,Ap Lei Chau Sports Centre,230,516,722,256,--,--
+D1,南區東南,Southern District Southeast,D0401,聖伯多祿天主教小學,St. Peter's Catholic Primary School,962,583,312,221,--,--
+D1,南區東南,Southern District Southeast,D0501,利東社區會堂,Lei Tung Community Hall,1375,835,582,216,--,--
+D1,南區東南,Southern District Southeast,D0601,香港南區官立小學,Hong Kong Southern District Government Primary School,242,511,330,1356,--,--
+D1,南區東南,Southern District Southeast,D0701,海怡社區中心,South Horizons Neighbourhood Community Centre,258,484,358,1495,--,--
+D1,南區東南,Southern District Southeast,D1501,香港仔網球及壁球中心,Aberdeen Tennis and Squash Centre,52,657,48,46,--,--
+D1,南區東南,Southern District Southeast,D1502,新會商會陳白沙紀念中學,SWCS Chan Pak Sha School,104,1661,137,117,--,--
+D1,南區東南,Southern District Southeast,D1601,南島中學,South Island School,117,42,350,182,--,--
+D1,南區東南,Southern District Southeast,D1602,香港國際學校,Hong Kong International School,107,74,377,190,--,--
+D1,南區東南,Southern District Southeast,D1701,赤柱社區會堂,Stanley Community Hall,885,430,261,332,--,--
+D1,南區東南,Southern District Southeast,D1702,石澳健康院,Medical Clinic of Shek O Health Centre,229,20,186,41,--,--
+D2,南區西北,Southern District Northwest,D0101,香港仔體育館,Aberdeen Sports Centre,189,993,574,895,--,--
+D2,南區西北,Southern District Northwest,D0801,華貴社區會堂,Wah Kwai Community Hall,133,596,264,2089,--,--
+D2,南區西北,Southern District Northwest,D0901,明愛莊月明中學,Caritas Chong Yuet Ming Secondary School,69,323,122,2207,--,--
+D2,南區西北,Southern District Northwest,D1001,東華三院鶴山學校,TWGHs Hok Shan School,73,315,118,2038,--,--
+D2,南區西北,Southern District Northwest,D1101,明愛胡振中中學,Caritas Wu Cheng-Chung Secondary School,39,48,138,77,--,--
+D2,南區西北,Southern District Northwest,D1102,上碧瑤灣遊樂場,Playground of Upper Baguio Villa,77,71,280,190,--,--
+D2,南區西北,Southern District Northwest,D1103,數碼港1座4樓,"Level 4, Cyberport 1",118,58,225,331,--,--
+D2,南區西北,Southern District Northwest,D1201,展亮技能發展中心(薄扶林),Shine Skills Centre (Pokfulam),214,218,355,200,--,--
+D2,南區西北,Southern District Northwest,D1202,置富南區會堂,Chi Fu Community Hall,209,262,523,252,--,--
+D2,南區西北,Southern District Northwest,D1301,明愛賽馬會香港仔服務中心,Caritas Jockey Club Aberdeen Social Centre,89,187,84,285,--,--
+D2,南區西北,Southern District Northwest,D1302,聖公會田灣始南小學,SKH Tin Wan Chi Nam Primary School,341,539,143,934,--,--
+D2,南區西北,Southern District Northwest,D1401,香港仔聖伯多祿天主教小學,Aberdeen St. Peter's Catholic Primary School,89,863,186,2195,--,--
+E1,油尖旺南,Yau Tsim Mong South,E0101,九龍公園體育館,Kowloon Park Sports Centre,123,499,58,93,113,22
+E1,油尖旺南,Yau Tsim Mong South,E0201,栢基國際幼稚園(九龍),Parkview International Pre-School (Kowloon),97,934,95,157,309,27
+E1,油尖旺南,Yau Tsim Mong South,E0401,東莞同鄉會方樹泉學校,Tung Koon District Society Fong Shu Chuen School,103,352,102,193,1669,25
+E1,油尖旺南,Yau Tsim Mong South,E0501,油蔴地天主教小學(海泓道),Yaumati Catholic Primary School (Hoi Wang Road),99,415,75,228,1971,39
+E1,油尖旺南,Yau Tsim Mong South,E1601,東華三院羅裕積小學,TWGHs Lo Yu Chik Primary School,59,485,40,341,367,20
+E1,油尖旺南,Yau Tsim Mong South,E1701,油蔴地街坊會學校,Yaumati Kaifong Association School,68,435,77,107,554,27
+E1,油尖旺南,Yau Tsim Mong South,E1801,佐敦道官立小學,Jordan Road Government Primary School,248,1498,114,272,1231,54
+E1,油尖旺南,Yau Tsim Mong South,E1901,德信學校,Tak Sun School,160,1615,211,215,251,38
+E1,油尖旺南,Yau Tsim Mong South,NB0201,香港道教聯合會鄧顯紀念中學 (禮堂) - 油尖旺南,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Yau Tsim Mong South",11,88,6,22,40,1
+E2,油尖旺北,Yau Tsim Mong North,E0601,旺角社區會堂,Mong Kok Community Hall,223,1234,109,88,--,--
+E2,油尖旺北,Yau Tsim Mong North,E0701,保良局陳守仁小學,PLK Camões Tan Siu Lin Primary School,976,505,994,263,--,--
+E2,油尖旺北,Yau Tsim Mong North,E0801,香港亞洲歸主協會維港灣長者會所,Asian Outreach Hong Kong Island Harbourview Elderly Club,1156,236,318,142,--,--
+E2,油尖旺北,Yau Tsim Mong North,E0901,路德會沙崙學校,Sharon Lutheran School,406,261,205,1102,--,--
+E2,油尖旺北,Yau Tsim Mong North,E1001,大角嘴天主教小學,Tai Kok Tsui Catholic Primary School,1012,338,208,160,--,--
+E2,油尖旺北,Yau Tsim Mong North,E1101,中華基督教會基全小學,CCC Kei Tsun Primary School,1404,611,387,186,--,--
+E2,油尖旺北,Yau Tsim Mong North,E1201,鮮魚行學校,Fresh Fish Traders' School,247,239,1361,99,--,--
+E2,油尖旺北,Yau Tsim Mong North,E1301,聖公會基榮小學,SKH Kei Wing Primary School,312,330,881,119,--,--
+E2,油尖旺北,Yau Tsim Mong North,E1401,伊利沙伯中學,Queen Elizabeth School,343,245,760,87,--,--
+E2,油尖旺北,Yau Tsim Mong North,E1501,優才(楊殷有娣)書院,G.T. (Ellen Yeung) College,352,313,550,83,--,--
+E2,油尖旺北,Yau Tsim Mong North,NB0202,香港道教聯合會鄧顯紀念中學 (禮堂) - 油尖旺北,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Yau Tsim Mong North",65,65,75,13,--,--
+F1,深水埗西,Sham Shui Po West,F0101,保安道體育館,Po On Road Sports Centre,655,176,595,563,--,--
+F1,深水埗西,Sham Shui Po West,F0901,英華書院,Ying Wa College,394,217,2542,655,--,--
+F1,深水埗西,Sham Shui Po West,F1101,旅港開平商會學校,Hoi Ping Chamber of Commerce Primary School,1546,195,164,358,--,--
+F1,深水埗西,Sham Shui Po West,F1102,聖公會基福小學,S.K.H. Kei Fook Primary School,1294,151,92,250,--,--
+F1,深水埗西,Sham Shui Po West,F1201,深水埗體育館,Sham Shui Po Sports Centre,558,205,1241,1477,--,--
+F1,深水埗西,Sham Shui Po West,F1301,荔枝角天主教小學,Laichikok Catholic Primary School,574,263,530,922,--,--
+F1,深水埗西,Sham Shui Po West,F1401,聖公會聖馬利亞堂莫慶堯中學,SKH St. Mary's Church Mok Hing Yiu College,2168,205,151,422,--,--
+F1,深水埗西,Sham Shui Po West,F1501,美孚新邨孚佑堂,Mei Foo Sun Chuen Community Centre,652,184,389,1302,--,--
+F1,深水埗西,Sham Shui Po West,F1601,地利亞修女紀念學校(吉利徑),Delia Memorial School (Glee Path),510,170,342,1160,--,--
+F1,深水埗西,Sham Shui Po West,F1701,地利亞修女紀念學校(百老匯),Delia Memorial School (Broadway),504,181,360,1109,--,--
+F1,深水埗西,Sham Shui Po West,F1801,五邑工商總會學校,Five Districts Business Welfare Association School,511,444,132,325,--,--
+F1,深水埗西,Sham Shui Po West,F1901,長沙灣體育館,Cheung Sha Wan Sports Centre,2222,245,169,490,--,--
+F1,深水埗西,Sham Shui Po West,F2001,佛教大雄中學,Buddhist Tai Hung College,3770,93,39,184,--,--
+F1,深水埗西,Sham Shui Po West,NB0203,香港道教聯合會鄧顯紀念中學 (禮堂) - 深水埗西,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Sham Shui Po West",134,15,55,72,--,--
+F2,深水埗東,Sham Shui Po East,F0201,福榮街官立小學,Fuk Wing Street Government Primary School,319,408,526,530,--,--
+F2,深水埗東,Sham Shui Po East,F0301,深水埗區議會保良局石硤尾社區服務中心(社區服務),Sham Shui Po District Council Po Leung Kuk Shek Kip Mei Community Services Centre (Community Services),154,137,845,134,--,--
+F2,深水埗東,Sham Shui Po East,F0401,石硤尾社區會堂,Shek Kip Mei Community Hall,363,253,401,2382,--,--
+F2,深水埗東,Sham Shui Po East,F0501,香港聖公會聖多馬堂,Hong Kong Sheng Kung Hui St. Thomas' Church,301,243,1351,397,--,--
+F2,深水埗東,Sham Shui Po East,F0601,深水埔街坊福利事務促進會,Shamshuipo Kaifong Welfare Advancement Association,748,190,471,141,--,--
+F2,深水埗東,Sham Shui Po East,F0701,寶血會嘉靈學校,Ka Ling School of The Precious Blood,131,88,924,59,--,--
+F2,深水埗東,Sham Shui Po East,F0801,南昌社區中心,Nam Cheong District Community Centre,722,381,700,272,--,--
+F2,深水埗東,Sham Shui Po East,F1001,九龍工業學校,Kowloon Technical School,765,586,591,326,--,--
+F2,深水埗東,Sham Shui Po East,F2101,長沙灣社區中心,Cheung Sha Wan Community Centre,356,482,490,862,--,--
+F2,深水埗東,Sham Shui Po East,F2201,澤安邨富澤樓側文娛館1號單位,"Portion No.1, Recreation and Leisure Centre, Chak On Estate (near Fu Chak House)",111,442,232,122,--,--
+F2,深水埗東,Sham Shui Po East,F2202,嗇色園主辦可澤耆英鄰舍中心,Ho Chak Neighbourhood Centre for Senior Citizens (Sponsored by Sik Sik Yuen),90,180,167,110,--,--
+F2,深水埗東,Sham Shui Po East,F2301,白田社區會堂,Pak Tin Community Hall,461,446,2645,369,--,--
+F2,深水埗東,Sham Shui Po East,F2401,聖母玫瑰書院,Our Lady of The Rosary College,184,643,369,333,--,--
+F2,深水埗東,Sham Shui Po East,F2501,大坑東社區中心,Tai Hang Tung Community Centre,827,330,506,208,--,--
+F2,深水埗東,Sham Shui Po East,F2502,聖方濟愛德小學,St. Francis of Assisi's Caritas School,373,189,200,583,--,--
+F2,深水埗東,Sham Shui Po East,NB0204,香港道教聯合會鄧顯紀念中學 (禮堂) - 深水埗東,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Sham Shui Po East",56,43,111,51,--,--
+G1,九龍城北,Kowloon City North,G0101,馬頭涌官立小學,Ma Tau Chung Government Primary School,609,429,224,1698,--,--
+G1,九龍城北,Kowloon City North,G0201,聖三一堂小學,Holy Trinity Primary School,455,520,223,503,--,--
+G1,九龍城北,Kowloon City North,G0301,土瓜灣體育館,To Kwa Wan Sports Centre,527,866,219,646,--,--
+G1,九龍城北,Kowloon City North,G0401,保良局林文燦英文小學,PLK Lam Man Chan English Primary School,441,185,134,1333,--,--
+G1,九龍城北,Kowloon City North,G0501,獻主會聖馬善樂小學,St. Eugene de Mazenod Oblate Primary School,2225,264,135,317,--,--
+G1,九龍城北,Kowloon City North,G0901,東華三院黃笏南中學,TWGHs Wong Fut Nam College,595,180,181,692,--,--
+G1,九龍城北,Kowloon City North,G1001,九龍塘官立小學,Kowloon Tong Government Primary School,942,116,125,503,--,--
+G1,九龍城北,Kowloon City North,G1002,九龍方方樂趣幼稚兒園,Kowloon Funful Kindergarten & Children's Corner,142,28,31,186,--,--
+G1,九龍城北,Kowloon City North,G1101,九龍城體育館,Kowloon City Sports Centre,170,107,115,962,--,--
+G1,九龍城北,Kowloon City North,G1201,文理書院(九龍),Cognitio College (Kowloon),1580,246,138,432,--,--
+G1,九龍城北,Kowloon City North,G1301,聖公會聖十架小學,SKH Holy Cross Primary School,1730,224,152,454,--,--
+G1,九龍城北,Kowloon City North,G1401,保良局何壽南小學,PLK Stanley Ho Sau Nan Primary School,1318,178,218,504,--,--
+G1,九龍城北,Kowloon City North,G1601,基督教香港信義會紅磡信義學校,ELCHK Hung Hom Lutheran Primary School,292,92,55,972,--,--
+G1,九龍城北,Kowloon City North,G1701,中華基督教會基道中學,CCC Kei To Secondary School,1228,65,60,82,--,--
+G1,九龍城北,Kowloon City North,NB0205,香港道教聯合會鄧顯紀念中學 (禮堂) - 九龍城北,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Kowloon City North",107,56,16,59,--,--
+G2,九龍城南,Kowloon City South,G0601,聖文嘉幼稚園,St. Monica's Kindergarten,200,240,265,1312,--,--
+G2,九龍城南,Kowloon City South,G0602,循道衛理楊震社會服務處何文田青少年綜合發展中心,YMMSS Homantin Integrated Centre for Youth Development,119,115,132,909,--,--
+G2,九龍城南,Kowloon City South,G0701,女青賽馬會社會服務大樓,HKYWCA Jockey Club Social Service Building,132,674,300,578,--,--
+G2,九龍城南,Kowloon City South,G0702,何文田官立中學,Homantin Government Secondary School,62,362,161,349,--,--
+G2,九龍城南,Kowloon City South,G0801,明愛九龍社區中心,Caritas Community Centre - Kowloon,71,288,190,386,--,--
+G2,九龍城南,Kowloon City South,G0802,九龍總商會,Kowloon Chamber of Commerce,97,494,140,367,--,--
+G2,九龍城南,Kowloon City South,G1501,聖公會聖匠小學,SKH Holy Carpenter Primary School,130,217,175,1829,--,--
+G2,九龍城南,Kowloon City South,G1801,紅磡社區會堂,Hung Hom Community Hall,97,368,102,294,--,--
+G2,九龍城南,Kowloon City South,G1901,葛量洪校友會黃埔學校,GCE Past Students' Association Whampoa Primary School,192,1575,362,850,--,--
+G2,九龍城南,Kowloon City South,G2001,馬頭涌官立小學(紅磡灣),Ma Tau Chung Government Primary School (Hung Hom Bay),119,556,233,538,--,--
+G2,九龍城南,Kowloon City South,G2002,聖公會奉基千禧小學,SKH Fung Kei Millennium Primary School,189,1113,377,854,--,--
+G2,九龍城南,Kowloon City South,G2101,聖公會聖匠中學,SKH Holy Carpenter Secondary School,151,1077,251,780,--,--
+G2,九龍城南,Kowloon City South,G2201,愛培學校,Aoi Pui School,65,106,67,1312,--,--
+G2,九龍城南,Kowloon City South,G2301,紅磡市政大廈體育館,Hung Hom Municipal Services Building Sports Centre,260,1695,363,995,--,--
+G2,九龍城南,Kowloon City South,G2401,何文田體育館,Ho Man Tin Sports Centre,214,906,275,2188,--,--
+G2,九龍城南,Kowloon City South,G2501,路德會包美達社區中心,Martha Boss Lutheran Community Centre,107,1084,154,299,--,--
+G2,九龍城南,Kowloon City South,NB0206,香港道教聯合會鄧顯紀念中學 (禮堂) - 九龍城南,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Kowloon City South",21,47,35,107,--,--
+H1,黃大仙東,Wong Tai Sin East,H0101,黃大仙社區中心,Wong Tai Sin Community Centre,1501,509,1077,807,--,--
+H1,黃大仙東,Wong Tai Sin East,H0201,黃大仙官立小學,Wong Tai Sin Government Primary School,1096,380,483,482,--,--
+H1,黃大仙東,Wong Tai Sin East,H0301,龍翔官立中學,Lung Cheung Government Secondary School,345,260,1538,221,--,--
+H1,黃大仙東,Wong Tai Sin East,H0401,嗇色園西醫診所,Sik Sik Yuen Clinic,696,235,258,445,--,--
+H1,黃大仙東,Wong Tai Sin East,H0501,鳳德社區中心,Fung Tak Estate Community Centre,289,358,226,2385,--,--
+H1,黃大仙東,Wong Tai Sin East,H0601,香港小童群益會賽馬會慈雲山青少年綜合服務中心,The Boys' & Girls' Clubs Association of Hong Kong Jockey Club Tsz Wan Shan Children & Youth Integrated Services Centre,1269,277,280,480,--,--
+H1,黃大仙東,Wong Tai Sin East,H0602,保良局張麥珍耆樂中心,PLK Mrs. Maria Cheung Lifelong Learning Institute for the Senior,432,210,249,419,--,--
+H1,黃大仙東,Wong Tai Sin East,H2001,香港海事青年團,Hong Kong Sea Cadet Corps,612,528,624,692,--,--
+H1,黃大仙東,Wong Tai Sin East,H2002,嗇色園主辦可富耆英鄰舍中心,Ho Fu Neighbourhood Centre for Senior Citizens (Sponsored by Sik Sik Yuen),334,263,347,392,--,--
+H1,黃大仙東,Wong Tai Sin East,H2101,基督教勵行會,Christian Action,461,239,586,1060,--,--
+H1,黃大仙東,Wong Tai Sin East,H2201,彩雲聖若瑟小學,Choi Wan St. Joseph's Primary School,315,250,920,682,--,--
+H1,黃大仙東,Wong Tai Sin East,H2301,彩雲社區中心,Choi Wan Estate Community Centre,261,207,2296,324,--,--
+H1,黃大仙東,Wong Tai Sin East,H2401,佛教孔仙洲紀念中學,Buddhist Hung Sean Chau Memorial College,259,238,711,301,--,--
+H1,黃大仙東,Wong Tai Sin East,H2402,中華基督教會基華小學,CCC Kei Wa Primary School,235,153,617,126,--,--
+H1,黃大仙東,Wong Tai Sin East,H2501,聖公會聖本德中學,SKH St. Benedict's School,681,296,2046,168,--,--
+H1,黃大仙東,Wong Tai Sin East,NB0207,香港道教聯合會鄧顯紀念中學 (禮堂) - 黃大仙東,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Wong Tai Sin East",31,44,79,45,--,--
+H2,黃大仙西,Wong Tai Sin West,H0701,保良局陳南昌夫人小學,PLK Mrs. Chan Nam Chong Memorial Primary School,111,115,135,797,--,--
+H2,黃大仙西,Wong Tai Sin West,H0702,嘉諾撒小學 (新蒲崗),Canossa Primary School (San Po Kong),174,156,141,1464,--,--
+H2,黃大仙西,Wong Tai Sin West,H0801,東頭社區中心,Tung Tau Community Centre,424,512,2237,441,--,--
+H2,黃大仙西,Wong Tai Sin West,H0901,孔教學院大成小學,Confucian Tai Shing Primary School,309,531,1024,931,--,--
+H2,黃大仙西,Wong Tai Sin West,H1001,摩士公園體育館,Morse Park Sports Centre,315,530,449,1248,--,--
+H2,黃大仙西,Wong Tai Sin West,H1101,香港青年協會賽馬會橫頭磡青年空間,The Hong Kong Federation of Youth Groups Jockey Club Wang Tau Hom Youth S.P.O.T.,51,115,482,99,--,--
+H2,黃大仙西,Wong Tai Sin West,H1102,香港傷殘青年協會賽馬會活動中心,Hong Kong Federation of Handicapped Youth Jockey Club Activity Center,74,145,270,97,--,--
+H2,黃大仙西,Wong Tai Sin West,H1201,天主教博智小學,Price Memorial Catholic Primary School,433,313,329,591,--,--
+H2,黃大仙西,Wong Tai Sin West,H1202,潔心林炳炎中學,Kit Sam Lam Bing Yim Secondary School,394,459,1478,695,--,--
+H2,黃大仙西,Wong Tai Sin West,H1301,翠竹商場5樓,"Level 5, Tsui Chuk Commercial Complex",168,194,234,1400,--,--
+H2,黃大仙西,Wong Tai Sin West,H1401,竹園社區中心,Chuk Yuen Estate Community Centre,192,499,252,670,--,--
+H2,黃大仙西,Wong Tai Sin West,H1402,浸信會天虹小學,Baptist Rainbow Primary School,120,544,98,591,--,--
+H2,黃大仙西,Wong Tai Sin West,H1501,竹園體育館,Chuk Yuen Sports Centre,419,886,509,2598,--,--
+H2,黃大仙西,Wong Tai Sin West,H1601,嗇色園主辦可立小學,Ho Lap Primary School (Sponsored by Sik Sik Yuen),331,481,1947,552,--,--
+H2,黃大仙西,Wong Tai Sin West,H1701,伊斯蘭鮑伯濤紀念小學,Islamic Dharwood Pau Memorial Primary School,367,382,2354,369,--,--
+H2,黃大仙西,Wong Tai Sin West,H1801,慈雲山聖文德天主教小學,TWS St. Bonaventure Catholic Primary School,1335,1095,928,516,--,--
+H2,黃大仙西,Wong Tai Sin West,H1901,德愛中學,Tak Oi Secondary School,404,431,2084,364,--,--
+H2,黃大仙西,Wong Tai Sin West,NB0208,香港道教聯合會鄧顯紀念中學 (禮堂) - 黃大仙西,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Wong Tai Sin West",41,61,75,46,--,--
+J1,觀塘東南,Kwun Tong Southeast,J1701,藍田(東區)社區會堂,Lam Tin (East) Community Hall,663,197,1193,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J1702,藍田(南)體育館,Lam Tin (South) Sports Centre,802,344,1133,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J1801,聖愛德華天主教小學,St. Edward's Catholic Primary School,2198,249,419,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J1901,聖公會德田李兆強小學,SKH Tak Tin Lee Shiu Keung Primary School,3330,202,246,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2001,聖公會李兆強小學,SKH Lee Shiu Keung Primary School,944,1873,447,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2101,聖公會慈光堂聖匠幼稚園,SKH Kindly Light Church Holy Carpenter Kindergarten,723,219,454,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2201,保良局方王錦全幼稚園,PLK Mrs Fong Wong Kam Chuen Kindergarten,407,250,329,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2202,香港中國婦女會李樹培夫人啟知中心,Hong Kong Chinese Women's Club Dr. Ellen Li Learning Centre,981,435,517,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2301,油塘社區會堂,Yau Tong Community Hall,438,563,1950,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2401,中華基督教會基法小學(油塘),CCC Kei Faat Primary School (Yau Tong),601,1727,766,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2501,聖公會油塘基顯小學,S.K.H.Yautong Kei Hin Primary School,482,1526,451,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2601,天主教普照中學,Po Chiu Catholic Secondary School,542,2275,421,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,J2602,鯉魚門體育館,Lei Yue Mun Sports Centre,78,262,144,--,--,--
+J1,觀塘東南,Kwun Tong Southeast,NB0209,香港道教聯合會鄧顯紀念中學 (禮堂) - 觀塘東南,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Kwun Tong Southeast",80,59,68,--,--,--
+J2,觀塘中,Kwun Tong Central,J0101,觀塘官立小學,Kwun Tong Government Primary School,123,642,92,62,--,--
+J2,觀塘中,Kwun Tong Central,J0102,觀塘社區中心,Kwun Tong Community Centre,197,640,154,101,--,--
+J2,觀塘中,Kwun Tong Central,J2701,茜草灣鄰里社區中心,Sai Tso Wan Neighbourhood Community Centre,151,695,1708,249,--,--
+J2,觀塘中,Kwun Tong Central,J2702,迦南幼稚園(麗港城),Cannan Kindergarten (Laguna City),60,196,525,73,--,--
+J2,觀塘中,Kwun Tong Central,J2801,五邑司徒浩中學,FDBWA Szeto Ho Secondary School,282,1398,757,367,--,--
+J2,觀塘中,Kwun Tong Central,J2901,天主教佑華小學,Our Lady Of China Catholic Primary School,371,2367,324,267,--,--
+J2,觀塘中,Kwun Tong Central,J3001,秀茂坪社區會堂,Sau Mau Ping Community Hall,265,859,1328,337,--,--
+J2,觀塘中,Kwun Tong Central,J3201,中華基督教會基智中學,CCC Kei Chi Secondary School,749,595,163,148,--,--
+J2,觀塘中,Kwun Tong Central,J3301,瑞和街體育館,Shui Wo Street Sports Centre,231,711,89,69,--,--
+J2,觀塘中,Kwun Tong Central,J3302,曉光街體育館,Hiu Kwong Street Sports Centre?,708,1605,297,234,--,--
+J2,觀塘中,Kwun Tong Central,J3601,觀塘功樂官立中學,Kwun Tong Kung Lok Government Secondary School,1518,426,131,144,--,--
+J2,觀塘中,Kwun Tong Central,J3701,聖公會基顯小學,SKH Kei Hin Primary School,1395,694,187,153,--,--
+J2,觀塘中,Kwun Tong Central,NB0210,香港道教聯合會鄧顯紀念中學 (禮堂) - 觀塘中,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Kwun Tong Central",44,84,42,18,--,--
+J3,觀塘北,Kwun Tong North,J0801,寧波第二中學,Ning Po No. 2 College,281,1127,1425,433,--,--
+J3,觀塘北,Kwun Tong North,J0901,順利社區中心,Shun Lee Estate Community Centre,75,174,50,2115,--,--
+J3,觀塘北,Kwun Tong North,J0902,順利紀律部隊宿舍會所,Clubhouse of Shun Lee Disciplined Services Quarters,17,115,15,2262,--,--
+J3,觀塘北,Kwun Tong North,J1001,迦密梁省德學校,Carmel Leung Sing Tak School,204,1586,89,780,--,--
+J3,觀塘北,Kwun Tong North,J1002,基督教勵行會羅桂祥安泰服務中心,Christian Action Lo Kwee Seong On Tai Service Centre,38,409,33,263,--,--
+J3,觀塘北,Kwun Tong North,J1101,光愛樂幼稚園(安泰),Light and Love Home Happy Kindergarten (On Tai),179,960,164,1865,--,--
+J3,觀塘北,Kwun Tong North,J1201,基督教聖約教會堅樂小學,The Mission Covenant Church Holm Glad Primary School,203,1633,170,1481,--,--
+J3,觀塘北,Kwun Tong North,J1301,秀明小學,Sau Ming Primary School,94,3181,59,66,--,--
+J3,觀塘北,Kwun Tong North,J1401,聖公會聖約翰曾肇添小學,SKH St. John's Tsang Shiu Tim Primary School,156,4109,155,233,--,--
+J3,觀塘北,Kwun Tong North,J1501,觀塘官立小學(秀明道),Kwun Tong Government Primary School (Sau Ming Road),102,1006,87,1722,--,--
+J3,觀塘北,Kwun Tong North,J1502,順德聯誼總會梁潔華幼稚園,Shun Tak Fraternal Association Leung Kit Wah Kindergarten,70,595,37,346,--,--
+J3,觀塘北,Kwun Tong North,J1601,秀茂坪天主教小學,Sau Mau Ping Catholic Primary School,251,3397,150,169,--,--
+J3,觀塘北,Kwun Tong North,NB0211,香港道教聯合會鄧顯紀念中學 (禮堂) - 觀塘北,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Kwun Tong North",17,128,26,52,--,--
+J4,觀塘西,Kwun Tong West,J0201,德福花園社區會堂,Telford Gardens Community Hall,555,430,698,348,--,--
+J4,觀塘西,Kwun Tong West,J0301,啟業社區會堂,Kai Yip Community Hall,375,236,1384,168,--,--
+J4,觀塘西,Kwun Tong West,J0302,佐敦谷聖若瑟天主教小學,Jordan Valley St. Joseph's Catholic Primary School,210,138,923,136,--,--
+J4,觀塘西,Kwun Tong West,J0401,仁濟醫院羅陳楚思中學,Yan Chai Hospital Law Chan Chor Si College,620,447,1123,343,--,--
+J4,觀塘西,Kwun Tong West,J0501,坪石天主教小學,Ping Shek Estate Catholic Primary School,385,265,1990,139,--,--
+J4,觀塘西,Kwun Tong West,J0601,浸信宣道會呂明才小學,Conservative Baptist Lui Ming Choi Primary School,257,171,2608,116,--,--
+J4,觀塘西,Kwun Tong West,J0701,彩榮路體育館,Choi Wing Road Sports Centre,323,233,1927,177,--,--
+J4,觀塘西,Kwun Tong West,J0702,天主教彩霞?潔心幼稚園,Choi Ha Estate Kit Sam Kindergarten,190,134,590,104,--,--
+J4,觀塘西,Kwun Tong West,J3401,樂華社區中心,Lok Wah Estate Community Centre,2618,158,278,145,--,--
+J4,觀塘西,Kwun Tong West,J3501,聖公會基樂小學,SKH Kei Lok Primary School,2279,197,356,159,--,--
+J4,觀塘西,Kwun Tong West,J3801,循道衛理觀塘社會服務處牛頭角青少年綜合服務中心,Kwun Tong Methodist Social Service Ngau Tau Kok Youth Integrated Service Centre,494,360,2098,233,--,--
+J4,觀塘西,Kwun Tong West,J3901,振華道體育館,Chun Wah Road Sports Centre,230,80,196,63,--,--
+J4,觀塘西,Kwun Tong West,J3902,保良局顧卞裘莉長者日間護理中心,PLK Koo Bin Kau Lee Day Care Centre for the Elderly,514,332,1934,259,--,--
+J4,觀塘西,Kwun Tong West,J4001,彩頤居禮堂,Cheerful Court Hall,688,354,639,211,--,--
+J4,觀塘西,Kwun Tong West,NB0212,香港道教聯合會鄧顯紀念中學 (禮堂) - 觀塘西,"Hall, H.K.T.A. Tang Hin Memorial Secondary School - Kwun Tong West",63,21,92,21,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K0501,荃灣西約體育館,Tsuen Wan West Sports Centre,1160,102,198,996,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K0502,荃灣體育館,Tsuen Wan Sports Centre,349,53,84,235,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K0701,柴灣角天主教小學,Chai Wan Kok Catholic Primary School,601,79,177,1193,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K0801,荃灣潮州公學,Tsuen Wan Chiu Chow Public School,1212,151,257,740,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K0901,荃灣官立中學,Tsuen Wan Government Secondary School,2369,45,107,218,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K1101,中華基督教會基慧小學(馬灣),CCC Kei Wai Primary School (Ma Wan),718,162,116,542,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K1201,圓玄學院荃灣西長者鄰舍中心,The Yuen Yuen Institute Tsuen Wan West Elderly Neighbourhood Centre,348,35,96,705,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K1202,青龍頭村村公所,Tsing Lung Tau Tsuen Village Office,140,16,37,416,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K1203,豪景花園遊樂會,Hongkong Garden Club Ltd.,234,35,56,629,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K1301,深井天主教小學,Sham Tseng Catholic Primary School,771,97,173,1336,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K1401,荃灣官立小學,Tsuen Wan Government Primary School,1075,102,182,1653,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K1501,中華基督教會基慧小學,CCC Kei Wai Primary School,576,67,123,1249,--,--
+K1,荃灣西北,Tsuen Wan Northwest,K1502,川龍村公所,Chuen Lung Village Office,230,15,35,301,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K0101,雅麗珊社區中心,Princess Alexandra Community Centre,145,963,73,335,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K0201,荃灣天主教小學,Tsuen Wan Catholic Primary School,157,2146,75,262,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K0301,荃灣聖芳濟中學,"St. Francis Xavier's School, Tsuen Wan",231,1253,118,565,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K0401,天主教石鐘山紀念小學,Shak Chung Shan Memorial Catholic Primary School,279,1956,129,788,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K0601,寶安商會王少清中學,POCA Wong Siu Ching Secondary School,239,1754,98,389,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K1001,蕙荃體育館,Wai Tsuen Sports Centre,571,778,345,599,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K1601,路德會呂明才中學,Lui Ming Choi Lutheran College,528,256,126,255,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K1602,博愛醫院歷屆總理聯誼會梁省德中學,AD&FD POHL Leung Sing Tak College,534,146,79,238,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K1701,香港道教聯合會圓玄學院石圍角小學,HKTA YYI Shek Wai Kok Primary School,1737,239,103,550,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K1801,梨木樹天主教小學,Lei Muk Shue Catholic Primary School,1828,272,95,590,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K1901,梨木樹社區會堂,Lei Muk Shue Community Hall,1200,466,178,634,--,--
+K2,荃灣東南,Tsuen Wan Southeast,K1902,河背村村公所,Ho Pui Tsuen Village Office,73,153,209,149,--,--
+K2,荃灣東南,Tsuen Wan Southeast,NB0402,東華三院甲寅年總理中學 (禮堂) - 荃灣東南,"Hall, TWGHs Kap Yan Directors' College - Tsuen Wan Southeast",41,71,19,33,--,--
+L1,屯門東,Tuen Mun East,L0101,仁愛堂劉皇發夫人小學,Yan Oi Tong Madam Lau Wong Fat Primary School,816,204,766,--,--,--
+L1,屯門東,Tuen Mun East,L0201,保良局香港道教聯合會圓玄小學,PLK HKTA Yuen Yuen Primary School,1292,249,878,--,--,--
+L1,屯門東,Tuen Mun East,L0301,安定/友愛社區中心,On Ting/Yau Oi Community Centre,2266,112,224,--,--,--
+L1,屯門東,Tuen Mun East,L0501,順德聯誼總會譚伯羽中學,STFA Tam Pak Yu College,614,191,1747,--,--,--
+L1,屯門東,Tuen Mun East,L0601,伊斯蘭學校,Islamic Primary School,414,158,1448,--,--,--
+L1,屯門東,Tuen Mun East,L0602,友愛體育館,Yau Oi Sports Centre,427,191,1872,--,--,--
+L1,屯門東,Tuen Mun East,L1101,聖公會聖西門呂明才中學,SKH St. Simon's Lui Ming Choi Secondary School,441,190,561,--,--,--
+L1,屯門東,Tuen Mun East,L1102,井財街社區會堂,Tseng Choi Street Community Hall,436,305,453,--,--,--
+L1,屯門東,Tuen Mun East,L1201,博愛醫院歷屆總理聯誼會鄭任安夫人千禧小學,A.D. & F.D. of Pok Oi Hospital Mrs. Cheng Yam On Millennium School,274,197,475,--,--,--
+L1,屯門東,Tuen Mun East,L1301,香港海關學院,Hong Kong Customs College,293,194,569,--,--,--
+L1,屯門東,Tuen Mun East,L1401,兆麟體育館,Siu Lun Sports Centre,1060,424,2507,--,--,--
+L1,屯門東,Tuen Mun East,L1402,入境事務學院,Immigration Service Institute of Training and Development,234,151,451,--,--,--
+L1,屯門東,Tuen Mun East,L1403,保良局西區婦女福利會馮李佩瑤小學,PLK Women's Welfare Club Western District Fung Lee Pui Yiu Primary School,197,121,294,--,--,--
+L1,屯門東,Tuen Mun East,NB0403,東華三院甲寅年總理中學 (禮堂) - 屯門東,"Hall, TWGHs Kap Yan Directors' College - Tuen Mun East",73,35,91,--,--,--
+L2,屯門西,Tuen Mun West,L0701,馬錦明慈善基金馬可賓紀念中學,Stewards MKMCF Ma Ko Pan Memorial College,497,1231,267,600,--,--
+L2,屯門西,Tuen Mun West,L0801,山景社區會堂,Shan King Community Hall,619,892,559,649,--,--
+L2,屯門西,Tuen Mun West,L0901,大興社區會堂,Tai Hing Community Hall,141,355,110,1583,--,--
+L2,屯門西,Tuen Mun West,L0902,仁愛堂陳黃淑芳紀念中學,Yan Oi Tong Chan Wong Suk Fong Memorial Secondary School,103,195,95,426,--,--
+L2,屯門西,Tuen Mun West,L1001,大興體育館,Tai Hing Sports Centre,251,556,129,2486,--,--
+L2,屯門西,Tuen Mun West,L1501,南屯門官立中學,South Tuen Mun Government Secondary School,499,537,1060,355,--,--
+L2,屯門西,Tuen Mun West,L1601,世界龍岡學校劉德容紀念小學,LKWFS Lau Tak Yung Memorial Primary School,396,543,731,275,--,--
+L2,屯門西,Tuen Mun West,L1701,東華三院辛亥年總理中學,TWGHs Sun Hoi Directors' College,315,363,1040,311,--,--
+L2,屯門西,Tuen Mun West,L1801,蝴蝶灣社區中心,Butterfly Bay Community Centre,316,423,2214,326,--,--
+L2,屯門西,Tuen Mun West,L1901,新屯門中心社區中心,Community Centre of Sun Tuen Mun Centre,275,489,382,340,--,--
+L2,屯門西,Tuen Mun West,L1902,中華基督教會何福堂小學,C.C.C. Hoh Fuk Tong Primary School,227,425,750,429,--,--
+L2,屯門西,Tuen Mun West,L2001,香港路德會增城兆霖學校,Lutheran Tsang Shing Siu Leun School,887,481,529,251,--,--
+L2,屯門西,Tuen Mun West,L2002,龍鼓灘村公所,Lung Kwu Tan Village Office,86,87,78,108,--,--
+L2,屯門西,Tuen Mun West,L2101,龍逸社區會堂,Lung Yat Community Hall,253,533,1405,399,--,--
+L2,屯門西,Tuen Mun West,NB0404,東華三院甲寅年總理中學 (禮堂) - 屯門西,"Hall, TWGHs Kap Yan Directors' College - Tuen Mun West",38,39,77,70,--,--
+L3,屯門北,Tuen Mun North,L2201,香港紅卍字會屯門卍慈小學,HKRSS Tuen Mun Primary School,522,1390,452,--,--,--
+L3,屯門北,Tuen Mun North,L2301,良景社區中心,Leung King Community Centre,462,1700,491,--,--,--
+L3,屯門北,Tuen Mun North,L2401,柏立基教育學院校友會何壽基學校,SRBCEPSA Ho Sau Ki School,1480,795,595,--,--,--
+L3,屯門北,Tuen Mun North,L2501,保良局志豪小學,PLK Horizon East Primary School,498,1446,2531,--,--,--
+L3,屯門北,Tuen Mun North,L2601,建生社區會堂,Kin Sang Community Hall,442,1742,743,--,--,--
+L3,屯門北,Tuen Mun North,L2701,屯門官立小學,Tuen Mun Government Primary School,240,1941,343,--,--,--
+L3,屯門北,Tuen Mun North,L2801,東華三院邱子田紀念中學,TWGHs Yau Tze Tin Memorial College,118,2103,152,--,--,--
+L3,屯門北,Tuen Mun North,L2802,屯門紫田村村公所,Tuen Mun Tsz Tin Tsuen Village Office,31,328,68,--,--,--
+L3,屯門北,Tuen Mun North,L2901,僑所公立學校,Kiu Saw Public School,191,420,166,--,--,--
+L3,屯門北,Tuen Mun North,L2902,忠義堂,Chung Yi Tong,85,224,211,--,--,--
+L3,屯門北,Tuen Mun North,L2903,屯門新村村公所,Tuen Mun San Tsuen Village Office,101,444,170,--,--,--
+L3,屯門北,Tuen Mun North,L3001,圓玄學院陳國超興德小學,The Yuen Yuen Institute Chan Kwok Chiu Hing Tak Primary School,1774,1036,602,--,--,--
+L3,屯門北,Tuen Mun North,L3002,福亨村村公所,Fuk Hang Tsuen Village Office,73,154,72,--,--,--
+L3,屯門北,Tuen Mun North,L3101,聖公會蒙恩小學,SKH Mung Yan Primary School,407,838,886,--,--,--
+L3,屯門北,Tuen Mun North,NB0405,東華三院甲寅年總理中學 (禮堂) - 屯門北,"Hall, TWGHs Kap Yan Directors' College - Tuen Mun North",51,146,68,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0101,元朗商會小學,Yuen Long Merchants Association Primary School,314,241,1920,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0201,鳳琴街體育館,Fung Kam Street Sports Centre,248,142,1074,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0301,佛教榮茵學校,Buddhist Wing Yan School,395,228,1583,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0401,中華基督教會基元中學,CCC Kei Yuen College,717,135,782,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0501,中華基督教會基朗中學,CCC Kei Long College,178,411,627,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0502,明愛元朗陳震夏中學,Caritas Yuen Long Chan Chun Ha Secondary School,129,268,443,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0601,聖公會靈愛小學,SKH Ling Oi Primary School,202,101,1393,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0602,元朗公立中學校友會小學,Yuen Long Public Middle School Alumni Association Primary School,234,110,811,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0701,朗屏社區會堂,Long Ping Community Hall,293,169,1744,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0801,元朗朗屏邨東莞學校,Yuen Long Long Ping Estate Tung Koon Primary School,223,170,2155,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M0901,金巴崙長老會耀道中學,Cumberland Presbyterian Church Yao Dao Secondary School,147,73,1425,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,M1001,鐘聲學校,Chung Sing School,452,366,579,--,--,--
+M1,元朗市中心,Yuen Long Town Centre,NB0406,東華三院甲寅年總理中學 (禮堂) - 元朗市中心,"Hall, TWGHs Kap Yan Directors' College - Yuen Long Town Centre",56,46,166,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M1101,元朗官立小學,Yuen Long Government Primary School,763,281,300,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M1102,瑋琦文化教育機構(殷翠幼稚園),Vichy Educational & Cultural Organisation Ltd. Jade Kindergarten,358,45,63,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M1201,香港童軍總會蔡志明聯光童軍中心,Scout Association of Hong Kong Choi Chee Ming Luen Kwong Scout Centre,2073,268,264,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M1202,紅棗田村村公所,Hung Tso Tin Tsuen Village Office,610,52,64,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M1301,工業福音團契元朗惠群天地,The Industrial Evangelistic Fellowship Ltd. Yuen Long Wai Kwan Centre,485,162,348,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M1302,可道中學(嗇色園主辦),Ho Dao College (Sponsored by Sik Sik Yuen),179,234,773,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M1401,香港青年協會洪水橋青年空間,The Hong Kong Federation of Youth Groups Hung Shui Kiu Youth S.P.O.T,228,313,1392,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M3501,港澳信義會黃陳淑英紀念學校,HKMLC Wong Chan Sook Ying Memorial School,296,1495,652,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M3601,惇裕學校,Tun Yu School,786,601,406,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M3602,艾蒙特國際幼稚園,EIS International Pre-School,412,240,424,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M3701,聖公會聖約瑟小學,SKH St. Joseph's Primary School,1267,463,583,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M3801,元朗八鄉橫台山村公所,Wang Toi Shan Village Office Pat Heung,1070,361,609,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,M3901,前石湖學校,Former Shek Wu School,1831,421,492,--,--,--
+M2,元朗鄉郊東,Yuen Long Rural East,NB0407,東華三院甲寅年總理中學 (禮堂) - 元朗鄉郊東,"Hall, TWGHs Kap Yan Directors' College - Yuen Long Rural East",43,111,77,--,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M1501,基督教香港信義會榮真堂,ELCHK Wing Jan Lutheran Church,161,17,9,41,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M1502,錫降圍村公所,Sik Kong Wai Village Office,994,86,26,137,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M1503,集慶堂,Chap Hing Tong,461,131,32,213,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M1601,屏山天水圍體育館,Ping Shan Tin Shui Wai Sports Centre,1032,196,44,404,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M1701,伊利沙伯中學舊生會小學分校,Queen Elizabeth School Old Students' Association Branch Primary School,62,510,762,964,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M1801,獅子會何德心小學,Lions Clubs International Ho Tak Sum Primary School,66,359,1078,828,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M1901,天耀社區中心,Tin Yiu Community Centre,86,415,120,1847,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M2001,天水圍官立中學,Tin Shui Wai Government Secondary School,99,541,99,1574,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M2101,嗇色園主辦可銘學校,Ho Ming Primary School (Sponsored by Sik Sik Yuen),67,359,67,2478,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M2201,裘錦秋中學(元朗),Ju Ching Chu Secondary School (Yuen Long),59,959,141,961,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M2202,天水圍官立小學,Tin Shui Wai Government Primary School,33,309,33,245,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M2301,天瑞社區中心,Tin Shui Community Centre,181,527,142,2200,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M3401,橫洲村公所,Wang Chau Village Office,654,109,44,287,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,M3402,樂善堂梁銶琚學校(分校),LST Leung Kau Kui Primary School (Branch),383,35,14,106,--,--
+M3,天水圍南及屏廈,Tin Shui Wai South and Ping Ha,NB0408,東華三院甲寅年總理中學 (禮堂) - 天水圍南及屏廈,"Hall, TWGHs Kap Yan Directors' College - Tin Shui Wai South and Ping Ha",27,85,22,103,--,--
+M4,天水圍北,Tin Shui Wai North,M2401,東華三院姚達之紀念小學(元朗),TWGHs Yiu Dak Chi Memorial Primary School (Yuen Long),353,684,1166,--,--,--
+M4,天水圍北,Tin Shui Wai North,M2501,賽馬會萬鈞毅智書院,Jockey Club Man Kwan Eduyoung College,252,431,613,--,--,--
+M4,天水圍北,Tin Shui Wai North,M2502,東華三院李東海小學,TWGHs Leo Tung-hai Lee Primary School,122,184,653,--,--,--
+M4,天水圍北,Tin Shui Wai North,M2601,香港青年協會李兆基小學,HKFYG Lee Shau Kee Primary School,616,658,961,--,--,--
+M4,天水圍北,Tin Shui Wai North,M2701,天水圍天主教小學,Tin Shui Wai Catholic Primary School,203,414,815,--,--,--
+M4,天水圍北,Tin Shui Wai North,M2702,伊利沙伯中學舊生會中學,Queen Elizabeth School Old Students' Association Secondary School,234,547,949,--,--,--
+M4,天水圍北,Tin Shui Wai North,M2801,天水圍循道衞理中學,Tin Shui Wai Methodist College,238,661,1884,--,--,--
+M4,天水圍北,Tin Shui Wai North,M2901,天晴社區會堂,Tin Ching Community Hall,528,1157,1055,--,--,--
+M4,天水圍北,Tin Shui Wai North,M3001,天暉路社區會堂,Tin Fai Road Community Hall,291,1898,879,--,--,--
+M4,天水圍北,Tin Shui Wai North,M3101,聖公會天水圍靈愛小學,SKH Tin Shui Wai Ling Oi Primary School,304,1525,916,--,--,--
+M4,天水圍北,Tin Shui Wai North,M3201,順德聯誼總會伍冕端小學,STFA Wu Mien Tuen Primary School,193,1243,352,--,--,--
+M4,天水圍北,Tin Shui Wai North,M3202,順德聯誼總會翁祐中學,Shun Tak Fraternal Association Yung Yau College,168,1280,327,--,--,--
+M4,天水圍北,Tin Shui Wai North,M3301,元朗公立中學校友會鄧英業小學,YLPMS Alumni Association Tang Ying Yip Primary School,280,2582,656,--,--,--
+M4,天水圍北,Tin Shui Wai North,NB0409,東華三院甲寅年總理中學 (禮堂) - 天水圍北,"Hall, TWGHs Kap Yan Directors' College - Tin Shui Wai North",103,276,192,--,--,--
+N1,蝴蝶山,Wu Tip Shan,N0101,香海正覺蓮社佛教馬錦燦紀念英文中學,HHCKLA Buddhist Ma Kam Chan Memorial English Secondary School,108,2189,287,293,--,--
+N1,蝴蝶山,Wu Tip Shan,N0201,粉嶺公立學校,Fanling Public School,110,400,66,317,--,--
+N1,蝴蝶山,Wu Tip Shan,N0202,明愛粉嶺陳震夏中學,Caritas Fanling Chan Chun Ha Secondary School,41,396,141,217,--,--
+N1,蝴蝶山,Wu Tip Shan,N0301,祥華社區會堂,Cheung Wah Community Hall,162,1979,473,479,--,--
+N1,蝴蝶山,Wu Tip Shan,N0401,和興體育館,Wo Hing Sports Centre,74,3012,222,287,--,--
+N1,蝴蝶山,Wu Tip Shan,N0501,鳳溪廖潤琛紀念學校,Fung Kai Liu Yun Sum Memorial School,138,2214,216,446,--,--
+N1,蝴蝶山,Wu Tip Shan,N0601,粉嶺救恩書院,Fanling Kau Yan College,40,1106,89,188,--,--
+N1,蝴蝶山,Wu Tip Shan,N0602,宣道會陳朱素華紀念中學,Christian Alliance S W Chan Memorial College,100,1984,186,326,--,--
+N1,蝴蝶山,Wu Tip Shan,N0701,粉嶺官立中學,Fanling Government Secondary School,62,884,124,115,--,--
+N1,蝴蝶山,Wu Tip Shan,N0702,聖公會榮真小學,SKH Wing Chun Primary School,76,437,148,142,--,--
+N1,蝴蝶山,Wu Tip Shan,N0801,聖公會嘉福榮真小學,SKH Ka Fuk Wing Chun Primary School,698,1416,318,399,--,--
+N1,蝴蝶山,Wu Tip Shan,N1801,祠堂村村公所,Tsz Tong Tsuen Village Office,42,218,91,35,--,--
+N1,蝴蝶山,Wu Tip Shan,N1802,龍山學校,Lung Shan School,30,209,92,35,--,--
+N1,蝴蝶山,Wu Tip Shan,N1803,軍地蔬菜產銷有限責任合作社,"Kwan Ti Vegetable Marketing Co-operative Society, Limited",30,210,121,49,--,--
+N1,蝴蝶山,Wu Tip Shan,N1804,新福事工協會生命導向中心,Mission To New Arrivals Limited Life Building Centre,71,345,155,57,--,--
+N1,蝴蝶山,Wu Tip Shan,N1805,和合石村公所,Wo Hop Shek Village Office,12,98,22,23,--,--
+N1,蝴蝶山,Wu Tip Shan,N1806,皇后山社區會堂,Queens Hill Community Hall,119,2691,220,359,--,--
+N1,蝴蝶山,Wu Tip Shan,NB0301,東華三院甲寅年總理中學 (有蓋操場) - 蝴蝶山,"Covered Playground, TWGHs Kap Yan Directors' College - Wu Tip Shan",51,265,80,53,--,--
+N2,紅花嶺,Robin's Nest,N0901,東華三院馬錦燦紀念小學,TWGHs Ma Kam Chan Memorial Primary School,654,317,2164,145,--,--
+N2,紅花嶺,Robin's Nest,N1001,保榮路體育館,Po Wing Road Sports Centre,284,238,2256,108,--,--
+N2,紅花嶺,Robin's Nest,N1101,金錢村何東學校,Kam Tsin Village Ho Tung School,193,88,69,22,--,--
+N2,紅花嶺,Robin's Nest,N1102,蕉徑村公所,Tsiu Keng Village Office,343,68,37,114,--,--
+N2,紅花嶺,Robin's Nest,N1103,古洞公立愛華學校,Ku Tung Public Oi Wah School,437,179,80,76,--,--
+N2,紅花嶺,Robin's Nest,N1104,坑頭村村公所,Hang Tau Tsuen Village Office,579,61,54,71,--,--
+N2,紅花嶺,Robin's Nest,N1201,彩園會堂,Choi Yuen Estate Hall,1909,569,632,224,--,--
+N2,紅花嶺,Robin's Nest,N1301,龍琛路體育館,Lung Sum Avenue Sports Centre,476,880,474,134,--,--
+N2,紅花嶺,Robin's Nest,N1302,香海正覺蓮社佛教陳式宏學校,HHCKLA Buddhist Chan Shi Wan Primary School,114,349,158,44,--,--
+N2,紅花嶺,Robin's Nest,N1401,石湖墟公立學校,Shek Wu Hui Public School,574,449,1409,203,--,--
+N2,紅花嶺,Robin's Nest,N1501,鳳溪廖萬石堂中學,Fung Kai Liu Man Shek Tong Secondary School,1389,421,348,165,--,--
+N2,紅花嶺,Robin's Nest,N1601,打鼓嶺嶺英公立學校,Ta Ku Ling Ling Ying Public School,165,91,33,38,--,--
+N2,紅花嶺,Robin's Nest,N1602,International College Hong Kong,International College Hong Kong,335,277,41,39,--,--
+N2,紅花嶺,Robin's Nest,N1604,沙頭角中心小學,Sha Tau Kok Central Primary School,1235,688,19,35,--,--
+N2,紅花嶺,Robin's Nest,N1606,打鼓嶺社區會堂,Ta Kwu Ling Community Hall,255,159,34,40,--,--
+N2,紅花嶺,Robin's Nest,N1701,上水惠州公立學校,Wai Chow Public School (Sheung Shui),634,264,434,114,--,--
+N2,紅花嶺,Robin's Nest,N1702,聯和墟社區會堂,Luen Wo Hui Community Hall,421,163,178,101,--,--
+N2,紅花嶺,Robin's Nest,NB0302,東華三院甲寅年總理中學 (有蓋操場) - 紅花嶺,"Covered Playground, TWGHs Kap Yan Directors' College - Robin’s Nest",215,231,226,60,--,--
+P1,大埔南,Tai Po South,NB0303,東華三院甲寅年總理中學 (有蓋操場) - 大埔南,"Covered Playground, TWGHs Kap Yan Directors' College - Tai Po South",60,8,17,139,87,--
+P1,大埔南,Tai Po South,P0101,大埔社區中心 (展覽廳),Tai Po Community Centre (Exhibition Hall),354,134,34,623,555,--
+P1,大埔南,Tai Po South,P0801,廣福社區會堂,Kwong Fuk Community Hall,255,19,24,1967,285,--
+P1,大埔南,Tai Po South,P0802,大埔崇德黃建常紀念學校,Sung Tak Wong Kin Sheung Memorial School,65,16,6,252,99,--
+P1,大埔南,Tai Po South,P0901,中華基督教會馮梁結紀念中學,CCC Fung Leung Kit Memorial Secondary School,278,41,46,1684,454,--
+P1,大埔南,Tai Po South,P0902,香港墨爾文國際學校,Malvern College Hong Kong,264,45,52,294,744,--
+P1,大埔南,Tai Po South,P1001,香港教師會李興貴中學,Hong Kong Teachers' Association Lee Heng Kwei Secondary School,727,43,33,233,893,--
+P1,大埔南,Tai Po South,P1002,保良局田家炳千禧小學,PLK Tin Ka Ping Millennium Primary School,239,15,7,74,178,--
+P1,大埔南,Tai Po South,P1101,運頭塘鄰里社區中心,Wan Tau Tong Neighbourhood Community Centre,325,67,59,242,2702,--
+P1,大埔南,Tai Po South,P1201,羅定邦中學,Law Ting Pong Secondary School,135,41,22,140,2222,--
+P1,大埔南,Tai Po South,P1202,挪威國際學校,Norwegian International School,43,9,5,29,587,--
+P1,大埔南,Tai Po South,P1301,南華莆村崇真堂,Nam Wah Po Village Tsung Tsin Church,193,1,4,30,49,--
+P1,大埔南,Tai Po South,P1302,獅子會林村青年中心,Lions Club Lam Tsuen Youth Centre,1193,10,10,103,566,--
+P1,大埔南,Tai Po South,P1303,圍頭村村公所,Wai Tau Village Office,252,--,10,41,120,--
+P1,大埔南,Tai Po South,P1304,泰亨公立學校,Tai Hang Public School,297,5,15,59,133,--
+P1,大埔南,Tai Po South,P1401,太和體育館,Tai Wo Sports Centre,538,89,92,1430,1181,--
+P1,大埔南,Tai Po South,P1501,林村公立黃福鑾紀念學校,Lam Tsuen Public Wong Fook Luen Memorial School,513,81,59,1151,753,--
+P2,大埔北,Tai Po North,NB0304,東華三院甲寅年總理中學 (有蓋操場) - 大埔北,"Covered Playground, TWGHs Kap Yan Directors' College - Tai Po North",18,6,123,46,9,31
+P2,大埔北,Tai Po North,P0201,新界婦孺福利會梁省德學校,NTW&JWAL Leung Sing Tak Primary School,178,26,161,341,44,106
+P2,大埔北,Tai Po North,P0202,香港紅卍字會大埔卍慈中學,HKRSS Tai Po Secondary School,114,31,177,927,67,120
+P2,大埔北,Tai Po North,P0301,大埔舊墟公立學校,Tai Po Old Market Public School,426,49,405,680,86,295
+P2,大埔北,Tai Po North,P0401,大元社區會堂,Tai Yuen Community Hall,317,52,655,1224,114,302
+P2,大埔北,Tai Po North,P0501,富亨鄰里社區中心,Fu Heng Neighbourhood Community Centre,259,59,642,1562,124,218
+P2,大埔北,Tai Po North,P0601,富善社區會堂,Fu Shin Community Hall,275,50,632,1188,111,792
+P2,大埔北,Tai Po North,P0701,香港道教聯合會圓玄學院第二中學,HKTA The Yuen Yuen Institute No. 2 Secondary School,222,40,327,335,59,1484
+P2,大埔北,Tai Po North,P1601,太和鄰里社區中心,Tai Wo Neighbourhood Community Centre,1107,41,323,324,108,260
+P2,大埔北,Tai Po North,P1701,大埔三育中學,Tai Po Sam Yuk Secondary School,89,5,55,81,59,42
+P2,大埔北,Tai Po North,P1702,九龍坑公立育賢學校,Kau Lung Hang Public Yuk Yin School,84,7,77,69,274,43
+P2,大埔北,Tai Po North,P1703,康樂園鄉村俱樂部,The Country Club at Hong Lok Yuen,168,20,165,152,45,64
+P2,大埔北,Tai Po North,P1704,孔教學院大成何郭佩珍中學,Confucian Tai Shing Ho Kwok Pui Chun College,145,12,144,157,83,124
+P2,大埔北,Tai Po North,P1801,大美督村公所,Tai Mei Tuk Village Office,109,10,89,108,457,72
+P2,大埔北,Tai Po North,P1802,船灣詹屋村村公所,Shuen Wan Chim Uk Village Office,119,13,136,87,326,28
+P2,大埔北,Tai Po North,P1803,香港教育大學賽馬會小學,The Education University of Hong Kong Jockey Club Primary School,86,7,84,94,52,43
+P2,大埔北,Tai Po North,P1804,船灣聯村村公所,Joint Village Office for Villages in Shuen Wan Tai Po,81,9,47,120,373,55
+P2,大埔北,Tai Po North,P1901,香港浸信會神學院,Hong Kong Baptist Theological Seminary,258,35,482,305,200,127
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q0101,西貢賽馬會大會堂,The Sai Kung Jockey Club Town Hall,1232,1029,105,68,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q0102,萬宜漁村公共會堂,Man Yee Fishermen Village Community Hall,177,299,11,14,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q0201,西貢鄧肇堅運動場,Sai Kung Tang Shiu Kin Sports Ground,317,224,39,26,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q0301,西貢中心李少欽紀念學校,Sai Kung Central Lee Siu Yam Memorial School,524,731,68,29,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q0401,港澳信義會小學,Hong Kong and Macau Lutheran Church Primary School,697,503,106,61,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q0501,景林鄰里社區中心,King Lam Neighbourhood Community Centre,355,693,54,47,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q0502,將軍澳官立中學,Tseung Kwan O Government Secondary School,363,415,54,37,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q1601,翠林體育館,Tsui Lam Sports Centre,1939,284,1289,226,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q1602,景嶺書院,King Ling College,800,113,181,38,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q1603,將軍澳培智學校,Tseung Kwan O Pui Chi School,472,80,62,14,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q2801,啓思中學,Creative Secondary School,910,43,31,10,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q2802,香港青年協會康城青年空間,The Hong Kong Federation of Youth Groups LOHAS Youth S.P.O.T.,1444,146,115,28,--,--
+Q1,西貢及坑口,Sai Kung and Hang Hau,Q2901,康城社區會堂,Lohas Park Community Hall,2957,279,811,67,--,--
+Q2,將軍澳南,Tseung Kwan O South,NB0306,東華三院甲寅年總理中學 (有蓋操場) - 將軍澳南,"Covered Playground, TWGHs Kap Yan Directors' College - Tseung Kwan O South",69,43,11,66,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q0601,調景嶺體育館,Tiu Keng Leng Sports Centre,1487,667,352,385,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q0701,香海正覺蓮社佛教正覺中學,HHCKLA Buddhist Ching Kok Secondary School,1508,520,233,370,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q0801,天主教聖安德肋小學,St. Andrew's Catholic Primary School,383,311,229,1190,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q0901,香港基督教女青年會將軍澳綜合社會服務處,HKYWCA Tseung Kwan O Integrated Social Service Centre,467,411,412,725,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q1001,播道書院,Evangel College,710,661,641,409,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q1101,將軍澳循道衛理小學,Tseung Kwan O Methodist Primary School,523,1082,533,292,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q1201,仁濟醫院王華湘中學,YCH Wong Wha San Secondary School,648,1525,408,316,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q1301,保良局黃永樹小學,Po Leung Kuk Wong Wing Shu Primary School,742,669,515,613,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q1401,尚德社區會堂,Sheung Tak Community Hall,385,1271,146,129,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q1501,香港道教聯合會圓玄學院第三中學,HKTA The Yuen Yuen Institute No.3 Secondary School,657,1024,149,162,--,--
+Q2,將軍澳南,Tseung Kwan O South,Q1502,博愛醫院陳國威小學,POH Chan Kwok Wai Primary School,1461,606,264,221,--,--
+Q3,將軍澳北,Tseung Kwan O North,NB0307,東華三院甲寅年總理中學 (有蓋操場) - 將軍澳北,"Covered Playground, TWGHs Kap Yan Directors' College - Tseung Kwan O North",27,62,79,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q1801,迦密主恩中學,Carmel Divine Grace Foundation Secondary School,287,431,1243,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q1901,寶林邨文娛活動會堂,Po Lam Estate Multipurpose Hall,823,759,435,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q1902,寶林體育館,Po Lam Sports Centre,429,552,968,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q2001,順德聯誼總會梁潔華小學,STFA Leung Kit Wah Primary School,986,801,471,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q2101,東華三院王余家潔紀念小學,TWGHs Wong Yee Jar Jat Memorial Primary School,845,516,371,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q2201,香海正覺蓮社佛教黃藻森學校,HHCKLA Buddhist Wong Cho Sum School,328,2783,616,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q2301,天主教鳴遠中學,Catholic Ming Yuen Secondary School,792,1688,975,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q2401,坑口社區會堂,Hang Hau Community Hall,723,1242,1023,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q2501,仁濟醫院陳耀星小學,YCH Chan Iu Seng Primary School,381,439,3757,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q2601,保良局馮晴紀念小學,PLK Fung Ching Memorial Primary School,1121,1019,700,--,--,--
+Q3,將軍澳北,Tseung Kwan O North,Q2701,仁愛堂田家炳小學,YOT Tin Ka Ping Primary School,735,534,314,--,--,--
+R1,沙田西,Sha Tin West,NB0308,東華三院甲寅年總理中學 (有蓋操場) - 沙田西,"Covered Playground, TWGHs Kap Yan Directors' College - Sha Tin West",24,25,84,112,--,--
+R1,沙田西,Sha Tin West,R0101,東華三院馮黃鳳亭中學,TWGHs Mrs Fung Wong Fung Ting College,111,115,1108,561,--,--
+R1,沙田西,Sha Tin West,R0201,瀝源社區會堂,Lek Yuen Community Hall,129,147,1258,572,--,--
+R1,沙田西,Sha Tin West,R0301,禾輋社區會堂,Wo Che Community Hall,151,193,699,1685,--,--
+R1,沙田西,Sha Tin West,R1401,顯徑體育館,Hin Keng Sports Centre,142,176,1613,448,--,--
+R1,沙田西,Sha Tin West,R1501,美田社區會堂,Mei Tin Community Hall,150,129,1825,609,--,--
+R1,沙田西,Sha Tin West,R2001,佛教黃允畋中學,Buddhist Wong Wan Tin College,102,136,367,2422,--,--
+R1,沙田西,Sha Tin West,R2002,東華三院冼次雲小學,TWGHs Sin Chu Wan Primary School,46,56,284,301,--,--
+R1,沙田西,Sha Tin West,R2101,循理會美林小學,Free Methodist Mei Lam Primary School,110,149,691,1101,--,--
+R1,沙田西,Sha Tin West,R2102,基督教香港信義會沙田信義幼稚園,ELCHK Shatin Lutheran Kindergarten,29,22,120,144,--,--
+R1,沙田西,Sha Tin West,R2201,保良局蕭漢森小學,PLK Siu Hon Sum Primary School,140,157,716,2362,--,--
+R1,沙田西,Sha Tin West,R2202,桂地新村村公所,Kwai Tei New Village Office,19,7,17,98,--,--
+R1,沙田西,Sha Tin West,R2301,賽馬會體藝中學,Jockey Club Ti-I College,406,125,799,749,--,--
+R1,沙田西,Sha Tin West,R2401,香港科學園二期大廈10W,Hong Kong Science Park Phase 2 Building 10W,33,22,131,153,--,--
+R1,沙田西,Sha Tin West,R2402,仁愛堂香港台山商會長者活動中心,Yan Oi Tong H.K. Toi Shan Association Elderly Centre,158,79,673,407,--,--
+R2,沙田東,Sha Tin East,NB0309,東華三院甲寅年總理中學 (有蓋操場) - 沙田東,"Covered Playground, TWGHs Kap Yan Directors' College - Sha Tin East",47,99,48,--,--,--
+R2,沙田東,Sha Tin East,R0401,浸信會呂明才小學,Baptist Lui Ming Choi Primary School,1419,465,357,--,--,--
+R2,沙田東,Sha Tin East,R0501,聖公會林裘謀中學,S.K.H. Lam Kau Mow Secondary School,1476,418,255,--,--,--
+R2,沙田東,Sha Tin East,R0601,慈航學校,Chi Hong Primary School,196,246,698,--,--,--
+R2,沙田東,Sha Tin East,R0602,培僑國際幼稚園,Pui Kiu International Kindergarten,214,287,513,--,--,--
+R2,沙田東,Sha Tin East,R0801,博康社區會堂,Pok Hong Community Hall,817,399,210,--,--,--
+R2,沙田東,Sha Tin East,R0802,保良局朱正賢小學,PLK Chee Jing Yin Primary School,909,381,217,--,--,--
+R2,沙田東,Sha Tin East,R3501,九龍城浸信會禧年小學,Kowloon City Baptist Church Hay Nien Primary School,393,1663,199,--,--,--
+R2,沙田東,Sha Tin East,R3502,基督教香港信義會馬鞍山信義學校,ELCHK Ma On Shan Lutheran Primary School,104,868,43,--,--,--
+R2,沙田東,Sha Tin East,R3601,德信中學,Tak Sun Secondary School,421,1565,255,--,--,--
+R2,沙田東,Sha Tin East,R3701,林大輝中學,Lam Tai Fai College,2932,308,156,--,--,--
+R2,沙田東,Sha Tin East,R3801,香港浸會大學附屬學校王錦輝中小學（小學部）,Hong Kong Baptist University Affiliated School Wong Kam Fai Secondary and Primary School (Primary School),125,983,90,--,--,--
+R2,沙田東,Sha Tin East,R3901,路德會梁鉅鏐小學,Leung Kui Kau Lutheran Primary School,598,810,364,--,--,--
+R2,沙田東,Sha Tin East,R3902,香港浸會大學附屬學校王錦輝中小學（中學部）,Hong Kong Baptist University Affiliated School Wong Kam Fai Secondary and Primary School (Secondary School),110,547,231,--,--,--
+R2,沙田東,Sha Tin East,R4001,世界龍岡學校黃耀南小學,LKWFSL Wong Yiu Nam Primary School,1117,1550,285,--,--,--
+R2,沙田東,Sha Tin East,R4101,廣源社區會堂,Kwong Yuen Community Hall,1888,539,184,--,--,--
+R3,沙田南,Sha Tin South,NB0310,東華三院甲寅年總理中學 (有蓋操場) - 沙田南,"Covered Playground, TWGHs Kap Yan Directors' College - Sha Tin South",96,38,91,59,--,--
+R3,沙田南,Sha Tin South,R0701,佛教覺光法師中學,Buddhist Kok Kwong Secondary School,642,385,540,1440,--,--
+R3,沙田南,Sha Tin South,R0901,禮賢會沙田長者鄰舍中心,Shatin Rhenish Neighbourhood Elderly Centre,319,125,1340,76,--,--
+R3,沙田南,Sha Tin South,R0902,基督教香港崇真會安頌幼稚園,Tsung Tsin Mission of HK On Chung Kindergarten,199,97,914,56,--,--
+R3,沙田南,Sha Tin South,R1001,沙田圍胡素貞博士紀念學校,Sha Tin Wai Dr. Catherine F. Woo Memorial School,358,266,345,1167,--,--
+R3,沙田南,Sha Tin South,R1002,救世軍水泉澳幼稚園,The Salvation Army Shui Chuen O Kindergarten,338,138,867,94,--,--
+R3,沙田南,Sha Tin South,R1101,天主教郭得勝中學,Kwok Tak Seng Catholic Secondary School,526,578,378,1086,--,--
+R3,沙田南,Sha Tin South,R1201,新田圍社區會堂,Sun Tin Wai Community Hall,387,311,882,213,--,--
+R3,沙田南,Sha Tin South,R1202,五育中學,Ng Yuk Secondary School,227,96,187,181,--,--
+R3,沙田南,Sha Tin South,R1301,九龍城浸信會禧年 (恩平) 小學,Kowloon City Baptist Church Hay Nien (Yan Ping) Primary School,387,866,408,696,--,--
+R3,沙田南,Sha Tin South,R1601,東莞工商總會劉百樂中學,GCCITKD Lau Pak Lok Secondary School,464,156,222,729,--,--
+R3,沙田南,Sha Tin South,R1602,保良局王賜豪（田心谷）小學,PLK Dr. Jimmy Wong Chi Ho (Tin Sum Valley) Primary School,193,124,177,596,--,--
+R3,沙田南,Sha Tin South,R1701,顯徑鄰里社區中心,Hin Keng Neighbourhood Community Centre,517,379,418,1276,--,--
+R3,沙田南,Sha Tin South,R1702,才俊學校,Choi Jun School,255,68,107,216,--,--
+R3,沙田南,Sha Tin South,R1801,保良局朱敬文中學,PLK C. W. Chu College,320,278,239,1714,--,--
+R3,沙田南,Sha Tin South,R1901,東莞工商總會張煌偉小學,GCCITKD Cheong Wong Wai Primary School,320,265,373,2121,--,--
+R4,沙田北,Sha Tin North,NB0311,東華三院甲寅年總理中學 (有蓋操場) - 沙田北,"Covered Playground, TWGHs Kap Yan Directors' College - Sha Tin North",83,82,127,--,--,--
+R4,沙田北,Sha Tin North,R2501,馬鞍山循道衛理小學,Ma On Shan Methodist Primary School,290,919,398,--,--,--
+R4,沙田北,Sha Tin North,R2601,宣道會台山陳元喜小學,Christian Alliance Toi Shan H. C. Chan Primary School,525,529,1423,--,--,--
+R4,沙田北,Sha Tin North,R2701,香港中文大學校友會聯會陳震夏中學,CUHKFAA Chan Chun Ha Secondary School,374,442,971,--,--,--
+R4,沙田北,Sha Tin North,R2702,保良局雨川小學,PLK Riverain Primary School,288,427,719,--,--,--
+R4,沙田北,Sha Tin North,R2801,香港道教聯合會純陽小學,HKTA Shun Yeung Primary School,505,1108,738,--,--,--
+R4,沙田北,Sha Tin North,R2901,利安社區會堂,Lee On Community Hall,471,1110,829,--,--,--
+R4,沙田北,Sha Tin North,R3001,馬鞍山靈糧小學,Ma On Shan Ling Liang Primary School,1116,936,624,--,--,--
+R4,沙田北,Sha Tin North,R3101,明愛馬鞍山中學,Caritas Ma On Shan Secondary School,556,2118,620,--,--,--
+R4,沙田北,Sha Tin North,R3201,吳氏宗親總會泰伯紀念學校,Ng Clan's Association Tai Pak Memorial School,207,495,1510,--,--,--
+R4,沙田北,Sha Tin North,R3301,保良局莊啟程小學,PLK Chong Kee Ting Primary School,567,554,1381,--,--,--
+R4,沙田北,Sha Tin North,R3302,馬鞍山聖若瑟中學,Ma On Shan St. Joseph's Secondary School,428,426,796,--,--,--
+R4,沙田北,Sha Tin North,R3401,馬鞍山聖若瑟小學,Ma On Shan St. Joseph's Primary School,2025,341,190,--,--,--
+R4,沙田北,Sha Tin North,R3402,恆安社區中心,Heng On Estate Community Centre,1257,233,127,--,--,--
+S1,青衣,Tsing Yi,NB0410,東華三院甲寅年總理中學 (禮堂) - 青衣,"Hall, TWGHs Kap Yan Directors' College - Tsing Yi",11,34,105,81,--,--
+S1,青衣,Tsing Yi,S2101,地利亞(閩僑)英文小學,Delia (Man Kiu) English Primary School,464,956,386,484,--,--
+S1,青衣,Tsing Yi,S2102,中華基督教會燕京書院,CCC Yenching College,255,581,329,1244,--,--
+S1,青衣,Tsing Yi,S2201,明愛聖若瑟中學,Caritas St. Joseph Secondary School,216,1346,302,941,--,--
+S1,青衣,Tsing Yi,S2301,荃灣商會學校,Tsuen Wan Trade Association Primary School,138,870,327,1614,--,--
+S1,青衣,Tsing Yi,S2401,東華三院吳祥川紀念中學,TWGHs S. C. Gaw Memorial College,32,277,30,367,--,--
+S1,青衣,Tsing Yi,S2402,保良局世德小學,PLK Castar Primary School,166,680,250,828,--,--
+S1,青衣,Tsing Yi,S2501,長青社區中心,Cheung Ching Estate Community Centre,93,374,131,841,--,--
+S1,青衣,Tsing Yi,S2502,美景花園自修室,"Study Room, Mayfair Gardens",382,587,195,596,--,--
+S1,青衣,Tsing Yi,S2601,青衣商會小學,Tsing Yi Trade Association Primary School,20,139,61,1446,--,--
+S1,青衣,Tsing Yi,S2602,青衣商會幼稚園,Tsing Yi Trade Association Kindergarten,40,95,57,1376,--,--
+S1,青衣,Tsing Yi,S2701,保良局陳溢小學,PLK Chan Yat Primary School,52,338,160,2778,--,--
+S1,青衣,Tsing Yi,S2801,藍澄會,Rambler Crest Club House,64,130,60,320,--,--
+S1,青衣,Tsing Yi,S2802,聖公會青衣主恩小學,SKH Tsing Yi Chu Yan Primary School,49,148,164,2995,--,--
+S1,青衣,Tsing Yi,S2901,長亨社區會堂,Cheung Hang Community Hall,36,162,115,3799,--,--
+S1,青衣,Tsing Yi,S3001,長發社區中心,Cheung Fat Estate Community Centre,113,446,226,1200,--,--
+S1,青衣,Tsing Yi,S3101,中華傳道會呂明才小學,CNEC Lui Ming Choi Primary School,154,428,307,1865,--,--
+S2,葵涌東,Kwai Chung East,NB0411,東華三院甲寅年總理中學 (禮堂) - 葵涌東,"Hall, TWGHs Kap Yan Directors' College - Kwai Chung East",46,97,24,--,--,--
+S2,葵涌東,Kwai Chung East,S0801,聖公會主愛小學,SKH Chu Oi Primary School,797,2113,414,--,--,--
+S2,葵涌東,Kwai Chung East,S0901,香港道教聯合會圓玄學院第一中學,HKTA The Yuen Yuen Institute No.1 Secondary School,183,2074,90,--,--,--
+S2,葵涌東,Kwai Chung East,S1001,石籬聖若望天主教小學,Shek Lei St. John's Catholic Primary School,413,1514,163,--,--,--
+S2,葵涌東,Kwai Chung East,S1101,慈幼葉漢小學,Salesian Yip Hon Primary School,2022,774,315,--,--,--
+S2,葵涌東,Kwai Chung East,S1201,石籬社區會堂,Shek Lei Community Hall,384,1605,164,--,--,--
+S2,葵涌東,Kwai Chung East,S1301,石籬 (一) ?室內活動室,Shek Lei (I) Estate Indoor Activity Room,623,1150,234,--,--,--
+S2,葵涌東,Kwai Chung East,S1302,保祿六世書院,Pope Paul VI College,384,682,124,--,--,--
+S2,葵涌東,Kwai Chung East,S1401,佛教林金殿紀念小學,Buddhist Lim Kim Tian Memorial Primary School,784,2107,297,--,--,--
+S2,葵涌東,Kwai Chung East,S1501,葵芳社區會堂,Kwai Fong Community Hall,365,1291,165,--,--,--
+S2,葵涌東,Kwai Chung East,S1601,華景山莊北停車場地下會議室,"G/F, Conference Room, Northern Car Park, Wonderland Villas",155,443,237,--,--,--
+S2,葵涌東,Kwai Chung East,S1602,迦密愛禮信中學,Carmel Alison Lam Foundation Secondary School,107,205,64,--,--,--
+S2,葵涌東,Kwai Chung East,S1603,東華三院高可寧紀念小學,TWGHs Ko Ho Ning Memorial Primary School,244,956,126,--,--,--
+S2,葵涌東,Kwai Chung East,S1701,中華基督教會基真小學,CCC Kei Chun Primary School,468,1808,239,--,--,--
+S3,葵涌西,Kwai Chung West,NB0412,東華三院甲寅年總理中學 (禮堂) - 葵涌西,"Hall, TWGHs Kap Yan Directors' College - Kwai Chung West",81,112,33,--,--,--
+S3,葵涌西,Kwai Chung West,S0101,中華傳道會許大同學校,CNEC Ta Tung School,1107,502,663,--,--,--
+S3,葵涌西,Kwai Chung West,S0201,順德聯誼總會李兆基中學,STFA Lee Shau Kee College,390,787,127,--,--,--
+S3,葵涌西,Kwai Chung West,S0301,基督教香港信義會葵盛信義學校,ELCHK Kwai Shing Lutheran Primary School,908,1531,474,--,--,--
+S3,葵涌西,Kwai Chung West,S0401,仁愛堂彭鴻樟幼稚園,Yan Oi Tong Pang Hung Cheung Kindergarten,1419,151,181,--,--,--
+S3,葵涌西,Kwai Chung West,S0501,佛教林炳炎紀念學校 (香港佛教聯合會主辦),Buddhist Lam Bing Yim Memorial School (Sponsored by the Hong Kong Buddhist Association),2851,478,449,--,--,--
+S3,葵涌西,Kwai Chung West,S0601,中華基督教會全完第二小學,CCC Chuen Yuen Second Primary School,783,1103,404,--,--,--
+S3,葵涌西,Kwai Chung West,S0602,聖公會林護紀念中學,SKH Lam Woo Memorial Secondary School,525,501,251,--,--,--
+S3,葵涌西,Kwai Chung West,S0701,中華基督教會全完中學,CCC Chuen Yuen College,978,1433,471,--,--,--
+S3,葵涌西,Kwai Chung West,S1801,香港四邑商工總會陳南昌紀念中學,The HKSYC&IA Chan Nam Chong Memorial College,692,1703,284,--,--,--
+S3,葵涌西,Kwai Chung West,S1901,荔景社區會堂,Lai King Community Hall,999,1106,324,--,--,--
+S3,葵涌西,Kwai Chung West,S2001,葵盛社區會堂,Kwai Shing Community Hall,1840,740,426,--,--,--
+T1,離島,Islands,T0101,中華基督教會大澳小學,CCC Tai O Primary School,33,77,452,47,--,--
+T1,離島,Islands,T0104,醫療輔助隊東涌訓練中心,Auxiliary Medical Service Tung Chung Training Centre,15,21,267,45,--,--
+T1,離島,Islands,T0107,梅窩體育館,Mui Wo Sports Centre,101,86,894,80,--,--
+T1,離島,Islands,T0108,塘福鄉公所,Tong Fuk Village Office,13,15,123,14,--,--
+T1,離島,Islands,T0109,杯澳公立學校,Bui O Public School,29,83,191,52,--,--
+T1,離島,Islands,T0201,香港教育工作者聯會黃楚標學校,HKFEW Wong Cho Bau School,96,211,236,914,--,--
+T1,離島,Islands,T0202,港青基信書院,YMCA of Hong Kong Christian College,87,274,385,452,--,--
+T1,離島,Islands,T0203,救世軍林拔中紀念學校,The Salvation Army Lam Butt Chung Memorial School,171,291,480,1222,--,--
+T1,離島,Islands,T0301,東涌天主教學校(小學部),Tung Chung Catholic School (Primary Section),158,340,445,1593,--,--
+T1,離島,Islands,T0401,寶安商會溫浩根小學,Po On Commercial Association Wan Ho Kan Primary School,236,341,1508,720,--,--
+T1,離島,Islands,T0501,東涌文東路體育館,Tung Chung Man Tung Road Sports Centre,448,451,960,796,--,--
+T1,離島,Islands,T0601,嗇色園主辦可譽中學暨可譽小學,Ho Yu College and Primary School (Sponsored by Sik Sik Yuen),197,199,1997,288,--,--
+T1,離島,Islands,T0701,愉景灣社區會堂,Discovery Bay Community Hall,214,206,271,405,--,--
+T1,離島,Islands,T0801,坪洲體育館,Peng Chau Sports Centre,69,199,304,656,--,--
+T1,離島,Islands,T0901,南丫島北段鄉事委員會,Lamma Island (North) Rural Committee,45,99,692,48,--,--
+T1,離島,Islands,T0902,索罟灣普通科門診診所,Sok Kwu Wan General Out-patient Clinic,--,20,60,3,--,--
+T1,離島,Islands,T1001,佛教慧因法師紀念中學,Buddhist Wai Yan Memorial College,81,105,857,52,--,--
+T1,離島,Islands,T1002,明愛陳震夏郊野學園(聖保祿校舍),Caritas Chan Chun Ha Field Studies Centre (St. Paul Campus),35,62,316,47,--,--
+T1,離島,Islands,T1003,長洲體育館,Cheung Chau Sports Centre,90,144,1166,63,--,--

@@ -1,0 +1,12 @@
+table,source_zip,source_member,encoding,rows,columns
+dc,DC_21C.zip,DC_21C.CSV,utf-8-sig,19,209
+dcca,DCCA_21C.zip,DCCA_21C.CSV,utf-8-sig,453,215
+stpug,STPUG_21C.zip,STPUG_21C.CSV,utf-8-sig,212,208
+ssug,SSUG_21C.zip,SSUG_21C.csv,big5,2343,6
+ltpg,LTPUG_21C.zip,LTPUG_21C.CSV,utf-8-sig,160,208
+lsug,LSUG_21C.zip,LSUG_21C.csv,utf-8-sig,1747,100
+hma.building_group,HMA_BG_21C.zip,BuildingGroup.CSV,utf-8-sig,3323,109
+hma.dcd,HMA_BG_21C.zip,DCD.CSV,utf-8-sig,19,113
+hma.housing_market_area,HMA_BG_21C.zip,HousingMarketArea.CSV,utf-8-sig,174,105
+hma.lsug,HMA_BG_21C.zip,LSUG.CSV,utf-8-sig,1747,109
+hma.whole_territory,HMA_BG_21C.zip,WholeTerritory.CSV,utf-8-sig,1,111

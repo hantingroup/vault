@@ -1,9 +1,9 @@
 """Fetch citypopulation.de administrative list pages and output them as shown.
 
     cd admin
-    python src/citypopulation.de.py https://www.citypopulation.de/en/taiwan/admin/ -o dist/citypopulation.de/taiwan.csv
-    python src/citypopulation.de.py https://www.citypopulation.de/en/china/admin/ | head
-    python src/citypopulation.de.py https://www.citypopulation.de/en/china/admin/ -r -o dist/citypopulation.de/china.csv
+    python src/de/citypopulation.py https://www.citypopulation.de/en/taiwan/admin/ -o dist/de/citypopulation/taiwan.csv
+    python src/de/citypopulation.py https://www.citypopulation.de/en/china/admin/ | head
+    python src/de/citypopulation.py https://www.citypopulation.de/en/china/admin/ -r -o dist/de/citypopulation/china.csv
 
 Columns: parent,level,id,status,name,alt,native,wiki,wikidata,area,density,
 pop_<C|E>_<date>…,url
@@ -51,7 +51,10 @@ import urllib.parse
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ADMIN_DIR = Path(__file__).resolve().parent
+while not (ADMIN_DIR / 'lib' / 'paths.py').exists():
+    ADMIN_DIR = ADMIN_DIR.parent
+sys.path.insert(0, str(ADMIN_DIR))
 from lib import paths, table
 from lib.htmltext import (ATTR_RE, CELL_RE, CLASS_RE, HREF_RE, ROW_RE,
                           text as _text)

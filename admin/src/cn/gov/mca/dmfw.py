@@ -2,8 +2,8 @@
 
 Writes two source-faithful tables with the same columns:
 
-    dist/dmfw.mca.gov.cn/divisions.csv          active divisions
-    dist/dmfw.mca.gov.cn/divisions.revoked.csv  divisions with a revocation marker
+    dist/cn/gov/mca/dmfw/divisions.csv          active divisions
+    dist/cn/gov/mca/dmfw/divisions.revoked.csv  divisions with a revocation marker
 
     code,level,type,name,revoked
 
@@ -42,7 +42,10 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ADMIN_DIR = Path(__file__).resolve().parent
+while not (ADMIN_DIR / 'lib' / 'paths.py').exists():
+    ADMIN_DIR = ADMIN_DIR.parent
+sys.path.insert(0, str(ADMIN_DIR))
 from lib import paths
 from lib.divisions import MUNICIPALITY_CODES, REVOKED_PATTERN
 from lib.jsonfile import JsonlCache
@@ -333,7 +336,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument('--fresh', action='store_true',
                         help='delete the parsed cache and refetch every node')
     parser.add_argument('-o', '--output', type=Path, default=OUTPUT_PATH,
-                        help='write CSV here (default: dist/dmfw.mca.gov.cn/divisions.csv)')
+                        help='write CSV here (default: dist/cn/gov/mca/dmfw/divisions.csv)')
     args = parser.parse_args(argv)
 
     if args.fresh:

@@ -1,6 +1,6 @@
 """Fetch DSEC 《統計年鑑》 table 1.1 「統計分區」 and write source districts.
 
-Writes dist/dsec.gov.mo/districts.csv as num,name: the 26 statistical districts
+Writes dist/mo/gov/dsec/districts.csv as num,name: the 26 statistical districts
 in DSEC's official 1-26 order.
 
 The publication page is rendered by JS and has no direct file links. The release
@@ -24,9 +24,9 @@ PDFs are cached in admin/.cache/dsec.gov.mo/ (--refresh redownloads the release
 list and the PDF).
 
 Usage (from admin):
-    python src/dsec.gov.mo.py                     # use the cached PDF
-    python src/dsec.gov.mo.py --refresh           # redownload the yearbook PDF
-    python src/dsec.gov.mo.py --pdf local.pdf     # use a local copy
+    python src/mo/gov/dsec.py                     # use the cached PDF
+    python src/mo/gov/dsec.py --refresh           # redownload the yearbook PDF
+    python src/mo/gov/dsec.py --pdf local.pdf     # use a local copy
 """
 
 import argparse
@@ -39,7 +39,10 @@ from urllib.parse import urljoin
 
 from pypdf import PdfReader
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ADMIN_DIR = Path(__file__).resolve().parent
+while not (ADMIN_DIR / 'lib' / 'paths.py').exists():
+    ADMIN_DIR = ADMIN_DIR.parent
+sys.path.insert(0, str(ADMIN_DIR))
 from lib import paths
 from lib.jsonfile import read_json
 from lib.source import Source
@@ -174,9 +177,9 @@ def _chunks(page) -> List[Tuple[float, float, str]]:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description='Fetch the DSEC yearbook table 1.1 (統計分區) and write districts.csv.',
-        epilog='Writes num,name rows in DSEC order to dist/dsec.gov.mo/districts.csv.')
+        epilog='Writes num,name rows in DSEC order to dist/mo/gov/dsec/districts.csv.')
     parser.add_argument('-o', '--output', type=Path, default=OUTPUT_PATH,
-                        help='write CSV here (default: dist/dsec.gov.mo/districts.csv)')
+                        help='write CSV here (default: dist/mo/gov/dsec/districts.csv)')
     parser.add_argument('--refresh', action='store_true', help='redownload the yearbook PDF')
     parser.add_argument('--pdf', type=Path, help='use a local PDF instead of downloading')
     args = parser.parse_args(argv)
