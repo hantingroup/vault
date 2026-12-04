@@ -16,13 +16,33 @@ REFS_DIR = ADMIN_DIR / 'refs'
 CACHE_DIR = ADMIN_DIR / '.cache'
 REPO_ROOT = ADMIN_DIR.parent
 
-def source_dir(domain: str) -> Path:
-    """Source table directory for a domain: ``dist/<domain>``.
+# Domain suffixes shared by several sources; their sites are grouped under the
+# suffix and named by the remaining label(s)
+GROUPS = ('gov.hk', 'gov.tw')
 
-    ``had.gov.hk`` -> ``dist/had.gov.hk``; the matching script is
-    ``src/had.gov.hk.py``.
+
+def source_group(domain: str):
+    """Split a domain into (group, site).
+
+    ``had.gov.hk`` -> ``('gov.hk', 'had')``; ``dmfw.mca.gov.cn`` ->
+    ``('', 'dmfw.mca.gov.cn')`` because its suffix is not a shared group.
     """
-    return DIST_DIR / domain
+    for group in GROUPS:
+        if domain.endswith('.' + group):
+            return group, domain[:-len(group) - 1]
+    return '', domain
+
+
+def source_dir(domain: str) -> Path:
+    """Source table directory for a domain.
+
+    Sources sharing a suffix are grouped: ``had.gov.hk`` ->
+    ``dist/gov.hk/had``. Others keep the whole domain: ``dmfw.mca.gov.cn`` ->
+    ``dist/dmfw.mca.gov.cn``. The matching scripts live at the same relative
+    path under ``src/`` (``src/gov.hk/had.py``, ``src/dmfw.mca.gov.cn.py``).
+    """
+    group, site = source_group(domain)
+    return DIST_DIR / group / site if group else DIST_DIR / domain
 
 
 # Source tables, one directory per source site

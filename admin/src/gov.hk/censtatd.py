@@ -4,7 +4,7 @@ The census thematic site distributes one ZIP per geography. Each ZIP holds a
 single CSV whose first rows are bilingual headers, followed by a field-code row
 and then the data. SSUG is Big5; the others are UTF-8 with a BOM.
 
-Downloaded and written (all under dist/censtatd.gov.hk/):
+Downloaded and written (all under dist/gov.hk/censtatd/):
 
     DC_21C.zip       dc.csv                 18 District Council districts
     DCCA_21C.zip     dcca.csv               452 Constituency Areas
@@ -23,8 +23,8 @@ records the source ZIP/member, encoding and row/column counts.
 The ZIPs are cached in admin/.cache/censtatd.gov.hk/.
 
 Usage (from admin):
-    python src/censtatd.gov.hk.py
-    python src/censtatd.gov.hk.py --refresh
+    python src/gov.hk/censtatd.py
+    python src/gov.hk/censtatd.py --refresh
 """
 
 import argparse

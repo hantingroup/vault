@@ -8,11 +8,11 @@ Each of the 18 features carries 地區號碼 (the letter code used by the Distri
 Council), the English name and the Chinese name. Only those attributes are
 written to CSV; the geometry stays in the cached GeoJSON.
 
-Writes dist/had.gov.hk/districts.csv with code,district_en,district_zh.
+Writes dist/gov.hk/had/districts.csv with code,district_en,district_zh.
 
 Usage (from admin):
-    python src/had.gov.hk.py
-    python src/had.gov.hk.py --refresh
+    python src/gov.hk/had.py
+    python src/gov.hk/had.py --refresh
 """
 
 import argparse

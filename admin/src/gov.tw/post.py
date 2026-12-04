@@ -11,7 +11,7 @@ describe every township/city district:
 The full 3+3 postal-code address file is no longer public; these two files
 remain freely downloadable.
 
-Writes under dist/post.gov.tw/:
+Writes under dist/gov.tw/post/:
 
     zip3.centroids.csv   district, zip3, longitude, latitude, tgos_url
     village_names.csv    name_zh, name_en (里/村/巷 names)
@@ -20,8 +20,8 @@ Writes under dist/post.gov.tw/:
 Files are cached in admin/.cache/post.gov.tw/.
 
 Usage (from admin):
-    python src/post.gov.tw.py
-    python src/post.gov.tw.py --refresh
+    python src/gov.tw/post.py
+    python src/gov.tw/post.py --refresh
 """
 
 import argparse

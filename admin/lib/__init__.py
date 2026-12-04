@@ -11,6 +11,7 @@ inspection CLI); each script walks up to admin/ and adds it to sys.path:
 
 A relative import such as ``from ..paths import ...`` does not work here:
 the scripts are run by path, not as part of a package, so they have no parent
-package. Source scripts are named after their domain (src/had.gov.hk.py,
-src/dmfw.mca.gov.cn.py), mirroring dist/.
+package. Source scripts mirror dist/ under src/: sites sharing a domain suffix
+are grouped (src/gov.hk/had.py), the rest use the full domain
+(src/dmfw.mca.gov.cn.py).
 """

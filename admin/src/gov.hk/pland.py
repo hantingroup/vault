@@ -6,15 +6,15 @@ Two CSDI datasets published by PlanD are used:
     pland_rcd_1634022783366_65050  csdi:TPUSU_2021 TPUs and their subunits
 
 The WFS CSV carries the identifiers and the geometry; only the attributes are
-written, as dist/pland.gov.hk/tpu.csv and tpusu_2021.csv. TPU fields are
+written, as dist/gov.hk/pland/tpu.csv and tpusu_2021.csv. TPU fields are
 CSDI_TPU_ID, TPU_NUMBER, SPU_NUMBER, PPU_NUMBER, DATA_OWNER and BEGIN_LIFESPAN;
 the subunit table adds Subunit.
 
 WFS pages are cached under admin/.cache/pland.gov.hk/.
 
 Usage (from admin):
-    python src/pland.gov.hk.py
-    python src/pland.gov.hk.py --refresh
+    python src/gov.hk/pland.py
+    python src/gov.hk/pland.py --refresh
 """
 
 import argparse

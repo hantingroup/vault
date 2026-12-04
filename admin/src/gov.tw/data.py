@@ -7,7 +7,7 @@ data.gov.tw publishes a full catalogue export (about 52,600 dataset rows) at
 with title, description, fields, provider, format, download URL and dates. This
 script keeps the rows related to administrative divisions, villages,
 statistical areas, place names and boundaries, and writes them as
-dist/data.gov.tw/datasets.csv with ASCII column names.
+dist/gov.tw/data/datasets.csv with ASCII column names.
 
 The per-dataset API
 
@@ -20,14 +20,14 @@ curated_resources.csv.
 
 The one curated resource that is a real data table rather than API
 documentation is dataset 40281 (臺灣地區地名資料_行政區域類); its CSV is saved
-as dist/data.gov.tw/place_names.admin.csv.
+as dist/gov.tw/data/place_names.admin.csv.
 
 The 68 MB catalogue export and API responses are cached in
 admin/.cache/data.gov.tw/.
 
 Usage (from admin):
-    python src/data.gov.tw.py
-    python src/data.gov.tw.py --refresh
+    python src/gov.tw/data.py
+    python src/gov.tw/data.py --refresh
 """
 
 import argparse

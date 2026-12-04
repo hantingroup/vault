@@ -2,32 +2,35 @@
 
 结构分两块：
 
-- **`src/`**：每个来源一个脚本，文件名就是来源域名，如 `had.gov.hk` →
-  `src/had.gov.hk.py`、`dmfw.mca.gov.cn` → `src/dmfw.mca.gov.cn.py`。只负责抓取，
-  写成该来源原样的表，放在 `dist/had.gov.hk/` 下，不做跨来源对齐，也不套仓库格式。
-- **`build/`**：统一后处理。读取 `dist/<域名>/` 的来源表，处理来源之间的关系
+- **`src/`**：每个来源一个脚本。共享域名后缀（`gov.hk`、`gov.tw`）的站点收进同名
+  目录，用子域名命名；其余来源直接用完整域名。如 `had.gov.hk` →
+  `src/gov.hk/had.py`、`dmfw.mca.gov.cn` → `src/dmfw.mca.gov.cn.py`。只负责抓取，
+  写成该来源原样的表，放在 `dist/gov.hk/had/` 下，不做跨来源对齐，也不套仓库格式。
+- **`build/`**：统一后处理。读取 `dist/<来源>/` 的来源表，处理来源之间的关系
   （行政级别、父子关系、码值、同级顺序、名称标记），成品写在 `dist/` 顶层。
 
-来源表和成品都在 `dist/` 下，靠子目录区分：`dist/` 的域名子目录是某个来源自己的表，
+来源表和成品都在 `dist/` 下，靠子目录区分：`dist/` 的来源子目录是某个来源自己的表，
 顶层是仓库成品。
 
     admin/
       README.md
-      src/                     来源脚本（文件名 = 来源域名）
+      src/                     来源脚本（共享后缀成组，其余用完整域名）
         dmfw.mca.gov.cn.py            内地各级区划
         citypopulation.de.py          各国行政区划列表页
         huiruisoft.com.py             区划代码与名称
         dsec.gov.mo.py                澳门统计分区
-        had.gov.hk.py                 香港 18 区界（GeoJSON）
-        censtatd.gov.hk.py            2021 人口普查各级统计区
-        eac.gov.hk.py                 2023 区议会选区
-        pland.gov.hk.py               规划统计区 TPU/TPUSU
-        reo.gov.hk.py                 2023 区议会选举点票结果
-        data.gov.hk.py                data.gov.hk 目录（CKAN）
-        nlsc.gov.tw.py                台湾县市/乡镇/村里代码
-        ris.gov.tw.py                 台湾村里户籍人口
-        data.gov.tw.py                台湾开放数据目录与地名
-        post.gov.tw.py                台湾乡镇邮编与村里英译名
+        gov.hk/
+          had.py                      香港 18 区界（GeoJSON）
+          censtatd.py                 2021 人口普查各级统计区
+          eac.py                      2023 区议会选区
+          pland.py                    规划统计区 TPU/TPUSU
+          reo.py                      2023 区议会选举点票结果
+          data.py                     data.gov.hk 目录（CKAN）
+        gov.tw/
+          nlsc.py                     台湾县市/乡镇/村里代码
+          ris.py                      台湾村里户籍人口
+          data.py                     台湾开放数据目录与地名
+          post.py                     台湾乡镇邮编与村里英译名
       build/                   统一后处理
         mainland.py            dist/dmfw.mca.gov.cn -> dist/省市区县、乡镇街道*
         taiwan_hongkong.py     dist/citypopulation.de + huiruisoft -> dist/台湾、香港
@@ -46,7 +49,7 @@
       refs/                    后处理参考数据（不是来源表，也不是成品）
         order.json             台港码值与同级顺序（huiruisoft 对照）
         macau.json             澳门分区归组与码值布局
-      dist/                    来源表（域名子目录）与成品表（顶层）
+      dist/                    来源表（来源子目录）与成品表（顶层）
         dmfw.mca.gov.cn/
           divisions.csv  divisions.revoked.csv
         huiruisoft.com/
@@ -54,17 +57,19 @@
         citypopulation.de/
           china.csv taiwan.csv hongkong.csv macau.csv
         dsec.gov.mo/districts.csv
-        had.gov.hk/  censtatd.gov.hk/  eac.gov.hk/  pland.gov.hk/  reo.gov.hk/
-        data.gov.hk/  nlsc.gov.tw/  ris.gov.tw/  data.gov.tw/  post.gov.tw/
+        gov.hk/
+          had/  censtatd/  eac/  pland/  reo/  data/
+        gov.tw/
+          nlsc/  ris/  data/  post/
         省市区县.csv  乡镇街道.csv  乡镇街道.revoked.csv
         台湾.csv      香港.csv      澳门.csv
         行政管理区.csv           开发区、管理区等非标准建制，手工维护
       .cache/<来源域名>/        解析后的抓取缓存
 
-`src/` 和 `dist/` 用同一套域名路径（`src/had.gov.hk.py` ↔ `dist/had.gov.hk/`），
-脚本可以直接按路径运行，如 `python src/had.gov.hk.py`；后处理需要用的时候用
+`src/` 和 `dist/` 用同一套来源路径（`src/gov.hk/had.py` ↔ `dist/gov.hk/had/`），
+脚本可以直接按路径运行，如 `python src/gov.hk/had.py`；后处理需要用的时候用
 importlib 按路径加载。`lib/paths.py` 的 `source_dir('had.gov.hk')` 返回
-`dist/had.gov.hk`。
+`dist/gov.hk/had`。
 
 脚本都是按路径直接运行的，没有父包，所以用不了 `from ..paths import ...` 这种
 相对导入；共用模块放在 `lib/`，脚本开头逐级向上找到 `lib/paths.py`，把 `admin/`
@@ -72,7 +77,7 @@ importlib 按路径加载。`lib/paths.py` 的 `source_dir('had.gov.hk')` 返回
 
 `lib/` 里的模块：
 
-- `paths.py`：`admin/` 路径、`source_dir(域名)`（域名目录）与各来源表位置。
+- `paths.py`：`admin/` 路径、`source_dir(域名)`（按来源分组的目录）与各来源表位置。
 - `table.py`：CSV 读写（成品五列与来源任意列）、查重、排序、分级统计。
 - `divisions.py`：行政级别 `Level`（0 国、1 省、2 地、3 县、4 乡），区划码的父级推导、
   直辖市与省直管规则、撤销标记。
@@ -174,10 +179,10 @@ importlib 按路径加载。`lib/paths.py` 的 `source_dir('had.gov.hk')` 返回
 
 以下脚本都以官方发布为准，只写来源原样的表，不参与现有成品后处理。
 
-#### `had.gov.hk.py`
+#### `gov.hk/had.py`
 
 下载民政事务总署（HAD）的 `hksar_18_district_boundary.json`，把 18 个区议会
-分区的边界 GeoJSON 属性写成 `dist/had.gov.hk/districts.csv`：
+分区的边界 GeoJSON 属性写成 `dist/gov.hk/had/districts.csv`：
 
 | 列 | 含义 |
 | - | - |
@@ -185,7 +190,7 @@ importlib 按路径加载。`lib/paths.py` 的 `source_dir('had.gov.hk')` 返回
 | `district_en` | 英文名 |
 | `district_zh` | 中文名 |
 
-#### `censtatd.gov.hk.py`
+#### `gov.hk/censtatd.py`
 
 下载政府统计处 2021 年人口普查专题网站的 7 个 ZIP，解析其中的 CSV。ZIP 内前几行是
 中英双语表头，随后一行是字段代码；脚本用字段代码当 CSV 表头，把双语表头留在
@@ -205,17 +210,17 @@ importlib 按路径加载。`lib/paths.py` 的 `source_dir('had.gov.hk')` 返回
 | `hma.lsug.csv` | 房屋市场分析大统计小区 | 1,747 |
 | `hma.whole_territory.csv` | 全港 | 1 |
 
-#### `eac.gov.hk.py`
+#### `gov.hk/eac.py`
 
 通过 CSDI WFS 抓 2023 年区议会一般选举的 44 个选区（`csdi:DCGC_2023`），
-写 `dist/eac.gov.hk/dcgc_2023.csv`。
+写 `dist/gov.hk/eac/dcgc_2023.csv`。
 
-#### `pland.gov.hk.py`
+#### `gov.hk/pland.py`
 
 通过 CSDI WFS 抓规划署的两套规划统计区：`csdi:TPU` → `tpu.csv`（292 行）、
 `csdi:TPUSU_2021` → `tpusu_2021.csv`（4,916 行）。
 
-#### `reo.gov.hk.py`
+#### `gov.hk/reo.py`
 
 从 data.gov.hk 的 `hk-reo-reopsi01-election-result-dc-2023dcoe` 包下载 44 个
 点票结果 CSV，合并成：
@@ -227,13 +232,13 @@ importlib 按路径加载。`lib/paths.py` 的 `source_dir('had.gov.hk')` 返回
 
 CSV 的编码不统一（UTF-8 BOM / Big5），脚本逐个尝试解码。
 
-#### `data.gov.hk.py`
+#### `gov.hk/data.py`
 
 用 CKAN `package_search` 抓 8 个与行政区划、统计、规划、选举有关的机构
 （`hk-censtatd`、`hk-had`、`hk-landsd`、`hk-pland`、`hk-reo`、`eac`、`dc`、`tpd`），
 写 `datasets.csv`（1,213 行）和 `resources.csv`（9,670 行）。
 
-#### `nlsc.gov.tw.py`
+#### `gov.tw/nlsc.py`
 
 抓国土测绘中心的代码服务（`api.nlsc.gov.tw/other`），覆盖台湾完整层级：
 
@@ -246,7 +251,7 @@ CSV 的编码不统一（UTF-8 BOM / Big5），脚本逐个尝试解码。
 村里数与户政司的 7,781 正好一致。该站证书链缺 Subject Key Identifier，
 脚本设了 `Source.verify = False`。
 
-#### `ris.gov.tw.py`
+#### `gov.tw/ris.py`
 
 抓户政司 Open API 的最新月份（当前 `11509`），两个数据集各 7,781 行：
 
@@ -255,7 +260,7 @@ CSV 的编码不统一（UTF-8 BOM / Big5），脚本逐个尝试解码。
 
 API 每页 2,000 行，页码用 `?PAGE=n`；脚本校验总行数与 `totalDataSize` 一致。
 
-#### `data.gov.tw.py`
+#### `gov.tw/data.py`
 
 下载政府资料开放平台的完整目录导出（约 5.2 万行），按行政区、村里、统计区、
 地名、界线、地段、门牌、户政、选区等关键词筛出 11,744 行写 `datasets.csv`。
@@ -263,7 +268,7 @@ API 每页 2,000 行，页码用 `?PAGE=n`；脚本校验总行数与 `totalData
 `curated_resources.csv`），并把数据集 40281（臺灣地區地名資料_行政區域類）的
 CSV 原样存为 `place_names.admin.csv`（8,585 行）。
 
-#### `post.gov.tw.py`
+#### `gov.tw/post.py`
 
 抓中华邮政下载专区的两个参考文件：
 
@@ -312,16 +317,16 @@ CSV 原样存为 `place_names.admin.csv`（8,585 行）。
     python src/citypopulation.de.py <页面> -r -o dist/citypopulation.de/<文件>.csv
     python src/dsec.gov.mo.py
     # 香港、台湾的一手来源（按需刷新，不进入下面的成品后处理）
-    python src/had.gov.hk.py
-    python src/censtatd.gov.hk.py
-    python src/eac.gov.hk.py
-    python src/pland.gov.hk.py
-    python src/reo.gov.hk.py
-    python src/data.gov.hk.py
-    python src/nlsc.gov.tw.py
-    python src/ris.gov.tw.py
-    python src/data.gov.tw.py
-    python src/post.gov.tw.py
+    python src/gov.hk/had.py
+    python src/gov.hk/censtatd.py
+    python src/gov.hk/eac.py
+    python src/gov.hk/pland.py
+    python src/gov.hk/reo.py
+    python src/gov.hk/data.py
+    python src/gov.tw/nlsc.py
+    python src/gov.tw/ris.py
+    python src/gov.tw/data.py
+    python src/gov.tw/post.py
     python build/mainland.py
     python build/macau.py
     python build/taiwan_hongkong.py
