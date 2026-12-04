@@ -27,3 +27,14 @@
 `update.py` 用 Playwright 过掉站点的 Anubis 挑战后下载导出的 CSV，反转义后写回
 `../characters.csv`；`--from results.csv` 只处理已下载的原始 CSV。
 `fetch.http` 是手动导出的兜底方案。
+
+## genshin
+
+`genshin/characters.csv` 是原神角色表，数据来自
+[Project Amber](https://gi.yatta.moe/) 的角色接口，随游戏版本更新。
+
+    cd misc/genshin/scripts && python update.py
+
+`update.py` 抓取中、英、日三语角色名单和中文详情，合并后写回
+`../characters.csv`，只依赖 Python 标准库。旅行者按元素分行；`地区` 是
+Project Amber 的国家／阵营归类，`所属` 取自游戏内资料。
