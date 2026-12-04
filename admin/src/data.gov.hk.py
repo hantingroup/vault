@@ -6,7 +6,7 @@ and resource lists. The organisations below are the ones publishing
 administrative boundaries, census statistics, planning units and election
 results; the script keeps all of their datasets rather than filtering by title.
 
-Writes under dist/hk/gov/data/:
+Writes under dist/data.gov.hk/:
 
     datasets.csv    one row per package
     resources.csv   one row per package resource
@@ -14,9 +14,9 @@ Writes under dist/hk/gov/data/:
 Both are cached per organisation/page in admin/.cache/data.gov.hk/.
 
 Usage (from admin):
-    python src/hk/gov/data.py
-    python src/hk/gov/data.py --org hk-censtatd --org hk-reo
-    python src/hk/gov/data.py --refresh
+    python src/data.gov.hk.py
+    python src/data.gov.hk.py --org hk-censtatd --org hk-reo
+    python src/data.gov.hk.py --refresh
 """
 
 import argparse

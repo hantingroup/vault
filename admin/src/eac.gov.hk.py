@@ -9,12 +9,12 @@ Attributes kept (geometry is dropped):
 
     DCGCCODE, ENAME, CNAME, DISTRICT_CODE, DISTRICT_ENAME, DISTRICT_CNAME
 
-Writes dist/hk/gov/eac/dcgc_2023.csv. The WFS CSV is cached under
+Writes dist/eac.gov.hk/dcgc_2023.csv. The WFS CSV is cached under
 admin/.cache/eac.gov.hk/.
 
 Usage (from admin):
-    python src/hk/gov/eac.py
-    python src/hk/gov/eac.py --refresh
+    python src/eac.gov.hk.py
+    python src/eac.gov.hk.py --refresh
 """
 
 import argparse

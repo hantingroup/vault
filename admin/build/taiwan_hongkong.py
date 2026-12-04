@@ -3,11 +3,11 @@
 """Build dist/台湾.csv and dist/香港.csv from citypopulation.de source tables.
 
 Inputs:
-    ../../dist/de/citypopulation/taiwan.csv    source page rows
-    ../../dist/de/citypopulation/hongkong.csv  source page rows
+    ../../dist/citypopulation.de/taiwan.csv    source page rows
+    ../../dist/citypopulation.de/hongkong.csv  source page rows
     ../../refs/order.json                      code values and same-level ordering,
                                                rebuilt from huiruisoft with --refresh-order
-    ../../src/com/huiruisoft.py                only for --refresh-order (cached pages)
+    ../../src/huiruisoft.com.py                only for --refresh-order (cached pages)
 
 The citypopulation pages supply units, names and status labels; the code table
 and ordering come from huiruisoft. This script does the three alignment steps:
@@ -22,7 +22,7 @@ and ordering come from huiruisoft. This script does the three alignment steps:
       --refresh-order from https://www.huiruisoft.com/district/
       (page cache: admin/.cache/huiruisoft.com/)
       The citypopulation source tables are read as they are; refresh them with
-      src/de/citypopulation.py, not here.
+      src/citypopulation.de.py, not here.
 
 Codes given in the table are copied as-is: Taiwan's 7101-7109 for municipalities
 and province-administered cities, 7122/7124/… for counties (gaps are kept, no 00
@@ -77,7 +77,7 @@ from lib.mark import proper_of, region_rows, split_name
 
 
 def _load_source(name: str, filename: str):
-    """Load a source module by its path under src/ (here com/huiruisoft.py)."""
+    """Load a source module by its path under src/ (here huiruisoft.com.py)."""
     path = paths.SRC_DIR / filename
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -85,7 +85,7 @@ def _load_source(name: str, filename: str):
     return module
 
 
-_huiruisoft = _load_source('huiruisoft_source', 'com/huiruisoft.py')
+_huiruisoft = _load_source('huiruisoft_source', 'huiruisoft.com.py')
 fetch_huiruisoft, parse_huiruisoft = _huiruisoft.fetch, _huiruisoft.parse
 
 OUT_TAIWAN = paths.DIST_DIR / '台湾.csv'
@@ -470,7 +470,7 @@ def top_rows(page):
 def main(argv: Optional[list] = None) -> None:
     parser = argparse.ArgumentParser(
         description='Build the Taiwan and Hong Kong tables from the citypopulation.de source tables.',
-        epilog='Reads dist/de/citypopulation/taiwan.csv and hongkong.csv; '
+        epilog='Reads dist/citypopulation.de/taiwan.csv and hongkong.csv; '
                'writes 台湾.csv and 香港.csv to dist/.')
     parser.add_argument('--refresh-order', action='store_true',
                         help='redownload the huiruisoft district tables and rebuild order.json')

@@ -23,14 +23,14 @@ fetched again (unless --refresh); a failed one stays recorded until a later run
 succeeds, so a long crawl can resume without losing what it already read.
 
     cd admin
-    python src/com/huiruisoft.py                        # 2022 national summary, county level and above
-    python src/com/huiruisoft.py 710000                 # Taiwan province
-    python src/com/huiruisoft.py 110000 -o beijing.csv  # Beijing's districts
-    python src/com/huiruisoft.py 71/710100              # children of Taipei
-    python src/com/huiruisoft.py 110000 -r              # Beijing and everything below it
-    python src/com/huiruisoft.py -r -o dist/com/huiruisoft/fulldata.csv  # the whole country
-    python src/com/huiruisoft.py -r --cached            # rebuild from the cache without network
-    python src/com/huiruisoft.py 710000 --refresh       # refetch instead of using the cache
+    python src/huiruisoft.com.py                        # 2022 national summary, county level and above
+    python src/huiruisoft.com.py 710000                 # Taiwan province
+    python src/huiruisoft.com.py 110000 -o beijing.csv  # Beijing's districts
+    python src/huiruisoft.com.py 71/710100              # children of Taipei
+    python src/huiruisoft.com.py 110000 -r              # Beijing and everything below it
+    python src/huiruisoft.com.py -r -o dist/huiruisoft.com/fulldata.csv  # the whole country
+    python src/huiruisoft.com.py -r --cached            # rebuild from the cache without network
+    python src/huiruisoft.com.py 710000 --refresh       # refetch instead of using the cache
 
 Without --recursive the page's own table is written with its own headers. With
 --recursive the linked child pages are followed to the bottom (village and

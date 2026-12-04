@@ -1,8 +1,8 @@
 """Paths inside admin/, derived from this file's location.
 
 ``lib/`` is one level below admin/, so ``parent.parent`` is admin/ here.
-Source scripts live deeper (``src/hk/gov/had.py``) and walk upwards until they
-find ``lib/paths.py``.
+Source scripts live in ``src/`` and walk upwards until they find
+``lib/paths.py``.
 """
 
 from pathlib import Path
@@ -17,12 +17,12 @@ CACHE_DIR = ADMIN_DIR / '.cache'
 REPO_ROOT = ADMIN_DIR.parent
 
 def source_dir(domain: str) -> Path:
-    """Source table directory for a domain, with its labels reversed.
+    """Source table directory for a domain: ``dist/<domain>``.
 
-    ``had.gov.hk`` -> ``dist/hk/gov/had``; ``citypopulation.de`` ->
-    ``dist/de/citypopulation``. The same layout is used under ``src/``.
+    ``had.gov.hk`` -> ``dist/had.gov.hk``; the matching script is
+    ``src/had.gov.hk.py``.
     """
-    return DIST_DIR.joinpath(*reversed(domain.split('.')))
+    return DIST_DIR / domain
 
 
 # Source tables, one directory per source site

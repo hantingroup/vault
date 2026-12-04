@@ -11,7 +11,7 @@ constituency through data.gov.hk (package hk-reo-reopsi01-election-result-dc-
 The candidate numbers are the ballot numbers; the published CSVs do not carry
 candidate names. All 44 constituency files are concatenated.
 
-Writes under dist/hk/gov/reo/:
+Writes under dist/reo.gov.hk/:
 
     election_results_2023.csv   station-level votes
     constituencies_2023.csv     the 44 constituency codes and names
@@ -21,8 +21,8 @@ Writes under dist/hk/gov/reo/:
 CSVs are cached in admin/.cache/reo.gov.hk/results/.
 
 Usage (from admin):
-    python src/hk/gov/reo.py
-    python src/hk/gov/reo.py --refresh
+    python src/reo.gov.hk.py
+    python src/reo.gov.hk.py --refresh
 """
 
 import argparse

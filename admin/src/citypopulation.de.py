@@ -1,9 +1,9 @@
 """Fetch citypopulation.de administrative list pages and output them as shown.
 
     cd admin
-    python src/de/citypopulation.py https://www.citypopulation.de/en/taiwan/admin/ -o dist/de/citypopulation/taiwan.csv
-    python src/de/citypopulation.py https://www.citypopulation.de/en/china/admin/ | head
-    python src/de/citypopulation.py https://www.citypopulation.de/en/china/admin/ -r -o dist/de/citypopulation/china.csv
+    python src/citypopulation.de.py https://www.citypopulation.de/en/taiwan/admin/ -o dist/citypopulation.de/taiwan.csv
+    python src/citypopulation.de.py https://www.citypopulation.de/en/china/admin/ | head
+    python src/citypopulation.de.py https://www.citypopulation.de/en/china/admin/ -r -o dist/citypopulation.de/china.csv
 
 Columns: parent,level,id,status,name,alt,native,wiki,wikidata,area,density,
 pop_<C|E>_<date>…,url
