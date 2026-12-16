@@ -27,6 +27,36 @@
   - 澳门轻轨各线独立列出，与主线共站的车站（如莲花、协和医院）各线分别记录。
   - 台湾部分按运营公司划分，同属台北都会区路网的台北捷运与新北捷运分开记录，环状线归新北捷运。
 
+## 来源表 `metroman.cn/`
+
+地铁通（[metroman.cn](https://www.metroman.cn/)）的抓取结果，按来源域名存放，
+只写网站原样的表，不套仓库格式，也不参与上面的城市 JSON 生成：
+
+| 文件 | 内容 |
+| - | - |
+| `cities.csv` | 48 个城市：`slug,name,name_en,network,network_en,opened,lines,stations,length_km` |
+| `lines.csv` | 374 条线路：`city,slug,name,name_en,color,stations,length_km,opened` |
+| `line_stations.csv` | 线路站序 8,311 行：`city,line,segment,sequence,station,station_name,station_name_en,note,transfers` |
+| `stations.csv` | 7,114 座车站：`city,slug,name,name_en,lines` |
+
+`city`/`line`/`station` 是网站 URL 里的英文标识，同一城市内唯一；
+`segment` 区分支线（如上海 10 号线分 0、1 两段），`sequence` 是段内站序；
+`note` 是页面上的段首标注，如「支线接自东川路」「分段起点」「回到环线起点」。
+环线的首末站相同，站序表里会重复列出这一站，所以行数比各线站数之和多 15 行。
+`transfers` 是本站可换乘的其他线路标识（不含本线，`;` 分隔），
+`stations.csv` 的 `lines` 则是经过本站的全部线路（含本线）。
+`cities.csv` 的汇总数字取自城市概览页，跟线路目录逐条相加的口径不一定一致，
+原样记录。
+
+`dist/` 下是按城市拆分的成品 JSON，文件名取 `cities.csv` 的 `name`（如
+`dist/上海.json`），格式同仓库地铁城市文件：线路名对应站名数组；支线线路写成
+`{"主线": [...], "支线": [接轨站, ...]}`，分段运营的写成
+`{"第一段": [...], "第二段": [...]}`，环线首末重复站只记一次。刷新来源表并重建：
+
+    cd metro/metroman.cn/scripts
+    python update.py
+    python build.py
+
 ---
 
 数据收集于2026年11月。
