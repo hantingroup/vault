@@ -33,10 +33,8 @@ PRIMARY_PRIORITY = [
 ENUM8_COLUMNS: dict[str, set[str]] = {
     "七十二名泉.tsv": {"type"},
     "切韵.tsv": {"声母"},
-    "平水韵.tsv": {"声调", "韵部"},
-    "通用规范汉字表.tsv": {"级别"},
-    "氨基酸.tsv": {"性质"},
-    "原神角色.tsv": {"元素", "武器", "地区", "体型", "所属"},
+    "平水韵字.tsv": {"声调", "平仄", "韵部"},
+    "原神.tsv": {"元素", "武器", "地区", "体型", "所属"},
     "明日方舟干员.tsv": {
         "职业", "位置", "性别", "标志", "出身地", "种族",
         "子职业", "团队", "国家", "组织",
@@ -45,7 +43,7 @@ ENUM8_COLUMNS: dict[str, set[str]] = {
     "轨交车站.tsv": {"系统", "线路", "分段"},
     "地铁线站.tsv": {"city", "line", "note"},
     "地铁线路.tsv": {"city", "slug", "name_en"},
-    "地铁车站.tsv": {"city", "city_name"},
+    "地铁站.tsv": {"city", "city_name"},
 }
 
 HEADER_RE = re.compile(r"^(\{(?P<group>[^}]*)\})?(?P<name>[^.]+)\.(?P<proto>[^.@\[]+)(?P<rest>(?:\[[^\]]*\])?(?:@.*)?)$")
@@ -239,8 +237,8 @@ def convert_misc_json(rel: str):
         for tone, rhymes in d.items():
             for rhyme, chars in rhymes.items():
                 for ch in chars:
-                    rows.append([str(tone), str(rhyme), str(ch)])
-        headers = ["声调", "韵部", "字"]
+                    rows.append([str(tone), "平" if tone == "平声" else "仄", str(rhyme), str(ch)])
+        headers = ["声调", "平仄", "韵部", "字"]
     elif rel == "misc/切韵.json":
         rows = []
         for initial, chars in d.items():
@@ -303,7 +301,7 @@ def convert_misc_txt(rel: str):
 # ---------------------------------------------------------------------------
 
 def build_metro_stations() -> None:
-    """地铁车站.tsv：由地铁通 cities/lines/stations 生成，并补中文城市名和线路名。"""
+    """地铁站.tsv：由地铁通 cities/lines/stations 生成，并补中文城市名和线路名。"""
     _, city_rows = read_csv("metro/metroman.cn/cities.csv")  # slug,name,...
     _, line_rows = read_csv("metro/metroman.cn/lines.csv")  # city,slug,name,...
     _, stations = read_csv("metro/metroman.cn/stations.csv")
@@ -328,7 +326,7 @@ def build_metro_stations() -> None:
         "{lines}lines.PT",
         "{line_names}line_names.PT",
     ]
-    write_rows("地铁车站.tsv", header, rows)
+    write_rows("地铁站.tsv", header, rows)
 
 
 def curated_metro_json_files() -> list[pathlib.Path]:
@@ -464,13 +462,11 @@ def build_citypopulation() -> None:
 # ---------------------------------------------------------------------------
 
 BASE_CSV = {
-    "一百单八将.tsv": "misc/一百单八将.csv",
+    "水浒一百单八将.tsv": "misc/一百单八将.csv",
     "七十二名泉.tsv": "misc/七十二名泉.csv",
-    "五十六民族.tsv": "misc/五十六民族.csv",
-    "原神角色.tsv": "misc/gi.yatta.moe/characters.csv",
+    "原神.tsv": "misc/gi.yatta.moe/characters.csv",
     "名泉碑.tsv": "misc/名泉碑.csv",
     "明日方舟干员.tsv": "misc/prts.wiki/characters.csv",
-    "氨基酸.tsv": "misc/氨基酸.csv",
     "百家姓.tsv": "misc/百家姓.csv",
     "国铁车次.tsv": "railway/12306.cn/trains.csv",
     "国铁车站.tsv": "railway/12306.cn/stations.csv",
@@ -481,11 +477,10 @@ BASE_CSV = {
 BASE_JSON = {
     "人体骨骼.tsv": "misc/人体骨骼.json",
     "切韵.tsv": "misc/切韵.json",
-    "平水韵.tsv": "misc/平水韵.json",
+    "平水韵字.tsv": "misc/平水韵.json",
     "雷达站.tsv": "misc/雷达站.json",
 }
 BASE_TXT = {
-    "通用规范汉字表.tsv": "misc/通用规范汉字表.txt",
     "千字文.tsv": "misc/千字文.txt",
 }
 
