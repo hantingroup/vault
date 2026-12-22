@@ -405,10 +405,10 @@ def build_anatomy() -> None:
 
     walk(d, 0, 1)
     header = [
-        "{路径}ID.u16s",
-        "{路径}parent.u16",
-        "{层级}level.u8",
-        "*{路径;词}name.PT@{词}pinyin.py",
+        "{路径}序号.u16s",
+        "{路径}父序号.u16",
+        "{层级}层级.u8",
+        "*{路径;词}名称.PT@{词}pinyin.py",
     ]
     write_rows("人体骨骼.tsv", header, rows)
 
