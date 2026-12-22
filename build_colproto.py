@@ -33,7 +33,6 @@ PRIMARY_PRIORITY = [
 ENUM8_COLUMNS: dict[str, set[str]] = {
     "七十二名泉.tsv": {"type"},
     "切韵.tsv": {"声母"},
-    "平水韵字.tsv": {"声调", "平仄", "韵部"},
     "原神.tsv": {"元素", "武器", "地区", "体型", "所属"},
     "明日方舟干员.tsv": {
         "职业", "位置", "性别", "标志", "出身地", "种族",
@@ -232,14 +231,7 @@ def convert_misc_json(rel: str):
     path = ROOT / rel
     d = json.loads(path.read_text(encoding="utf-8"))
 
-    if rel == "misc/平水韵.json":
-        rows = []
-        for tone, rhymes in d.items():
-            for rhyme, chars in rhymes.items():
-                for ch in chars:
-                    rows.append([str(tone), "平" if tone == "平声" else "仄", str(rhyme), str(ch)])
-        headers = ["声调", "平仄", "韵部", "字"]
-    elif rel == "misc/切韵.json":
+    if rel == "misc/切韵.json":
         rows = []
         for initial, chars in d.items():
             for ch in chars:
@@ -288,8 +280,8 @@ def convert_misc_txt(rel: str):
                 rows.append([labels[idx], str(seq), ch])
         headers = ["级别", "序号", "字"]
     elif rel == "misc/千字文.txt":
-        rows = [[str(i), c] for i, c in enumerate((c for c in text if not c.isspace()), 1)]
-        headers = ["序号", "字"]
+        rows = [[c] for c in text if not c.isspace()]
+        headers = ["字"]
     else:
         raise ValueError(f"unhandled txt: {rel}")
     protos = [infer_proto([r[i] for r in rows], h) for i, h in enumerate(headers)]
@@ -370,42 +362,132 @@ def build_metro_curated() -> None:
 # 行政区划
 # ---------------------------------------------------------------------------
 
+def clean_admin_name(name: str) -> str:
+    """去掉「专名:通名」与民族分隔符，按现有区划词库的纯名称格式输出。"""
+    return name.replace(":", "").replace("|", "")
+
+
+def build_tree_rows(items: list[dict], pad_code: int = 9):
+    """把带 code/parent_code 的记录整理成 SPath 可用的 ID/parent 先序编号。"""
+    codes = {item["code"] for item in items}
+    if len(codes) != len(items):
+        raise ValueError("行政区划代码有重复")
+    children: dict[str, list[dict]] = {}
+    roots: list[dict] = []
+    for item in items:
+        parent_code = item["parent_code"]
+        if parent_code in codes and parent_code != item["code"]:
+            children.setdefault(parent_code, []).append(item)
+        else:
+            roots.append(item)
+
+    ordered: list[tuple[dict, int, int]] = []
+
+    def walk(item: dict, parent_id: int) -> None:
+        node_id = len(ordered) + 1
+        ordered.append((item, node_id, parent_id))
+        for child in sorted(children.get(item["code"], []), key=lambda x: x["code"]):
+            walk(child, node_id)
+
+    for root in sorted(roots, key=lambda x: x["code"]):
+        walk(root, 0)
+
+    out = []
+    for item, node_id, parent_id in ordered:
+        out.append((item, str(node_id), str(parent_id), item["code"].ljust(pad_code, "0")))
+    return out
+
+
 def build_admin_divisions() -> None:
-    """行政区划.tsv：5 个成品表合并，按 code 字符串升序。"""
+    """行政区划.tsv：省市区县/乡镇街道/台湾/香港/澳门合并，按 SPath 结构输出。"""
     files = [
-        "admin/dist/省市区县.csv",
-        "admin/dist/乡镇街道.csv",
-        "admin/dist/台湾.csv",
-        "admin/dist/香港.csv",
-        "admin/dist/澳门.csv",
+        ("admin/dist/省市区县.csv", False),
+        ("admin/dist/乡镇街道.csv", False),
+        ("admin/dist/台湾.csv", True),
+        ("admin/dist/香港.csv", True),
+        ("admin/dist/澳门.csv", True),
     ]
-    rows = []
-    for rel in files:
+    items = []
+    for rel, skip_top in files:
         headers, raw = read_csv(rel)
         idx = {n: i for i, n in enumerate(headers)}
         for r in raw:
-            rows.append([r[idx[k]] for k in ("level", "parent", "code", "type", "name")])
-    rows.sort(key=lambda r: r[2])
+            if skip_top and r[idx["level"]] == "1":
+                # 省市区县.csv 已包含台湾/香港/澳门省级行，这里跳过分文件里的重复行
+                continue
+            items.append({
+                "level": r[idx["level"]],
+                "parent_code": r[idx["parent"]],
+                "code": r[idx["code"]],
+                "type": r[idx["type"]],
+                "name": clean_admin_name(r[idx["name"]]),
+            })
+
+    rows = []
+    for item, node_id, parent_id, cad in build_tree_rows(items):
+        rows.append([node_id, parent_id, item["level"], cad, item["type"], item["name"]])
 
     header = [
-        "{level}level.U8",
-        "{parent}parent.U32",
-        "{code}code.U32",
-        "{type}type.EN8",
-        "{name}name.PT[length.L8]@pinyin.PY",
+        "{路径}ID.u16s",
+        "{路径}parent.u16",
+        "{层级}level.u8",
+        "{行政代码}cad.pt",
+        "{类型}type.en8",
+        "*{路径;词}name.PT@{词}pinyin.py",
     ]
     write_rows("行政区划.tsv", header, rows)
 
 
 def build_admin_zones() -> None:
-    """行政管理区.tsv：原 src 生成规则（level,parent,code,raw,name）。"""
-    headers, protos, rows = convert_csv("admin/dist/行政管理区.csv")
-    write_base_tsv("行政管理区.tsv", headers, protos, rows)
+    """行政管理区.tsv：按 SPath 结构输出，父代码不在本表内的作为根节点。"""
+    headers, raw = read_csv("admin/dist/行政管理区.csv")
+    idx = {n: i for i, n in enumerate(headers)}
+    items = []
+    for r in raw:
+        items.append({
+            "level": r[idx["level"]],
+            "parent_code": r[idx["parent"]],
+            "code": r[idx["code"]],
+            "raw": r[idx["raw"]],
+            "name": clean_admin_name(r[idx["name"]]),
+        })
+
+    rows = []
+    for item, node_id, parent_id, cad in build_tree_rows(items):
+        rows.append([node_id, parent_id, item["level"], cad, item["raw"], item["name"]])
+
+    header = [
+        "{路径}ID.u16s",
+        "{路径}parent.u16",
+        "{层级}level.u8",
+        "{行政代码}cad.pt",
+        "{原始代码}raw.pt",
+        "*{路径;词}name.PT@{词}pinyin.py",
+    ]
+    write_rows("行政管理区.tsv", header, rows)
 
 
 # ---------------------------------------------------------------------------
 # citypopulation -> 行政人口.tsv
 # ---------------------------------------------------------------------------
+
+def build_pingshuiyun() -> None:
+    """平水韵字.tsv：保持 TianziLexs 原有表头和列顺序。"""
+    path = ROOT / "misc/平水韵.json"
+    d = json.loads(path.read_text(encoding="utf-8"))
+    rows = []
+    for tone, rhymes in d.items():
+        for rhyme, chars in rhymes.items():
+            for ch in chars:
+                rows.append([str(ch), str(rhyme), "平" if tone == "平声" else "仄", str(tone)])
+    header = [
+        "{字}字.pt",
+        "{韵目}韵目.en8",
+        "{平仄}平仄.en8",
+        "{四声}四声.en8",
+    ]
+    write_rows("平水韵字.tsv", header, rows)
+
 
 def build_citypopulation() -> None:
     sources = [
@@ -454,6 +536,49 @@ def build_citypopulation() -> None:
         native_h += "@pinyin.PY"
     out_header[native_i] = native_h
 
+    # parent 列改为上级中文名（原数据为拼音/拉丁转写）
+    parent_i = 1 + order[1:].index("parent")
+    region_i = 0
+    level_i = 1 + order[1:].index("level")
+    id_i = 1 + order[1:].index("id")
+    name_i = 1 + order[1:].index("name")
+
+    by_region_level: dict[tuple[str, int], list[list[str]]] = {}
+    by_region_id: dict[tuple[str, str], list[list[str]]] = {}
+    for row in out_rows:
+        lv = int(row[level_i])
+        by_region_level.setdefault((row[region_i], lv), []).append(row)
+        if row[id_i]:
+            by_region_id.setdefault((row[region_i], row[id_i]), []).append(row)
+
+    for row in out_rows:
+        lv = int(row[level_i])
+        parent_text = row[parent_i]
+        if lv == 0 or not parent_text:
+            row[parent_i] = ""
+            continue
+        parent_native = None
+        if row[region_i] == "中国":
+            code = re.sub(r"[^0-9]", "", row[id_i])
+            prefix_len = {2: 2, 3: 4, 4: 6}.get(lv)
+            if prefix_len is not None and len(code) >= prefix_len:
+                cands = by_region_id.get((row[region_i], code[:prefix_len]), [])
+                if cands:
+                    parent_native = cands[0][native_i]
+        if parent_native is None:
+            cands = [c for c in by_region_level.get((row[region_i], lv - 1), []) if c[name_i] == parent_text]
+            if row[region_i] == "中国" and len(cands) > 1:
+                code = re.sub(r"[^0-9]", "", row[id_i])
+                for plen in ({4: (6, 4), 3: (4, 2), 2: (2,)}.get(lv, ())):
+                    narrowed = [c for c in cands if c[id_i].startswith(code[:plen])]
+                    if narrowed:
+                        cands = narrowed
+                        break
+            nativs = {c[native_i] for c in cands}
+            if len(nativs) == 1:
+                parent_native = next(iter(nativs))
+        row[parent_i] = parent_native if parent_native is not None else parent_text
+
     write_rows("行政人口.tsv", out_header, out_rows)
 
 
@@ -477,7 +602,6 @@ BASE_CSV = {
 BASE_JSON = {
     "人体骨骼.tsv": "misc/人体骨骼.json",
     "切韵.tsv": "misc/切韵.json",
-    "平水韵字.tsv": "misc/平水韵.json",
     "雷达站.tsv": "misc/雷达站.json",
 }
 BASE_TXT = {
@@ -502,6 +626,7 @@ def main() -> None:
 
     build_metro_stations()
     build_metro_curated()
+    build_pingshuiyun()
     build_admin_divisions()
     build_admin_zones()
     build_citypopulation()
