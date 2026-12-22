@@ -243,25 +243,6 @@ def convert_misc_json(rel: str):
             for st in stations:
                 rows.append([str(province), str(st)])
         headers = ["省份", "雷达站"]
-    elif rel == "misc/人体骨骼.json":
-        rows = []
-
-        def rec_map(mapping: dict, parent: str, parent_path: list[str] | None, level: int):
-            for k, v in mapping.items():
-                k = str(k)
-                cur_path = (parent_path or []) + [k]
-                rows.append(["/".join(cur_path), str(level), parent, k])
-                if isinstance(v, dict):
-                    rec_map(v, k, cur_path, level + 1)
-                elif isinstance(v, list):
-                    for child in v:
-                        child = str(child)
-                        rows.append(["/".join(cur_path + [child]), str(level + 1), k, child])
-                else:
-                    rows.append(["/".join(cur_path + [str(v)]), str(level + 1), k, str(v)])
-
-        rec_map(d, "", [], 1)
-        headers = ["路径", "层级", "父级", "名称"]
     else:
         raise ValueError(f"unhandled json: {rel}")
 
@@ -396,6 +377,40 @@ def build_tree_rows(items: list[dict], pad_code: int = 9):
     for item, node_id, parent_id in ordered:
         out.append((item, str(node_id), str(parent_id), item["code"].ljust(pad_code, "0")))
     return out
+
+
+def build_anatomy() -> None:
+    """人体骨骼.tsv：按 SPath 结构输出，先序遍历赋节点 ID。"""
+    d = json.loads((ROOT / "misc/人体骨骼.json").read_text(encoding="utf-8"))
+    rows: list[list[str]] = []
+    next_id = 1
+
+    def add_node(name: str, parent_id: int, level: int) -> int:
+        nonlocal next_id
+        node_id = next_id
+        next_id += 1
+        rows.append([str(node_id), str(parent_id), str(level), name])
+        return node_id
+
+    def walk(mapping: dict, parent_id: int, level: int) -> None:
+        for k, v in mapping.items():
+            node_id = add_node(str(k), parent_id, level)
+            if isinstance(v, dict):
+                walk(v, node_id, level + 1)
+            elif isinstance(v, list):
+                for child in v:
+                    add_node(str(child), node_id, level + 1)
+            else:
+                add_node(str(v), node_id, level + 1)
+
+    walk(d, 0, 1)
+    header = [
+        "{路径}ID.u16s",
+        "{路径}parent.u16",
+        "{层级}level.u8",
+        "*{路径;词}name.PT@{词}pinyin.py",
+    ]
+    write_rows("人体骨骼.tsv", header, rows)
 
 
 def build_admin_divisions() -> None:
@@ -600,7 +615,6 @@ BASE_CSV = {
     "地铁线站.tsv": "metro/metroman.cn/line_stations.csv",
 }
 BASE_JSON = {
-    "人体骨骼.tsv": "misc/人体骨骼.json",
     "切韵.tsv": "misc/切韵.json",
     "雷达站.tsv": "misc/雷达站.json",
 }
@@ -627,6 +641,7 @@ def main() -> None:
     build_metro_stations()
     build_metro_curated()
     build_pingshuiyun()
+    build_anatomy()
     build_admin_divisions()
     build_admin_zones()
     build_citypopulation()
