@@ -13,8 +13,8 @@ Writes admin/gov.hk/eac/dcgc_2023.csv. The WFS CSV is cached under
 admin/gov.hk/eac/.cache/.
 
 Usage (from repository root):
-    python admin/gov.hk/eac.py
-    python admin/gov.hk/eac.py --refresh
+    python admin/gov.hk/eac/update.py
+    python admin/gov.hk/eac/update.py --refresh
 """
 
 import argparse

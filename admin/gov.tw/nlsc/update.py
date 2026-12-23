@@ -27,9 +27,9 @@ XML pages are cached in admin/gov.tw/nlsc/.cache/pages/; a cached page is reused
 unless --refresh is given. --offline rebuilds only from cached pages.
 
 Usage (from repository root):
-    python admin/gov.tw/nlsc.py
-    python admin/gov.tw/nlsc.py --refresh
-    python admin/gov.tw/nlsc.py --offline
+    python admin/gov.tw/nlsc/update.py
+    python admin/gov.tw/nlsc/update.py --refresh
+    python admin/gov.tw/nlsc/update.py --offline
 """
 
 import argparse

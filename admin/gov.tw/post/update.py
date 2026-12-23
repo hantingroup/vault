@@ -20,8 +20,8 @@ Writes under admin/gov.tw/post/:
 Files are cached in admin/gov.tw/post/.cache/.
 
 Usage (from repository root):
-    python admin/gov.tw/post.py
-    python admin/gov.tw/post.py --refresh
+    python admin/gov.tw/post/update.py
+    python admin/gov.tw/post/update.py --refresh
 """
 
 import argparse

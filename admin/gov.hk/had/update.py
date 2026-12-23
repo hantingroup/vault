@@ -11,8 +11,8 @@ written to CSV; the geometry stays in the cached GeoJSON.
 Writes admin/gov.hk/had/districts.csv with code,district_en,district_zh.
 
 Usage (from repository root):
-    python admin/gov.hk/had.py
-    python admin/gov.hk/had.py --refresh
+    python admin/gov.hk/had/update.py
+    python admin/gov.hk/had/update.py --refresh
 """
 
 import argparse

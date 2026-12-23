@@ -1,7 +1,7 @@
 # 汉听大典/行政区划
 
 每个来源按域名建目录；共享域名后缀的站点收进同名目录，用子域名命名，如
-`had.gov.hk` → `admin/gov.hk/had.py` 和 `admin/gov.hk/had/`；其余来源直接用完整域名。
+`had.gov.hk` → `admin/gov.hk/had/`；其余来源直接用完整域名。
 各来源目录放该来源的抓取脚本（`update.py`）、来源原样的表，以及只用于该来源的
 后处理和参考数据。抓取脚本只写来源原样的表，不做跨来源对齐；后处理脚本读取来源表，
 处理来源之间的关系（行政级别、父子关系、码值、同级顺序、名称标记），成品表写在
@@ -30,37 +30,39 @@
         澳门.csv
         refs/macau.json           澳门分区归组与码值布局
       gov.hk/
-        had.py                    香港 18 区界（GeoJSON）
-        had/districts.csv
-        censtatd.py               2021 人口普查各级统计区
-        censtatd/                 columns.csv dc.csv ...
-        eac.py                    2023 区议会选区
-        eac/dcgc_2023.csv
-        pland.py                  规划统计区 TPU/TPUSU
-        pland/tpu.csv  pland/tpusu_2021.csv
-        reo.py                    2023 区议会选举点票结果
-        reo/constituencies_2023.csv ...
-        data.py                   data.gov.hk 目录（CKAN）
-        data/datasets.csv  data/resources.csv
+        README.md
+        had/                      香港 18 区界（GeoJSON）
+          update.py  districts.csv
+        censtatd/                 2021 人口普查各级统计区
+          update.py  columns.csv dc.csv ...
+        eac/                      2023 区议会选区
+          update.py  dcgc_2023.csv
+        pland/                    规划统计区 TPU/TPUSU
+          update.py  tpu.csv  tpusu_2021.csv
+        reo/                      2023 区议会选举点票结果
+          update.py  election_results_2023.csv  resources.csv
+        data/                     data.gov.hk 目录（CKAN）
+          update.py  datasets.csv  resources.csv
       gov.tw/
-        nlsc.py                   台湾县市/乡镇/村里代码
-        nlsc/counties.csv ...
-        ris.py                    台湾村里户籍人口
-        ris/villages.population.csv  ris/villages.vital.csv
-        data.py                   台湾开放数据目录与地名
-        data/datasets.csv ...
-        post.py                   台湾乡镇邮编与村里英译名
-        post/zip3.centroids.csv ...
+        README.md
+        nlsc/                     台湾县市/乡镇/村里代码
+          update.py  counties.csv ...
+        ris/                      台湾村里户籍人口
+          update.py  villages.csv
+        data/                     台湾开放数据目录与地名
+          update.py  datasets.csv ...
+        post/                     台湾乡镇邮编与村里英译名
+          update.py  zip3.centroids.csv ...
       lib/                      各脚本共用的模块
       scripts/                  成品表的合并与拆分
       行政管理区.csv              开发区、管理区等非标准建制，手工维护
 
 每个来源目录下的 `.cache/` 是解析后的抓取缓存（被 git 忽略）。
 
-单站点来源的抓取脚本叫 `update.py`，放在域名目录里；共享后缀的站点把脚本放在
-域名目录下、以子域名命名，数据放在同名子目录（`gov.hk/had.py` ↔ `gov.hk/had/`）。
+每个来源的抓取脚本都叫 `update.py`，和来源表放在同一个目录里；共享后缀的站点
+也各自占一个子目录，如 `admin/gov.hk/had/update.py` 和 `admin/gov.hk/had/districts.csv`。
 `admin/lib/paths.py` 的 `source_dir('had.gov.hk')` 返回 `admin/gov.hk/had`，`.cache` 也按
-来源放在对应目录下。脚本都可以直接按路径运行，如 `python admin/gov.hk/had.py`；
+来源放在对应目录下。脚本都可以直接按路径运行，如 `python admin/gov.hk/had/update.py`；
 后处理需要用的时候用 importlib 按路径加载 `huiruisoft.com/update.py`。
 
 脚本都是按路径直接运行的，没有父包，所以用不了 `from ..paths import ...` 这种
@@ -166,7 +168,7 @@
 
 以下脚本都以官方发布为准，只写来源原样的表，不参与现有成品后处理。
 
-#### `gov.hk/had.py`
+#### `gov.hk/had/update.py`
 
 下载民政事务总署（HAD）的 `hksar_18_district_boundary.json`，把 18 个区议会
 分区的边界 GeoJSON 属性写成 `gov.hk/had/districts.csv`：
@@ -177,7 +179,7 @@
 | `district_en` | 英文名 |
 | `district_zh` | 中文名 |
 
-#### `gov.hk/censtatd.py`
+#### `gov.hk/censtatd/update.py`
 
 下载政府统计处 2021 年人口普查专题网站的 7 个 ZIP，解析其中的 CSV。ZIP 内前几行是
 中英双语表头，随后一行是字段代码；脚本用字段代码当 CSV 表头，把双语表头留在
@@ -197,35 +199,33 @@
 | `hma.lsug.csv` | 房屋市场分析大统计小区 | 1,747 |
 | `hma.whole_territory.csv` | 全港 | 1 |
 
-#### `gov.hk/eac.py`
+#### `gov.hk/eac/update.py`
 
 通过 CSDI WFS 抓 2023 年区议会一般选举的 44 个选区（`csdi:DCGC_2023`），
 写 `gov.hk/eac/dcgc_2023.csv`。
 
-#### `gov.hk/pland.py`
+#### `gov.hk/pland/update.py`
 
 通过 CSDI WFS 抓规划署的两套规划统计区：`csdi:TPU` → `tpu.csv`（292 行）、
 `csdi:TPUSU_2021` → `tpusu_2021.csv`（4,916 行）。
 
-#### `gov.hk/reo.py`
+#### `gov.hk/reo/update.py`
 
 从 data.gov.hk 的 `hk-reo-reopsi01-election-result-dc-2023dcoe` 包下载 44 个
 点票结果 CSV，合并成：
 
-- `election_results_2023.csv`：按票站的结果，候选人为 ballot number（631 行）；
-- `constituencies_2023.csv`：44 个选区；
-- `stations_2023.csv`：631 个票站；
+- `election_results_2023.csv`：按票站的结果，含选区和票站代码/中英文名，候选人为 ballot number（631 行）；
 - `resources.csv`：下载的资源清单。
 
 CSV 的编码不统一（UTF-8 BOM / Big5），脚本逐个尝试解码。
 
-#### `gov.hk/data.py`
+#### `gov.hk/data/update.py`
 
 用 CKAN `package_search` 抓 8 个与行政区划、统计、规划、选举有关的机构
 （`hk-censtatd`、`hk-had`、`hk-landsd`、`hk-pland`、`hk-reo`、`eac`、`dc`、`tpd`），
 写 `datasets.csv`（1,213 行）和 `resources.csv`（9,670 行）。
 
-#### `gov.tw/nlsc.py`
+#### `gov.tw/nlsc/update.py`
 
 抓国土测绘中心的代码服务（`api.nlsc.gov.tw/other`），覆盖台湾完整层级：
 
@@ -238,16 +238,17 @@ CSV 的编码不统一（UTF-8 BOM / Big5），脚本逐个尝试解码。
 村里数与户政司的 7,781 正好一致。该站证书链缺 Subject Key Identifier，
 脚本设了 `Source.verify = False`。
 
-#### `gov.tw/ris.py`
+#### `gov.tw/ris/update.py`
 
-抓户政司 Open API 的最新月份（当前 `11509`），两个数据集各 7,781 行：
+抓户政司 Open API 的最新月份（当前 `11509`），两个数据集各 7,781 行，按共同键
+`statistic_yyymm,district_code,site_id,village` 合并成一张 `villages.csv`（218 列）：
 
-- `villages.vital.csv`：各村（里）出生、死亡、结婚、离婚（ODRP010）；
-- `villages.population.csv`：各村（里）户数与单一年龄人口（ODRP014）。
+- ODRP010：各村（里）出生、死亡、结婚、离婚；
+- ODRP014：各村（里）户数与单一年龄人口。
 
 API 每页 2,000 行，页码用 `?PAGE=n`；脚本校验总行数与 `totalDataSize` 一致。
 
-#### `gov.tw/data.py`
+#### `gov.tw/data/update.py`
 
 下载政府资料开放平台的完整目录导出（约 5.2 万行），按行政区、村里、统计区、
 地名、界线、地段、门牌、户政、选区等关键词筛出 11,744 行写 `datasets.csv`。
@@ -255,7 +256,7 @@ API 每页 2,000 行，页码用 `?PAGE=n`；脚本校验总行数与 `totalData
 `curated_resources.csv`），并把数据集 40281（臺灣地區地名資料_行政區域類）的
 CSV 原样存为 `place_names.admin.csv`（8,585 行）。
 
-#### `gov.tw/post.py`
+#### `gov.tw/post/update.py`
 
 抓中华邮政下载专区的两个参考文件：
 
@@ -303,16 +304,16 @@ CSV 原样存为 `place_names.admin.csv`（8,585 行）。
     python admin/citypopulation.de/update.py <页面> -r -o admin/citypopulation.de/<文件>.csv
     python admin/dsec.gov.mo/update.py
     # 香港、台湾的一手来源（按需刷新，不进入下面的成品后处理）
-    python admin/gov.hk/had.py
-    python admin/gov.hk/censtatd.py
-    python admin/gov.hk/eac.py
-    python admin/gov.hk/pland.py
-    python admin/gov.hk/reo.py
-    python admin/gov.hk/data.py
-    python admin/gov.tw/nlsc.py
-    python admin/gov.tw/ris.py
-    python admin/gov.tw/data.py
-    python admin/gov.tw/post.py
+    python admin/gov.hk/had/update.py
+    python admin/gov.hk/censtatd/update.py
+    python admin/gov.hk/eac/update.py
+    python admin/gov.hk/pland/update.py
+    python admin/gov.hk/reo/update.py
+    python admin/gov.hk/data/update.py
+    python admin/gov.tw/nlsc/update.py
+    python admin/gov.tw/ris/update.py
+    python admin/gov.tw/data/update.py
+    python admin/gov.tw/post/update.py
     python admin/dmfw.mca.gov.cn/build.py
     python admin/dsec.gov.mo/build.py
     python admin/citypopulation.de/build.py

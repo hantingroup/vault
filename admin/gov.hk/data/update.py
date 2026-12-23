@@ -14,9 +14,9 @@ Writes under admin/gov.hk/data/:
 Both are cached per organisation/page in admin/gov.hk/data/.cache/.
 
 Usage (from repository root):
-    python admin/gov.hk/data.py
-    python admin/gov.hk/data.py --org hk-censtatd --org hk-reo
-    python admin/gov.hk/data.py --refresh
+    python admin/gov.hk/data/update.py
+    python admin/gov.hk/data/update.py --org hk-censtatd --org hk-reo
+    python admin/gov.hk/data/update.py --refresh
 """
 
 import argparse

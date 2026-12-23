@@ -12,6 +12,6 @@ small inspection CLI); scripts add admin/ to sys.path before importing:
 A relative import such as ``from ..paths import ...`` does not work here:
 the scripts are run by path, not as part of a package, so they have no parent
 package. Admin sources live under ``admin/<domain>/``; sites sharing a domain
-suffix are grouped under that suffix (``admin/gov.hk/had.py`` with data in
-``admin/gov.hk/had/``).
+suffix are grouped under that suffix (``admin/gov.hk/had/update.py`` with data
+in the same directory).
 """

@@ -34,9 +34,8 @@ def source_dir(domain: str) -> Path:
 
     Sources sharing a suffix are grouped: ``had.gov.hk`` -> ``admin/gov.hk/had``.
     Others keep the whole domain: ``dmfw.mca.gov.cn`` -> ``admin/dmfw.mca.gov.cn``.
-    Single-source domains keep their fetch script at ``update.py`` inside this
-    directory; grouped sites keep the script one level up at
-    ``admin/gov.hk/had.py``.
+    Each source keeps its fetch script at ``update.py`` inside this directory
+    (for example ``admin/gov.hk/had/update.py``).
     """
     group, site = source_group(domain)
     return ADMIN_DIR / group / site if group else ADMIN_DIR / domain

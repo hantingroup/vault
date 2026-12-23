@@ -16,14 +16,14 @@ The latest published month is found by walking back from last month; a missing
 month answers OD-0102-S with an empty responseData. All pages of the chosen
 month are fetched, so the tables cover every village (about 7,781 rows).
 
-Writes admin/gov.tw/ris/villages.vital.csv and villages.population.csv with the
-API's own fields and field order. JSON pages are cached in
-admin/gov.tw/ris/.cache/.
+Writes one merged table admin/gov.tw/ris/villages.csv: the two datasets share
+statistic_yyymm, district_code, site_id and village, so their fields are joined
+on those keys. JSON pages are cached in admin/gov.tw/ris/.cache/.
 
 Usage (from repository root):
-    python admin/gov.tw/ris.py
-    python admin/gov.tw/ris.py --month 11509
-    python admin/gov.tw/ris.py --dataset ODRP010 --refresh
+    python admin/gov.tw/ris/update.py
+    python admin/gov.tw/ris/update.py --month 11509
+    python admin/gov.tw/ris/update.py --refresh
 """
 
 import argparse
@@ -45,10 +45,9 @@ SOURCE = Source('ris.gov.tw', timeout=300)
 OUT_DIR = paths.source_dir('ris.gov.tw')
 CACHE = SOURCE.cache_dir
 
-DATASETS = {
-    'ODRP010': 'villages.vital.csv',
-    'ODRP014': 'villages.population.csv',
-}
+DATASETS = ['ODRP010', 'ODRP014']
+KEY_FIELDS = ['statistic_yyymm', 'district_code', 'site_id', 'village']
+OUT_PATH = OUT_DIR / 'villages.csv'
 
 
 def fetch_json(url: str, path: Path, refresh: bool = False,
@@ -124,25 +123,45 @@ def main(argv: Optional[List[str]] = None) -> int:
         description='Fetch Taiwan village-level household registration data.')
     parser.add_argument('--month', help='ROC year+month, e.g. 11509 '
                                        '(default: newest published month)')
-    parser.add_argument('--dataset', action='append', choices=sorted(DATASETS),
-                        help='dataset to fetch (default: all)')
     parser.add_argument('--refresh', action='store_true',
                         help='redownload cached pages')
     args = parser.parse_args(argv)
 
     SOURCE.refresh = args.refresh
-    datasets = args.dataset or list(DATASETS)
-    for dataset in datasets:
+    merged: Dict[tuple, Dict[str, str]] = {}
+    fields: List[str] = []
+    key_sets = []
+    for dataset in DATASETS:
         month = args.month or latest_month(dataset)
         records = fetch_dataset(dataset, month, args.refresh)
         if not records:
             raise ValueError(f'{dataset}/{month} returned no records')
-        fields = list(records[0])
-        rows = [{field: record.get(field, '') for field in fields}
-                for record in records]
-        path = OUT_DIR / DATASETS[dataset]
-        table.write_dicts(path, rows, fields)
-        print(f'{len(rows)} rows -> {path}', file=sys.stderr)
+        present = list(records[0])
+        missing = [key for key in KEY_FIELDS if key not in present]
+        if missing:
+            raise ValueError(f'{dataset}/{month} missing key field(s): {missing}')
+        extra = [field for field in present if field not in KEY_FIELDS]
+        fields.extend(extra)
+        keys = set()
+        first_dataset = dataset == DATASETS[0]
+        for record in records:
+            key = tuple(record.get(field, '') for field in KEY_FIELDS)
+            keys.add(key)
+            if first_dataset:
+                if key in merged:
+                    raise ValueError(f'{dataset}/{month} returned a duplicate key {key}')
+                merged[key] = {field: record.get(field, '') for field in KEY_FIELDS}
+            elif key not in merged:
+                raise ValueError(f'{dataset}/{month} returned an unexpected key {key}')
+            for field in extra:
+                merged[key][field] = record.get(field, '')
+        key_sets.append(keys)
+    if len(key_sets) == 2 and key_sets[0] != key_sets[1]:
+        raise ValueError('ODRP010 and ODRP014 returned different village keys')
+    rows = list(merged.values())
+    path = OUT_PATH
+    table.write_dicts(path, rows, KEY_FIELDS + fields)
+    print(f'{len(rows)} rows -> {path}', file=sys.stderr)
     return 0
 
 

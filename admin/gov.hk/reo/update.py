@@ -13,16 +13,14 @@ candidate names. All 44 constituency files are concatenated.
 
 Writes under admin/gov.hk/reo/:
 
-    election_results_2023.csv   station-level votes
-    constituencies_2023.csv     the 44 constituency codes and names
-    stations_2023.csv           counting station codes and names
+    election_results_2023.csv   station-level votes (with constituency and station names)
     resources.csv               the downloaded resource list
 
 CSVs are cached in admin/gov.hk/reo/.cache/results/.
 
 Usage (from repository root):
-    python admin/gov.hk/reo.py
-    python admin/gov.hk/reo.py --refresh
+    python admin/gov.hk/reo/update.py
+    python admin/gov.hk/reo/update.py --refresh
 """
 
 import argparse
@@ -116,41 +114,20 @@ def main(argv: Optional[List[str]] = None) -> int:
     fields += [f'candidate_{i}_votes' for i in range(1, candidate_count + 1)]
 
     results = []
-    constituencies = {}
-    stations = {}
     for item, rows in parsed:
         for row in rows:
             values = [cell.strip() for cell in row]
             votes = (values[6:] + [''] * candidate_count)[:candidate_count]
             results.append(values[:6] + votes)
-            code, zh, en = values[0], values[1], values[2]
-            constituencies[(code, zh, en)] = True
-            stations[(code, values[3], values[4], values[5])] = True
 
     results.sort(key=lambda row: (row[0], row[3]))
     table.write_dicts(OUT_DIR / 'election_results_2023.csv',
                       [dict(zip(fields, row)) for row in results], fields)
 
-    constituency_rows = [
-        {'code': code, 'name_zh': zh, 'name_en': en}
-        for code, zh, en in sorted(constituencies)]
-    table.write_dicts(OUT_DIR / 'constituencies_2023.csv', constituency_rows,
-                      ['code', 'name_zh', 'name_en'])
-
-    station_rows = [
-        {'constituency_code': code, 'station_code': station_code,
-         'station_zh': station_zh, 'station_en': station_en}
-        for code, station_code, station_zh, station_en in sorted(stations)]
-    table.write_dicts(OUT_DIR / 'stations_2023.csv', station_rows,
-                      ['constituency_code', 'station_code',
-                       'station_zh', 'station_en'])
-
     table.write_dicts(OUT_DIR / 'resources.csv', items,
                       ['name', 'description', 'url'])
 
-    print(f'{len(results)} station rows, '
-          f'{len(constituency_rows)} constituencies -> {OUT_DIR}',
-          file=sys.stderr)
+    print(f'{len(results)} station rows -> {OUT_DIR}', file=sys.stderr)
     return 0
 
 

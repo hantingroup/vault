@@ -26,8 +26,8 @@ The 68 MB catalogue export and API responses are cached in
 admin/gov.tw/data/.cache/.
 
 Usage (from repository root):
-    python admin/gov.tw/data.py
-    python admin/gov.tw/data.py --refresh
+    python admin/gov.tw/data/update.py
+    python admin/gov.tw/data/update.py --refresh
 """
 
 import argparse

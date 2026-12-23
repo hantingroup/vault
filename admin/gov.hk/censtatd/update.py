@@ -23,8 +23,8 @@ records the source ZIP/member, encoding and row/column counts.
 The ZIPs are cached in admin/gov.hk/censtatd/.cache/.
 
 Usage (from repository root):
-    python admin/gov.hk/censtatd.py
-    python admin/gov.hk/censtatd.py --refresh
+    python admin/gov.hk/censtatd/update.py
+    python admin/gov.hk/censtatd/update.py --refresh
 """
 
 import argparse

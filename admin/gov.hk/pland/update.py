@@ -13,8 +13,8 @@ the subunit table adds Subunit.
 WFS pages are cached under admin/gov.hk/pland/.cache/.
 
 Usage (from repository root):
-    python admin/gov.hk/pland.py
-    python admin/gov.hk/pland.py --refresh
+    python admin/gov.hk/pland/update.py
+    python admin/gov.hk/pland/update.py --refresh
 """
 
 import argparse
