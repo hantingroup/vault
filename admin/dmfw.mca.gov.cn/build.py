@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-"""Build admin/dmfw.mca.gov.cn/省市区县.csv and admin/dmfw.mca.gov.cn/乡镇街道*.csv
+"""Build admin/dmfw.mca.gov.cn/省市区县.csv and admin/dmfw.mca.gov.cn/乡镇街道.csv
 from the dmfw source table.
 
 Input:
-    admin/dmfw.mca.gov.cn/divisions.csv  source divisions with removed markers
-(code,level,type,name,revoked), the hierarchy exactly as fetched from dmfw.mca.gov.cn.
+    admin/dmfw.mca.gov.cn/divisions.csv  (code,level,type,name), the hierarchy
+                                          exactly as fetched from dmfw.mca.gov.cn
 
 Outputs:
-    admin/dmfw.mca.gov.cn/省市区县.csv              levels 1-3 (province, prefecture, county)
-    admin/dmfw.mca.gov.cn/乡镇街道.csv              level 4 (township)
-    admin/dmfw.mca.gov.cn/乡镇街道.revoked.csv      revoked township-level divisions
+    admin/dmfw.mca.gov.cn/省市区县.csv  levels 1-3 (province, prefecture, county)
+    admin/dmfw.mca.gov.cn/乡镇街道.csv  level 4 (township)
 
 The steps that turn source data into repository data live here:
     - level and parent are derived from the code
     - names are marked 「专名:通名」 by mark.py
-    - rows with a non-empty revoked marker become 乡镇街道.revoked.csv, with the
-      「（撤销）」 marker removed
 
 Names that cannot be marked are kept as-is and listed on stderr.
 """
@@ -30,7 +27,7 @@ while not (ADMIN_DIR / 'lib' / 'paths.py').exists():
     ADMIN_DIR = ADMIN_DIR.parent
 sys.path.insert(0, str(ADMIN_DIR))
 from lib import mark, paths, table
-from lib.divisions import Level, REVOKED_PATTERN, is_revoked, parent_of
+from lib.divisions import Level, parent_of
 
 SOURCE_PATH = paths.DMFW_DIVISIONS
 
@@ -45,7 +42,7 @@ def write_csv(path: Path, rows: List[List[str]]) -> None:
 
 def build(divisions: List[Dict[str, str]], out_dir: Path) -> None:
     warnings = mark.Warnings()
-    rows, revoked_rows = [], []
+    rows = []
     skipped = 0
 
     for row in divisions:
@@ -57,15 +54,11 @@ def build(divisions: List[Dict[str, str]], out_dir: Path) -> None:
             continue
         if level is Level.NATION:
             continue
-        revoked = is_revoked(row)
-        if revoked:
-            name = REVOKED_PATTERN.sub('', name)
         marked = mark.mark(name, type_)
         if marked is None:
             warnings.add(code, type_, name)
             marked = name
-        out = [level.value, parent_of(code), code, type_, marked]
-        (revoked_rows if revoked else rows).append(out)
+        rows.append([level.value, parent_of(code), code, type_, marked])
 
     warnings.dump()
     if skipped:
@@ -74,12 +67,11 @@ def build(divisions: List[Dict[str, str]], out_dir: Path) -> None:
     townships = [row for row in rows if row[0] == Level.TOWNSHIP]
     write_csv(out_dir / '省市区县.csv', upper)
     write_csv(out_dir / '乡镇街道.csv', townships)
-    write_csv(out_dir / '乡镇街道.revoked.csv', revoked_rows)
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description='Build admin/dmfw.mca.gov.cn/省市区县.csv and 乡镇街道*.csv from the dmfw source table.',
+        description='Build admin/dmfw.mca.gov.cn/省市区县.csv and 乡镇街道.csv from the dmfw source table.',
         epilog='Reads admin/dmfw.mca.gov.cn/divisions.csv; writes to admin/dmfw.mca.gov.cn/.')
     parser.add_argument('--source', type=Path, default=SOURCE_PATH,
                         help='source divisions (default: admin/dmfw.mca.gov.cn/divisions.csv)')

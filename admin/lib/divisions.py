@@ -1,23 +1,16 @@
 """Administrative division levels, code rules and constants.
 
-Shared by the dmfw source script (which flags revoked divisions in its table),
-the mainland builder (which derives level and parent from the code) and every
-script that writes a level column.
+Shared by the dmfw source script, the mainland builder (which derives level and
+parent from the code) and every script that writes a level column.
 
 The values are the strings written to the level column: 0 country, 1 province,
 2 prefecture, 3 county, 4 township.
 """
 
-import re
 from enum import StrEnum
-from typing import Dict
 
 # Municipalities have no prefecture level; they are expanded by province code
 MUNICIPALITY_CODES = {'11', '12', '31', '50'}
-
-# Revoked township-level divisions, e.g. 「北关街道（撤销）」 or 「岭上乡（2021年撤销）」
-REVOKED_PATTERN = re.compile(r'（[^）]*撤[销分][^）]*）')
-
 
 class Level(StrEnum):
     NATION = '0'
@@ -43,13 +36,6 @@ class Level(StrEnum):
         if len(code) == 9:
             return cls.TOWNSHIP
         raise ValueError(f'Invalid code length: {len(code)}')
-
-
-def is_revoked(row: Dict[str, str]) -> bool:
-    """Revoked when the name carries the source marker, or when the export flagged the row."""
-    flag = row.get('revoked', '').strip().lower()
-    flagged = flag not in ('', '0', 'false', 'no')
-    return flagged or bool(REVOKED_PATTERN.search(row['name']))
 
 
 def parent_of(code: str) -> str:

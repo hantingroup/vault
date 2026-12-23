@@ -13,7 +13,7 @@
         update.py                 内地各级区划
         build.py                  dmfw.mca.gov.cn -> 省市区县、乡镇街道*
         divisions.csv
-        省市区县.csv  乡镇街道.csv  乡镇街道.revoked.csv
+        省市区县.csv  乡镇街道.csv
       citypopulation.de/
         update.py                 各国行政区划列表页
         build.py                  citypopulation.de + huiruisoft -> 台湾、香港
@@ -89,15 +89,14 @@
 
 ### `dmfw.mca.gov.cn/update.py`
 
-抓内地省、地、县、乡各级区划，写 `dmfw.mca.gov.cn/divisions.csv`，撤销建制也在同一张表里，用 `revoked` 列标记：
+抓内地省、地、县、乡各级区划，写 `dmfw.mca.gov.cn/divisions.csv`：
 
 | 列 | 含义 |
 | - | - |
 | `code` | 区划代码 |
 | `level` | 接口给出的级别 |
 | `type` | 区划类型（省、直辖市、市辖区、民族乡…） |
-| `name` | 来源名称原文；撤销建制的「（撤销）」标记保留 |
-| `revoked` | 名称中被撤销过滤掉的标记原文，如 `（撤销）`；无标记时为空 |
+| `name` | 来源名称原文 |
 
 同一个 code 在接口里返回多个名称时（镇和农场合并成了一个 code），只取第一个名称，
 其余是同一个 code 的重复，不写入。
@@ -270,8 +269,7 @@ CSV 原样存为 `place_names.admin.csv`（8,585 行）。
 
 - `dmfw.mca.gov.cn/build.py`：读 `dmfw.mca.gov.cn/divisions.csv`，
   按 code 推导级别和父级，用 `mark.py` 标名称；省市县写 `dmfw.mca.gov.cn/省市区县.csv`，
-  乡镇街道写 `dmfw.mca.gov.cn/乡镇街道.csv`，撤销建制去掉标记后写入
-  `dmfw.mca.gov.cn/乡镇街道.revoked.csv`。
+  乡镇街道写 `dmfw.mca.gov.cn/乡镇街道.csv`。
 - `citypopulation.de/build.py`：读 `citypopulation.de/taiwan.csv`、`hongkong.csv`，
   状态映射成 type，名称标「专名:通名」，码值和同级顺序取自 `citypopulation.de/refs/order.json`
   （`--refresh-order` 从 `huiruisoft.com/update.py` 重建）。澳门页面的口径跟 DSEC 不同，
@@ -289,7 +287,6 @@ CSV 原样存为 `place_names.admin.csv`（8,585 行）。
 | - | - |
 | `dmfw.mca.gov.cn/省市区县.csv` | 内地省、地、县，带 `level` 列 |
 | `dmfw.mca.gov.cn/乡镇街道.csv` | 内地乡镇街道，带 `level` 列 |
-| `dmfw.mca.gov.cn/乡镇街道.revoked.csv` | 内地已撤销乡镇街道 |
 | `citypopulation.de/台湾.csv` | 台湾 |
 | `citypopulation.de/香港.csv` | 香港 |
 | `dsec.gov.mo/澳门.csv` | 澳门 |

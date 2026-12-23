@@ -4,12 +4,9 @@ Writes one source-faithful table:
 
     admin/dmfw.mca.gov.cn/divisions.csv
 
-    code,level,type,name,revoked
+    code,level,type,name
 
-`level` is the level the API reports, `name` is the name exactly as fetched
-(revoked divisions keep their 「（撤销）」 marker), and `revoked` is the part
-removed from the name by the revocation filter (the difference between the
-original and filtered name, e.g. 「（撤销）」); it is empty for active divisions.
+`level` is the level the API reports and `name` is the name exactly as fetched.
 When the API returns several names for one code (a town and a farm merged into
 one code), only the first is written: the others repeat the same code rather
 than being divisions of their own.
@@ -28,9 +25,8 @@ not stored, so resuming a crawl knows exactly what is done and what still has
 to be requested. A failed request stays recorded as ok=false and is retried on
 the next run.
 
-Level/parent derivation, name marking, and splitting revoked divisions into a
-separate output table belong to build.py in this directory, not here. --fresh
-clears the cache and refetches everything.
+Level/parent derivation and name marking belong to build.py in this directory,
+not here. --fresh clears the cache and refetches everything.
 """
 
 import argparse
@@ -47,7 +43,7 @@ while not (ADMIN_DIR / 'lib' / 'paths.py').exists():
     ADMIN_DIR = ADMIN_DIR.parent
 sys.path.insert(0, str(ADMIN_DIR))
 from lib import paths
-from lib.divisions import MUNICIPALITY_CODES, REVOKED_PATTERN
+from lib.divisions import MUNICIPALITY_CODES
 from lib.jsonfile import JsonlCache
 from lib.source import Source, retry_call
 from lib.table import write_rows
@@ -286,7 +282,7 @@ def expand(codes: List[str], max_level: int) -> Tuple[Dict[str, Node], List[str]
     return result, [code for code, _ in errors]
 
 
-FIELDS = ['code', 'level', 'type', 'name', 'revoked']
+FIELDS = ['code', 'level', 'type', 'name']
 
 
 def write_csv(path: Path, fields: List[str], rows: List[tuple]) -> None:
@@ -294,25 +290,17 @@ def write_csv(path: Path, fields: List[str], rows: List[tuple]) -> None:
 
 
 def export_csv(nodes: Dict[str, Node], path: Path = OUTPUT_PATH) -> None:
-    """Write divisions.csv, recording each revoked marker removed from the name.
+    """Write divisions.csv from the parsed nodes.
 
     A code returned with several names keeps only its first name; the others
     are repeats of the same code and are dropped.
     """
     rows = []
-    revoked = 0
     for node in nodes.values():
         names = ALIASES.get(node.code) or [node.name]
-        name = names[0]
-        filtered = REVOKED_PATTERN.sub('', name)
-        # The revoked column is original minus filtered: the marker text that
-        # the filter removed (empty when the name has no revocation marker).
-        marker = ''.join(REVOKED_PATTERN.findall(name))
-        assert filtered == name.replace(marker, '') if marker else filtered == name
-        revoked += bool(marker)
-        rows.append([node.code, str(node.level), node.type, name, marker])
+        rows.append([node.code, str(node.level), node.type, names[0]])
     write_csv(path, FIELDS, rows)
-    print(f"Exported {len(rows)} records ({revoked} revoked) -> {path}", file=sys.stderr)
+    print(f"Exported {len(rows)} records -> {path}", file=sys.stderr)
 
 
 def report_aliases() -> None:
@@ -328,7 +316,7 @@ def report_aliases() -> None:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description='Fetch the mainland administrative division hierarchy from dmfw.mca.gov.cn.',
-        epilog='Writes divisions.csv (code,level,type,name,revoked).')
+        epilog='Writes divisions.csv (code,level,type,name).')
     parser.add_argument('--fresh', action='store_true',
                         help='delete the parsed cache and refetch every node')
     parser.add_argument('-o', '--output', type=Path, default=OUTPUT_PATH,
