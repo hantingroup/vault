@@ -604,9 +604,9 @@ def build_citypopulation() -> None:
 BASE_CSV = {
     "水浒一百单八将.tsv": "misc/一百单八将.csv",
     "七十二名泉.tsv": "misc/七十二名泉.csv",
-    "原神.tsv": "misc/gi.yatta.moe/characters.csv",
+    "原神.tsv": "game/gi.yatta.moe/characters.csv",
     "名泉碑.tsv": "misc/名泉碑.csv",
-    "明日方舟干员.tsv": "misc/prts.wiki/characters.csv",
+    "明日方舟干员.tsv": "game/prts.wiki/characters.csv",
     "百家姓.tsv": "misc/百家姓.csv",
     "国铁车次.tsv": "railway/12306.cn/trains.csv",
     "国铁车站.tsv": "railway/12306.cn/stations.csv",
