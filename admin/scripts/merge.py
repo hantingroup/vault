@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Merge level,parent,code,type,name CSVs into one table on stdout.
 
-    python merge.py ../dist/省市区县.csv ../dist/乡镇街道.csv ../dist/台湾.csv > .merged.csv
+    python admin/scripts/merge.py admin/dmfw.mca.gov.cn/省市区县.csv admin/dmfw.mca.gov.cn/乡镇街道.csv admin/citypopulation.de/台湾.csv > .merged.csv
 
 A file given as FILE@LEVEL gets its level column filled with LEVEL, for files
 that do not carry one. split.py is the inverse.

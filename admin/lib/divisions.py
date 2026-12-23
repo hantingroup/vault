@@ -1,8 +1,8 @@
 """Administrative division levels, code rules and constants.
 
-Shared by the dmfw source script (which splits revoked divisions into their own
-table), the mainland builder (which derives level and parent from the code) and
-every script that writes a level column.
+Shared by the dmfw source script (which flags revoked divisions in its table),
+the mainland builder (which derives level and parent from the code) and every
+script that writes a level column.
 
 The values are the strings written to the level column: 0 country, 1 province,
 2 prefecture, 3 county, 4 township.

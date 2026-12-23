@@ -16,14 +16,14 @@ The latest published month is found by walking back from last month; a missing
 month answers OD-0102-S with an empty responseData. All pages of the chosen
 month are fetched, so the tables cover every village (about 7,781 rows).
 
-Writes dist/gov.tw/ris/villages.vital.csv and villages.population.csv with the
+Writes admin/gov.tw/ris/villages.vital.csv and villages.population.csv with the
 API's own fields and field order. JSON pages are cached in
-admin/.cache/ris.gov.tw/.
+admin/gov.tw/ris/.cache/.
 
-Usage (from admin):
-    python src/gov.tw/ris.py
-    python src/gov.tw/ris.py --month 11509
-    python src/gov.tw/ris.py --dataset ODRP010 --refresh
+Usage (from repository root):
+    python admin/gov.tw/ris.py
+    python admin/gov.tw/ris.py --month 11509
+    python admin/gov.tw/ris.py --dataset ODRP010 --refresh
 """
 
 import argparse

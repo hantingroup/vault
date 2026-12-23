@@ -1,9 +1,8 @@
 """Fetch citypopulation.de administrative list pages and output them as shown.
 
-    cd admin
-    python src/citypopulation.de.py https://www.citypopulation.de/en/taiwan/admin/ -o dist/citypopulation.de/taiwan.csv
-    python src/citypopulation.de.py https://www.citypopulation.de/en/china/admin/ | head
-    python src/citypopulation.de.py https://www.citypopulation.de/en/china/admin/ -r -o dist/citypopulation.de/china.csv
+    python admin/citypopulation.de/update.py https://www.citypopulation.de/en/taiwan/admin/ -o admin/citypopulation.de/taiwan.csv
+    python admin/citypopulation.de/update.py https://www.citypopulation.de/en/china/admin/ | head
+    python admin/citypopulation.de/update.py https://www.citypopulation.de/en/china/admin/ -r -o admin/citypopulation.de/china.csv
 
 Columns: parent,level,id,status,name,alt,native,wiki,wikidata,area,density,
 pop_<C|E>_<date>…,url
@@ -40,7 +39,7 @@ are on separate section pages linked from the country's index page (e.g. China's
 per-province counties page and townships page); --recursive walks those section
 pages and merges their rows by id. Unit detail pages (id__name) hold population
 data, not subdivisions, and are not followed. Pages are cached in
-admin/.cache/citypopulation.de/ (--refresh refetches).
+admin/citypopulation.de/.cache/ (--refresh refetches).
 """
 
 import argparse
@@ -60,7 +59,7 @@ from lib.htmltext import (ATTR_RE, CELL_RE, CLASS_RE, HREF_RE, ROW_RE,
                           text as _text)
 from lib.source import Source
 
-CACHE_DIR = paths.CACHE_DIR / 'citypopulation.de'
+CACHE_DIR = paths.source_cache('citypopulation.de')
 BASE_URL = 'https://www.citypopulation.de/'
 
 TABLE_RE = re.compile(r'<table[^>]*\bid="tl"[^>]*>(.*?)</table>', re.S)

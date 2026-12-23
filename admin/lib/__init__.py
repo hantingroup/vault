@@ -1,7 +1,7 @@
-"""Shared helpers for the scripts under admin/src, admin/build and admin/scripts.
+"""Shared helpers for the admin scripts.
 
-These modules have no entry point of their own (lib/mark.py also has a small
-inspection CLI); each script walks up to admin/ and adds it to sys.path:
+These modules have no entry point of their own (admin/lib/mark.py also has a
+small inspection CLI); scripts add admin/ to sys.path before importing:
 
     ADMIN_DIR = Path(__file__).resolve().parent
     while not (ADMIN_DIR / 'lib' / 'paths.py').exists():
@@ -11,7 +11,7 @@ inspection CLI); each script walks up to admin/ and adds it to sys.path:
 
 A relative import such as ``from ..paths import ...`` does not work here:
 the scripts are run by path, not as part of a package, so they have no parent
-package. Source scripts mirror dist/ under src/: sites sharing a domain suffix
-are grouped (src/gov.hk/had.py), the rest use the full domain
-(src/dmfw.mca.gov.cn.py).
+package. Admin sources live under ``admin/<domain>/``; sites sharing a domain
+suffix are grouped under that suffix (``admin/gov.hk/had.py`` with data in
+``admin/gov.hk/had/``).
 """

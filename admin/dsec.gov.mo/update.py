@@ -1,6 +1,6 @@
 """Fetch DSEC 《統計年鑑》 table 1.1 「統計分區」 and write source districts.
 
-Writes dist/dsec.gov.mo/districts.csv as num,name: the 26 statistical districts
+Writes admin/dsec.gov.mo/districts.csv as num,name: the 26 statistical districts
 in DSEC's official 1-26 order.
 
 The publication page is rendered by JS and has no direct file links. The release
@@ -18,15 +18,15 @@ long name wraps, the continuation has no number and joins the nearest number
 row by y. Returns [(number, district name), ...] with numbers 1-26 as printed.
 
 Grouping the districts under parishes and assigning codes belongs to
-admin/build/macau.py.
+build.py in this directory.
 
-PDFs are cached in admin/.cache/dsec.gov.mo/ (--refresh redownloads the release
+PDFs are cached in admin/dsec.gov.mo/.cache/ (--refresh redownloads the release
 list and the PDF).
 
-Usage (from admin):
-    python src/dsec.gov.mo.py                     # use the cached PDF
-    python src/dsec.gov.mo.py --refresh           # redownload the yearbook PDF
-    python src/dsec.gov.mo.py --pdf local.pdf     # use a local copy
+Usage (from repository root):
+    python admin/dsec.gov.mo/update.py                     # use the cached PDF
+    python admin/dsec.gov.mo/update.py --refresh           # redownload the yearbook PDF
+    python admin/dsec.gov.mo/update.py --pdf local.pdf     # use a local copy
 """
 
 import argparse
@@ -51,7 +51,7 @@ from lib.table import write_rows
 # Rotated map labels make pypdf warn; they are not part of the table
 logging.getLogger('pypdf').setLevel(logging.ERROR)
 
-CACHE_DIR = paths.CACHE_DIR / 'dsec.gov.mo'
+CACHE_DIR = paths.source_cache('dsec.gov.mo')
 CACHE_JSON = CACHE_DIR / 'releases_General.json'
 OUTPUT_PATH = paths.DSEC_DISTRICTS
 FIELDS = ['num', 'name']
@@ -177,9 +177,9 @@ def _chunks(page) -> List[Tuple[float, float, str]]:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description='Fetch the DSEC yearbook table 1.1 (統計分區) and write districts.csv.',
-        epilog='Writes num,name rows in DSEC order to dist/dsec.gov.mo/districts.csv.')
+        epilog='Writes num,name rows in DSEC order to admin/dsec.gov.mo/districts.csv.')
     parser.add_argument('-o', '--output', type=Path, default=OUTPUT_PATH,
-                        help='write CSV here (default: dist/dsec.gov.mo/districts.csv)')
+                        help='write CSV here (default: admin/dsec.gov.mo/districts.csv)')
     parser.add_argument('--refresh', action='store_true', help='redownload the yearbook PDF')
     parser.add_argument('--pdf', type=Path, help='use a local PDF instead of downloading')
     args = parser.parse_args(argv)

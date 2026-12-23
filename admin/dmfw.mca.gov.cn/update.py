@@ -1,20 +1,20 @@
 """Fetch the mainland administrative division hierarchy from dmfw.mca.gov.cn.
 
-Writes two source-faithful tables with the same columns:
+Writes one source-faithful table:
 
-    dist/dmfw.mca.gov.cn/divisions.csv          active divisions
-    dist/dmfw.mca.gov.cn/divisions.revoked.csv  divisions with a revocation marker
+    admin/dmfw.mca.gov.cn/divisions.csv
 
     code,level,type,name,revoked
 
 `level` is the level the API reports, `name` is the name exactly as fetched
-(revoked divisions keep their 「（撤销）」 marker), and `revoked` is 1 when the
-name carries that marker. Rows whose name is marked revoked go only to the
-.revoked table. When the API returns several names for one code (a town and a
-farm merged into one code), only the first is written: the others repeat the
-same code rather than being divisions of their own.
+(revoked divisions keep their 「（撤销）」 marker), and `revoked` is the part
+removed from the name by the revocation filter (the difference between the
+original and filtered name, e.g. 「（撤销）」); it is empty for active divisions.
+When the API returns several names for one code (a town and a farm merged into
+one code), only the first is written: the others repeat the same code rather
+than being divisions of their own.
 
-Cache: parsed nodes live in admin/.cache/dmfw.mca.gov.cn/cache.jsonl, one JSON
+Cache: parsed nodes live in admin/dmfw.mca.gov.cn/.cache/cache.jsonl, one JSON
 object per line:
 
     {"kind": "node", "code": "130102", "names": ["长安区"], "level": 3,
@@ -29,8 +29,8 @@ to be requested. A failed request stays recorded as ok=false and is retried on
 the next run.
 
 Level/parent derivation, name marking, and splitting revoked divisions into a
-separate table belong to admin/build/, not here. --fresh clears the cache and
-refetches everything.
+separate output table belong to build.py in this directory, not here. --fresh
+clears the cache and refetches everything.
 """
 
 import argparse
@@ -55,7 +55,7 @@ from lib.table import write_rows
 API_URL = 'https://dmfw.mca.gov.cn/9095/xzqh/getList'
 MAX_WORKERS = 6
 OUTPUT_PATH = paths.DMFW_DIVISIONS
-CACHE_DIR = paths.CACHE_DIR / 'dmfw.mca.gov.cn'
+CACHE_DIR = paths.source_cache('dmfw.mca.gov.cn')
 CACHE_PATH = CACHE_DIR / 'cache.jsonl'
 SOURCE = Source('dmfw.mca.gov.cn', timeout=30)
 SOURCE.headers = {
@@ -293,29 +293,26 @@ def write_csv(path: Path, fields: List[str], rows: List[tuple]) -> None:
     write_rows(path, fields, rows, sort_key=fields.index('code'))
 
 
-def revoked_path(path: Path) -> Path:
-    """Sibling table for revoked rows: divisions.csv -> divisions.revoked.csv."""
-    return path.with_name(f'{path.stem}.revoked{path.suffix}')
-
-
 def export_csv(nodes: Dict[str, Node], path: Path = OUTPUT_PATH) -> None:
-    """Write divisions.csv and divisions.revoked.csv, splitting by the revocation marker.
+    """Write divisions.csv, recording each revoked marker removed from the name.
 
     A code returned with several names keeps only its first name; the others
     are repeats of the same code and are dropped.
     """
-    active, revoked = [], []
+    rows = []
+    revoked = 0
     for node in nodes.values():
         names = ALIASES.get(node.code) or [node.name]
         name = names[0]
-        row = [node.code, str(node.level), node.type, name,
-               '1' if REVOKED_PATTERN.search(name) else '']
-        (revoked if row[-1] else active).append(row)
-    write_csv(path, FIELDS, active)
-    print(f"Exported {len(active)} records -> {path}", file=sys.stderr)
-    path = revoked_path(path)
-    write_csv(path, FIELDS, revoked)
-    print(f"Exported {len(revoked)} revoked records -> {path}", file=sys.stderr)
+        filtered = REVOKED_PATTERN.sub('', name)
+        # The revoked column is original minus filtered: the marker text that
+        # the filter removed (empty when the name has no revocation marker).
+        marker = ''.join(REVOKED_PATTERN.findall(name))
+        assert filtered == name.replace(marker, '') if marker else filtered == name
+        revoked += bool(marker)
+        rows.append([node.code, str(node.level), node.type, name, marker])
+    write_csv(path, FIELDS, rows)
+    print(f"Exported {len(rows)} records ({revoked} revoked) -> {path}", file=sys.stderr)
 
 
 def report_aliases() -> None:
@@ -331,12 +328,11 @@ def report_aliases() -> None:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         description='Fetch the mainland administrative division hierarchy from dmfw.mca.gov.cn.',
-        epilog='Writes divisions.csv and divisions.revoked.csv '
-               '(code,level,type,name,revoked).')
+        epilog='Writes divisions.csv (code,level,type,name,revoked).')
     parser.add_argument('--fresh', action='store_true',
                         help='delete the parsed cache and refetch every node')
     parser.add_argument('-o', '--output', type=Path, default=OUTPUT_PATH,
-                        help='write CSV here (default: dist/dmfw.mca.gov.cn/divisions.csv)')
+                        help='write CSV here (default: admin/dmfw.mca.gov.cn/divisions.csv)')
     args = parser.parse_args(argv)
 
     if args.fresh:

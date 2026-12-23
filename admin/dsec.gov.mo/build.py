@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build dist/澳门.csv from the DSEC statistical-district table.
+"""Build admin/dsec.gov.mo/澳门.csv from the DSEC statistical-district table.
 
 Inputs:
-    ../../dist/dsec.gov.mo/districts.csv  num,name — the yearbook's 26 districts, source
-    ../../refs/macau.json                 this repository's grouping and code layout
+    admin/dsec.gov.mo/districts.csv       num,name — the yearbook's 26 districts, source
+    admin/dsec.gov.mo/refs/macau.json     this repository's grouping and code layout
 
 Names are split into 「专名:通名」 with mark.py; Macau types stay in traditional
 Chinese because they do not follow the mainland classification.
@@ -33,16 +33,19 @@ import sys
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ADMIN_DIR = Path(__file__).resolve().parent
+while not (ADMIN_DIR / 'lib' / 'paths.py').exists():
+    ADMIN_DIR = ADMIN_DIR.parent
+sys.path.insert(0, str(ADMIN_DIR))
 from lib import paths, table
 from lib.divisions import Level
 from lib.jsonfile import read_json
 from lib.mark import region_rows, split_name
 
 DISTRICTS_PATH = paths.DSEC_DISTRICTS
-OUT = paths.DIST_DIR / '澳门.csv'
+OUT = paths.source_dir('dsec.gov.mo') / '澳门.csv'
 
-DATA = read_json(paths.REFS_DIR / 'macau.json')
+DATA = read_json(paths.source_dir('dsec.gov.mo') / 'refs' / 'macau.json')
 
 # The first row is the SAR itself, which counts as province level here. parent is
 # the first digit of the region, matching dmfw: 7 Taiwan, 8 Hong Kong/Macau
@@ -127,12 +130,12 @@ def mo_rows(districts, no_mo_regions=False):
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description='Build dist/澳门.csv from the DSEC source table and refs/macau.json.',
-        epilog='Reads dist/dsec.gov.mo/districts.csv; writes dist/澳门.csv.')
+        description='Build admin/dsec.gov.mo/澳门.csv from the DSEC source table and refs/macau.json.',
+        epilog='Reads admin/dsec.gov.mo/districts.csv; writes admin/dsec.gov.mo/澳门.csv.')
     parser.add_argument('--districts', type=Path, default=DISTRICTS_PATH,
-                        help='source table (default: dist/dsec.gov.mo/districts.csv)')
+                        help='source table (default: admin/dsec.gov.mo/districts.csv)')
     parser.add_argument('--output', type=Path, default=OUT,
-                        help='write the table here (default: dist/澳门.csv)')
+                        help='write the table here (default: admin/dsec.gov.mo/澳门.csv)')
     parser.add_argument('--mo-regions', nargs='?', const='', default='區域', metavar='TYPE',
                         help='add the 澳門半島/氹仔/路環/路氹城 rows and hang parishes and '
                              'new towns under 8201-8204; TYPE is their type (default 區域); '

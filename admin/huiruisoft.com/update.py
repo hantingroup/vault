@@ -9,9 +9,9 @@ Macau. Both kinds are recognized by their headers rather than by page name.
 
 This module only fetches pages and splits rows into dicts; alignment to the
 repository format (Taiwan/Hong Kong code values and ordering) is in
-build/taiwan_hongkong.py.
+admin/citypopulation.de/build.py.
 
-Cache: parsed pages live in admin/.cache/huiruisoft.com/pages.jsonl, one JSON
+Cache: parsed pages live in admin/huiruisoft.com/.cache/pages.jsonl, one JSON
 object per line:
 
     {"page": "11/110101", "ok": true, "rows": [...], "links": [...]}
@@ -22,15 +22,14 @@ paths still to visit. HTML is not kept. A page fetched successfully is never
 fetched again (unless --refresh); a failed one stays recorded until a later run
 succeeds, so a long crawl can resume without losing what it already read.
 
-    cd admin
-    python src/huiruisoft.com.py                        # 2022 national summary, county level and above
-    python src/huiruisoft.com.py 710000                 # Taiwan province
-    python src/huiruisoft.com.py 110000 -o beijing.csv  # Beijing's districts
-    python src/huiruisoft.com.py 71/710100              # children of Taipei
-    python src/huiruisoft.com.py 110000 -r              # Beijing and everything below it
-    python src/huiruisoft.com.py -r -o dist/huiruisoft.com/fulldata.csv  # the whole country
-    python src/huiruisoft.com.py -r --cached            # rebuild from the cache without network
-    python src/huiruisoft.com.py 710000 --refresh       # refetch instead of using the cache
+    python admin/huiruisoft.com/update.py                        # 2022 national summary, county level and above
+    python admin/huiruisoft.com/update.py 710000                 # Taiwan province
+    python admin/huiruisoft.com/update.py 110000 -o beijing.csv  # Beijing's districts
+    python admin/huiruisoft.com/update.py 71/710100              # children of Taipei
+    python admin/huiruisoft.com/update.py 110000 -r              # Beijing and everything below it
+    python admin/huiruisoft.com/update.py -r -o admin/huiruisoft.com/fulldata.csv  # the whole country
+    python admin/huiruisoft.com/update.py -r --cached            # rebuild from the cache without network
+    python admin/huiruisoft.com/update.py 710000 --refresh       # refetch instead of using the cache
 
 Without --recursive the page's own table is written with its own headers. With
 --recursive the linked child pages are followed to the bottom (village and
@@ -90,7 +89,7 @@ SOURCE = Huiruisoft()
 def fetch(page: str, refresh: bool = False) -> str:
     """Download one page's HTML.
 
-    Kept for build/taiwan_hongkong.py's --refresh-order, which parses a handful
+    Kept for admin/citypopulation.de/build.py's --refresh-order, which parses a handful
     of pages; the crawl uses the parsed cache instead. `refresh` is accepted
     for compatibility and has no effect (nothing HTML is cached).
     """

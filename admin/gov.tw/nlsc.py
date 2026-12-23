@@ -11,7 +11,7 @@ Codes are the official ones: county 5 digits (63000), township 8 digits
 (63000010), village 11 digits (63000010001). They differ from the synthetic
 4/6-digit codes used by the repository's Taiwan product.
 
-Writes four source tables under dist/gov.tw/nlsc/, one row per unit, keeping
+Writes four source tables under admin/gov.tw/nlsc/, one row per unit, keeping
 the service's fields:
 
     counties.csv    countycode,countyname,countycode01
@@ -23,13 +23,13 @@ the service's fields:
 The village call takes the county letter and the township's towncode01 (B01),
 not the 8-digit towncode.
 
-XML pages are cached in admin/.cache/nlsc.gov.tw/pages/; a cached page is reused
+XML pages are cached in admin/gov.tw/nlsc/.cache/pages/; a cached page is reused
 unless --refresh is given. --offline rebuilds only from cached pages.
 
-Usage (from admin):
-    python src/gov.tw/nlsc.py
-    python src/gov.tw/nlsc.py --refresh
-    python src/gov.tw/nlsc.py --offline
+Usage (from repository root):
+    python admin/gov.tw/nlsc.py
+    python admin/gov.tw/nlsc.py --refresh
+    python admin/gov.tw/nlsc.py --offline
 """
 
 import argparse

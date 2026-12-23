@@ -1,4 +1,4 @@
-"""Common fetch/cache machinery for the admin/src/ source scripts.
+"""Common fetch/cache machinery for the admin source scripts.
 
 A Source owns one site's cache directory and makes requests with the shared
 User-Agent and timeout:
@@ -67,7 +67,7 @@ class Source:
 
     @property
     def cache_dir(self) -> Path:
-        return paths.CACHE_DIR / self.name
+        return paths.source_cache(self.name)
 
     def _context(self):
         """SSL context used by urllib; None keeps normal verification."""

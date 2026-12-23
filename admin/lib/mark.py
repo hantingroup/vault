@@ -18,15 +18,16 @@ The rules above are for mainland names (dmfw.mca.gov.cn). Hong Kong, Macau and
 Taiwan do not follow the mainland classification (Taiwan has no prefecture
 level, a province-administered city is a 市, and below a county comes a 縣轄市),
 so their types and names stay in traditional Chinese; suffix_of, split_name and
-proper_of below handle them for taiwan_hongkong.py and macau.py.
+proper_of below handle them for citypopulation.de/build.py and
+dsec.gov.mo/build.py.
 
 region_rows builds the prefecture-level group rows for Hong Kong's
 香港島/九龍/新界 and Macau's 澳門半島/氹仔/路環/路氹城.
 
-All post-processing scripts under admin/build/ share this module.
+All admin post-processing scripts share this module.
 
 Usage (from the repository root):
-    python admin/lib/mark.py admin/dist/省市区县.csv > marked.csv
+    python admin/lib/mark.py admin/dmfw.mca.gov.cn/省市区县.csv > marked.csv
 
 Files passed together must have the same columns: the first file's header is
 written once for all rows.
@@ -48,7 +49,7 @@ from lib.divisions import Level
 
 # The 56 ethnic names, shared with misc/五十六民族.csv
 ETHNIC_PATH = paths.REPO_ROOT / 'misc' / '五十六民族.csv'
-OUTPUT_DIR = paths.DIST_DIR
+OUTPUT_DIR = paths.source_dir('dmfw.mca.gov.cn')
 
 # The 55 ethnic names other than 汉, without 族; matching tries "X族" first,
 # then the bare name.
@@ -195,7 +196,8 @@ def mark(name: str, typ: str) -> Optional[str]:
 
 # --- Hong Kong, Macau and Taiwan -----------------------------------------
 # These regions do not follow the mainland classification, so page names and
-# types stay in traditional Chinese. Used by taiwan_hongkong.py and macau.py.
+# types stay in traditional Chinese. Used by citypopulation.de/build.py and
+# dsec.gov.mo/build.py.
 
 # Types whose generic part is not the type name itself; None means the name has
 # no generic part (Hong Kong's 選區 are like 寶翠, 衛城). Every other type uses
@@ -261,7 +263,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument('paths', nargs='*', metavar='CSV',
                         default=[str(OUTPUT_DIR / '省市区县.csv')],
                         help='CSV file(s) with name/type/code columns '
-                             '(default: admin/dist/省市区县.csv)')
+                             '(default: admin/dmfw.mca.gov.cn/省市区县.csv)')
     args = parser.parse_args(argv)
     paths = args.paths
     out = table.stdout()

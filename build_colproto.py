@@ -416,11 +416,11 @@ def build_anatomy() -> None:
 def build_admin_divisions() -> None:
     """行政区划.tsv：省市区县/乡镇街道/台湾/香港/澳门合并，按 SPath 结构输出。"""
     files = [
-        ("admin/dist/省市区县.csv", False),
-        ("admin/dist/乡镇街道.csv", False),
-        ("admin/dist/台湾.csv", True),
-        ("admin/dist/香港.csv", True),
-        ("admin/dist/澳门.csv", True),
+        ("admin/dmfw.mca.gov.cn/省市区县.csv", False),
+        ("admin/dmfw.mca.gov.cn/乡镇街道.csv", False),
+        ("admin/citypopulation.de/台湾.csv", True),
+        ("admin/citypopulation.de/香港.csv", True),
+        ("admin/dsec.gov.mo/澳门.csv", True),
     ]
     items = []
     for rel, skip_top in files:
@@ -455,7 +455,7 @@ def build_admin_divisions() -> None:
 
 def build_admin_zones() -> None:
     """行政管理区.tsv：按 SPath 结构输出，父代码不在本表内的作为根节点。"""
-    headers, raw = read_csv("admin/dist/行政管理区.csv")
+    headers, raw = read_csv("admin/行政管理区.csv")
     idx = {n: i for i, n in enumerate(headers)}
     items = []
     for r in raw:
@@ -506,10 +506,10 @@ def build_pingshuiyun() -> None:
 
 def build_citypopulation() -> None:
     sources = [
-        ("中国", "admin/dist/citypopulation.de/china.csv"),
-        ("香港", "admin/dist/citypopulation.de/hongkong.csv"),
-        ("澳门", "admin/dist/citypopulation.de/macau.csv"),
-        ("台湾", "admin/dist/citypopulation.de/taiwan.csv"),
+        ("中国", "admin/citypopulation.de/china.csv"),
+        ("香港", "admin/citypopulation.de/hongkong.csv"),
+        ("澳门", "admin/citypopulation.de/macau.csv"),
+        ("台湾", "admin/citypopulation.de/taiwan.csv"),
     ]
 
     data = []

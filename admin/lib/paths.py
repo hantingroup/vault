@@ -1,20 +1,16 @@
-"""Paths inside admin/, derived from this file's location.
+"""Admin paths, derived from this file's location.
 
-``lib/`` is one level below admin/, so ``parent.parent`` is admin/ here.
-Source scripts live in ``src/`` and walk upwards until they find
-``lib/paths.py``.
+``admin/lib/`` is two levels below the repository root, so ``parent.parent`` is
+``admin/``.  Data sources live under ``admin/`` with the domain as the first
+path component; smaller sites sharing a domain suffix (gov.hk, gov.tw) are
+grouped under that suffix and named by the remaining label(s).
 """
 
 from pathlib import Path
 
 ADMIN_DIR = Path(__file__).resolve().parent.parent
-SRC_DIR = ADMIN_DIR / 'src'
-BUILD_DIR = ADMIN_DIR / 'build'
-SCRIPTS_DIR = ADMIN_DIR / 'scripts'
-DIST_DIR = ADMIN_DIR / 'dist'
-REFS_DIR = ADMIN_DIR / 'refs'
-CACHE_DIR = ADMIN_DIR / '.cache'
 REPO_ROOT = ADMIN_DIR.parent
+LIB_DIR = ADMIN_DIR / 'lib'
 
 # Domain suffixes shared by several sources; their sites are grouped under the
 # suffix and named by the remaining label(s)
@@ -34,20 +30,25 @@ def source_group(domain: str):
 
 
 def source_dir(domain: str) -> Path:
-    """Source table directory for a domain.
+    """Source directory for a domain.
 
-    Sources sharing a suffix are grouped: ``had.gov.hk`` ->
-    ``dist/gov.hk/had``. Others keep the whole domain: ``dmfw.mca.gov.cn`` ->
-    ``dist/dmfw.mca.gov.cn``. The matching scripts live at the same relative
-    path under ``src/`` (``src/gov.hk/had.py``, ``src/dmfw.mca.gov.cn.py``).
+    Sources sharing a suffix are grouped: ``had.gov.hk`` -> ``admin/gov.hk/had``.
+    Others keep the whole domain: ``dmfw.mca.gov.cn`` -> ``admin/dmfw.mca.gov.cn``.
+    Single-source domains keep their fetch script at ``update.py`` inside this
+    directory; grouped sites keep the script one level up at
+    ``admin/gov.hk/had.py``.
     """
     group, site = source_group(domain)
-    return DIST_DIR / group / site if group else DIST_DIR / domain
+    return ADMIN_DIR / group / site if group else ADMIN_DIR / domain
+
+
+def source_cache(domain: str) -> Path:
+    """Fetch cache directory for a domain (ignored by git)."""
+    return source_dir(domain) / '.cache'
 
 
 # Source tables, one directory per source site
 DMFW_DIVISIONS = source_dir('dmfw.mca.gov.cn') / 'divisions.csv'
-DMFW_DIVISIONS_REVOKED = source_dir('dmfw.mca.gov.cn') / 'divisions.revoked.csv'
 DSEC_DISTRICTS = source_dir('dsec.gov.mo') / 'districts.csv'
 CP_TAIWAN = source_dir('citypopulation.de') / 'taiwan.csv'
 CP_HONGKONG = source_dir('citypopulation.de') / 'hongkong.csv'

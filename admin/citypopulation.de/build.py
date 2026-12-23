@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Build dist/台湾.csv and dist/香港.csv from citypopulation.de source tables.
+"""Build admin/citypopulation.de/台湾.csv and admin/citypopulation.de/香港.csv
+from citypopulation.de source tables.
 
 Inputs:
-    ../../dist/citypopulation.de/taiwan.csv    source page rows
-    ../../dist/citypopulation.de/hongkong.csv  source page rows
-    ../../refs/order.json                      code values and same-level ordering,
-                                               rebuilt from huiruisoft with --refresh-order
-    ../../src/huiruisoft.com.py                only for --refresh-order (cached pages)
+    admin/citypopulation.de/taiwan.csv    source page rows
+    admin/citypopulation.de/hongkong.csv  source page rows
+    admin/citypopulation.de/refs/order.json  code values and same-level ordering,
+                                             rebuilt from huiruisoft with --refresh-order
+    admin/huiruisoft.com/update.py           only for --refresh-order (cached pages)
 
 The citypopulation pages supply units, names and status labels; the code table
 and ordering come from huiruisoft. This script does the three alignment steps:
@@ -20,9 +21,9 @@ and ordering come from huiruisoft. This script does the three alignment steps:
     - code values and same-level ordering come from huiruisoft's district
       tables; the ordering table is kept in order.json and rebuilt with
       --refresh-order from https://www.huiruisoft.com/district/
-      (page cache: admin/.cache/huiruisoft.com/)
+      (page cache: admin/huiruisoft.com/.cache/)
       The citypopulation source tables are read as they are; refresh them with
-      src/citypopulation.de.py, not here.
+      admin/citypopulation.de/update.py, not here.
 
 Codes given in the table are copied as-is: Taiwan's 7101-7109 for municipalities
 and province-administered cities, 7122/7124/… for counties (gaps are kept, no 00
@@ -53,13 +54,13 @@ marked name (2,81,8102,區域,九龍:區域). --hk-regions=TYPE changes the type
 empty --hk-regions= leaves type and name unmarked, and --no-hk-regions omits the
 three rows, attaching the 18 districts to 81 as 810101-810118.
 
-Macau is handled by macau.py (from the DSEC source table, not citypopulation).
+Macau is handled by admin/dsec.gov.mo/build.py (from the DSEC source table, not citypopulation).
 
-Usage (from admin/build):
-    python taiwan_hongkong.py              # keep page names and types
-    python taiwan_hongkong.py --refresh-order   # rebuild order.json
-    python taiwan_hongkong.py --hk-regions=地區  # type for the three rows
-    python taiwan_hongkong.py --no-hk-regions    # omit the three rows
+Usage (from admin/citypopulation.de):
+    python build.py              # keep page names and types
+    python build.py --refresh-order   # rebuild order.json
+    python build.py --hk-regions=地區  # type for the three rows
+    python build.py --no-hk-regions    # omit the three rows
 """
 
 import argparse
@@ -69,7 +70,10 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ADMIN_DIR = Path(__file__).resolve().parent
+while not (ADMIN_DIR / 'lib' / 'paths.py').exists():
+    ADMIN_DIR = ADMIN_DIR.parent
+sys.path.insert(0, str(ADMIN_DIR))
 from lib import paths, table
 from lib.divisions import Level
 from lib.jsonfile import read_json, write_json
@@ -77,19 +81,19 @@ from lib.mark import proper_of, region_rows, split_name
 
 
 def _load_source(name: str, filename: str):
-    """Load a source module by its path under src/ (here huiruisoft.com.py)."""
-    path = paths.SRC_DIR / filename
+    """Load a source module by its path (here huiruisoft.com/update.py)."""
+    path = paths.source_dir('huiruisoft.com') / filename
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
 
 
-_huiruisoft = _load_source('huiruisoft_source', 'huiruisoft.com.py')
+_huiruisoft = _load_source('huiruisoft_source', 'update.py')
 fetch_huiruisoft, parse_huiruisoft = _huiruisoft.fetch, _huiruisoft.parse
 
-OUT_TAIWAN = paths.DIST_DIR / '台湾.csv'
-OUT_HONGKONG = paths.DIST_DIR / '香港.csv'
+OUT_TAIWAN = paths.source_dir('citypopulation.de') / '台湾.csv'
+OUT_HONGKONG = paths.source_dir('citypopulation.de') / '香港.csv'
 
 # The top row is the country/SAR itself, which counts as province level here.
 # Taiwan's name and type follow GB/T 2260 (710000 臺灣省); Hong Kong uses the
@@ -199,7 +203,7 @@ SERIES = {'縣轄市': 100, '鎮': 100, '鄉': 200, '選區': 1}
 # Same-level ordering comes from huiruisoft's district tables
 # (https://www.huiruisoft.com/district/); the ordering table lives in
 # order.json and is rebuilt with --refresh-order rather than hard-coded
-# (huiruisoft page cache: admin/.cache/huiruisoft.com/).
+# (huiruisoft page cache: admin/huiruisoft.com/.cache/).
 # Shape: {"parent code/level": [{"code": ..., "name": ..., "page": ..., "huiruisoft": ...}, ...]}:
 #   name       traditional proper name as on the page, matching unit['proper']
 #   page       full page name (distinguishes 新竹市 from 新竹縣, which share a proper name)
@@ -207,7 +211,7 @@ SERIES = {'縣轄市': 100, '鎮': 100, '鄉': 200, '選區': 1}
 #   huiruisoft full name as shown on the site; a refresh matches entries by it
 # Units missing from the table (units the site does not have yet) go last, in
 # page order.
-ORDER_PATH = paths.REFS_DIR / 'order.json'
+ORDER_PATH = paths.source_dir('citypopulation.de') / 'refs' / 'order.json'
 
 ORDER = None
 
@@ -470,8 +474,8 @@ def top_rows(page):
 def main(argv: Optional[list] = None) -> None:
     parser = argparse.ArgumentParser(
         description='Build the Taiwan and Hong Kong tables from the citypopulation.de source tables.',
-        epilog='Reads dist/citypopulation.de/taiwan.csv and hongkong.csv; '
-               'writes 台湾.csv and 香港.csv to dist/.')
+        epilog='Reads admin/citypopulation.de/taiwan.csv and hongkong.csv; '
+               'writes 台湾.csv and 香港.csv to admin/citypopulation.de/.')
     parser.add_argument('--refresh-order', action='store_true',
                         help='redownload the huiruisoft district tables and rebuild order.json')
     parser.add_argument('--hk-regions', nargs='?', const='', default='區域', metavar='TYPE',

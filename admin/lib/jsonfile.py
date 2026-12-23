@@ -1,4 +1,4 @@
-"""JSON I/O: whole documents for admin/refs and append-only records for the caches.
+"""JSON I/O: whole documents for reference JSONs and append-only records for the caches.
 
 read_json takes an encoding because the DSEC release list is served with a BOM
 (utf-8-sig); write_json always writes UTF-8 without BOM, non-ASCII characters
